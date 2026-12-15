@@ -192,12 +192,35 @@
     .ba-wrap .card{padding:1.1rem}
     table{font-size:12px}
   }
+  /* marketing blocks */
+  .links{display:flex;gap:1.6rem;margin-left:auto;margin-right:1.4rem}
+  .links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;transition:color .3s}
+  .links a:hover{color:var(--ink)}
+  .grid.g4{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+  #problem .card h3{font-size:1.2rem}
+  .get{font-size:.8rem;font-weight:600;color:var(--amber);margin:.2rem 0 -.1rem}
+  .from{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.9rem}
+  .from b{font:800 1.3rem "Inter Tight",sans-serif;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:.75rem 1.3rem;font-weight:600;font-size:1.02rem;transition:border-color .3s,color .3s,background .3s}
+  .chip:hover{border-color:var(--warm);color:var(--warm)}
+  .chips>.reveal:nth-child(2){transition-delay:.06s}.chips>.reveal:nth-child(3){transition-delay:.12s}.chips>.reveal:nth-child(4){transition-delay:.18s}.chips>.reveal:nth-child(5){transition-delay:.24s}
+  .after-chips{color:var(--muted);margin:1.6rem 0 0}
+  .faq{max-width:860px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 0;font:700 clamp(1.05rem,2vw,1.3rem) "Inter Tight",sans-serif;min-height:44px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--warm);font-size:1.3rem;transition:transform .4s var(--ease),background .3s}
+  .faq details[open] summary::after{transform:rotate(45deg);background:var(--warm);color:#140d08;border-color:var(--warm)}
+  .faq details p{color:var(--muted);margin:0 0 1.4rem;max-width:700px;animation:rise .5s var(--ease) both}
+  @media(max-width:860px){.links{display:none}}
 </style>
 </head>
 <body class="sk">
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Web<b>&amp;</b>Excel</a>
+  <div class="links"><a href="#sluzby"><span data-lang="sk">Služby</span><span data-lang="ua">Послуги</span></a><a href="#work"><span data-lang="sk">Ukážky</span><span data-lang="ua">Роботи</span></a><a href="#ceny"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a><a href="#faq"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></a></div>
   <div class="lang"><button id="bsk" class="on" onclick="setLang('sk')">SK</button><button id="bua" onclick="setLang('ua')">UA</button></div>
 </div></nav>
 
@@ -205,13 +228,13 @@
   <div class="glow"></div>
   <div class="wrap">
     <span class="pill"><i></i><span data-lang="sk">Prijímam nové zákazky</span><span data-lang="ua">Беру нові замовлення</span></span>
-    <h1 data-lang="sk">Web, tabuľky a chatbot <em>pre vašu malú firmu</em></h1>
-    <h1 data-lang="ua">Сайт, таблиці та чат-бот <em>для вашого бізнесу</em></h1>
-    <p class="lead" data-lang="sk">Pomáham salónom, remeselníkom a malým prevádzkam: prehľadná evidencia v Exceli, jednoduchá webová vizitka a chatbot na rezervácie. Rýchlo, zrozumiteľne a za férovú cenu.</p>
-    <p class="lead" data-lang="ua">Допомагаю салонам краси, майстрам і невеликим закладам: зручний облік в Excel, простий сайт-візитка та чат-бот для запису клієнтів. Швидко, зрозуміло й за чесною ціною.</p>
+    <h1 data-lang="sk">Viac rezervácií a poriadok vo firme <em>bez starostí</em></h1>
+    <h1 data-lang="ua">Більше записів і порядок у справах <em>без зайвих клопотів</em></h1>
+    <p class="lead" data-lang="sk">Pre salóny, remeselníkov a malé prevádzky robím web, chatbot na rezervácie a tabuľky v Exceli. Zákazníci vás ľahko nájdu a objednajú sa sami, vy máte všetky rezervácie a tržby na jednom mieste.</p>
+    <p class="lead" data-lang="ua">Роблю для салонів, майстрів і невеликих закладів сайт, чат-бот для запису та таблиці Excel. Клієнти легко знаходять вас і записуються самі, а ви бачите всі записи й виручку в одному місці.</p>
     <div class="cta">
-      <a class="btn main" href="#work"><span data-lang="sk">Pozrieť ukážky</span><span data-lang="ua">Переглянути роботи</span> <span class="arr">→</span></a>
-      <a class="btn ghost" href="#contact"><span data-lang="sk">Napísať mi</span><span data-lang="ua">Написати мені</span></a>
+      <a class="btn main" href="#contact"><span data-lang="sk">Chcem ukážku zadarmo</span><span data-lang="ua">Отримати безкоштовний приклад</span> <span class="arr">→</span></a>
+      <a class="btn ghost" href="#work"><span data-lang="sk">Pozrieť ukážky</span><span data-lang="ua">Подивитися роботи</span></a>
     </div>
     <div class="stats">
       <div><b>−40 %</b><span data-lang="sk">pre prvých 3 klientov</span><span data-lang="ua">першим 3 клієнтам</span></div>
@@ -224,20 +247,23 @@
 <div class="marquee" aria-hidden="true"><div><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span></div></div>
 
 <main class="wrap">
-<section>
-  <span class="kicker" data-lang="sk">Služby</span><span class="kicker" data-lang="ua">Послуги</span>
-  <h2 data-lang="sk">Čo pre vás urobím</h2><h2 data-lang="ua">Що я можу для вас зробити</h2>
-  <div class="grid">
-    <div class="card reveal"><div class="ico i1">📊</div><h3>Excel / Google <span data-lang="sk">tabuľky</span><span data-lang="ua">таблиці</span></h3>
-      <p data-lang="sk">Evidencia klientov, rezervácií, skladu a tržieb. Všetko sa počíta samo a prehľad vidíte v grafoch.</p>
-      <p data-lang="ua">Облік клієнтів, записів, складу й виручки. Усе рахується автоматично, а підсумки видно на графіках.</p></div>
-    <div class="card reveal"><div class="ico i2">🌐</div><h3 data-lang="sk">Webová vizitka</h3><h3 data-lang="ua">Сайт-візитка</h3>
-      <p data-lang="sk">Jednostránkový web: služby, cenník, kontakt, mapa a tlačidlo rezervácie. Pohodlne funguje aj na mobile.</p>
-      <p data-lang="ua">Односторінковий сайт: послуги, ціни, контакти, мапа й кнопка запису. Зручно відкривається з телефона.</p></div>
-    <div class="card reveal"><div class="ico i3">🤖</div><h3 data-lang="sk">Chatbot</h3><h3 data-lang="ua">Чат-бот</h3>
-      <p data-lang="sk">Bot v Telegrame alebo na webe: odpovie na časté otázky a prijme žiadosť o termín aj v noci.</p>
-      <p data-lang="ua">Бот у Telegram або на сайті: відповідає на типові запитання й приймає заявки навіть уночі.</p></div>
-  </div>
+<section id="problem">
+  <span class="kicker" data-lang="sk">Poznáte to?</span><span class="kicker" data-lang="ua">Знайомо?</span>
+  <h2 data-lang="sk">Čo brzdí malú firmu</h2><h2 data-lang="ua">Що заважає малому бізнесу рости</h2>
+  <div class="grid g4"><div class="card reveal"><div class="ico">🔍</div><h3><span data-lang="sk">Klienti vás nenájdu</span><span data-lang="ua">Вас важко знайти</span></h3><p><span data-lang="sk">Máte len Facebook alebo telefón. Noví zákazníci hľadajú na Googli a idú tam, kde nájdu web.</span><span data-lang="ua">Є тільки Facebook або номер телефону. Нові клієнти шукають у Google і йдуть до тих, у кого є сайт.</span></p></div><div class="card reveal"><div class="ico">📞</div><h3><span data-lang="sk">Zmeškané hovory</span><span data-lang="ua">Пропущені дзвінки</span></h3><p><span data-lang="sk">Kým pracujete, telefón zvoní. Večer nikto neodpovedá a zákazník sa objedná inde.</span><span data-lang="ua">Поки ви з клієнтом, телефон дзвонить. Увечері ніхто не відповідає, і людина записується до інших.</span></p></div><div class="card reveal"><div class="ico">📒</div><h3><span data-lang="sk">Rezervácie všade</span><span data-lang="ua">Записи всюди</span></h3><p><span data-lang="sk">Zošit, správy, poznámky v mobile. Ľahko sa pomýlite v čase alebo na klienta zabudnete.</span><span data-lang="ua">Зошит, месенджери, нотатки в телефоні. Легко переплутати час або забути про клієнта.</span></p></div><div class="card reveal"><div class="ico">💸</div><h3><span data-lang="sk">Neviete, koľko ste zarobili</span><span data-lang="ua">Невідомо, скільки заробили</span></h3><p><span data-lang="sk">Tržby rátate ručne a nemáte čas zistiť, ktoré služby zarábajú najviac.</span><span data-lang="ua">Виручку рахуєте вручну, і немає часу зрозуміти, які послуги приносять найбільше.</span></p></div></div>
+</section>
+
+<section id="sluzby">
+  <span class="kicker" data-lang="sk">Riešenie</span><span class="kicker" data-lang="ua">Рішення</span>
+  <h2 data-lang="sk">Čo pre vás urobím</h2><h2 data-lang="ua">Що я зроблю для вас</h2>
+  <div class="grid"><div class="card reveal"><div class="ico">🌐</div><h3><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span></h3><p><span data-lang="sk">Jednostránkový web so službami, cenníkom, kontaktom, mapou a tlačidlom rezervácie.</span><span data-lang="ua">Односторінковий сайт з послугами, цінами, контактами, мапою та кнопкою запису.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>nájdu vás na Googli</li><li>zákazník vidí ceny a objedná sa za minútu</li><li>pohodlne funguje na mobile</li></ul><ul class="list" data-lang="ua"><li>вас знаходять у Google</li><li>клієнт бачить ціни й записується за хвилину</li><li>зручно відкривається з телефона</li></ul><div class="from"><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><b><span data-lang="sk">od 350 €</span><span data-lang="ua">від 6 000 грн</span></b></div></div><div class="card reveal"><div class="ico">🤖</div><h3><span data-lang="sk">Chatbot na rezervácie</span><span data-lang="ua">Чат-бот для запису</span></h3><p><span data-lang="sk">Bot v Telegrame alebo na webe, ktorý komunikuje so zákazníkmi namiesto vás.</span><span data-lang="ua">Бот у Telegram або на сайті, який спілкується з клієнтами замість вас.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>prijíma rezervácie 24/7, aj v noci</li><li>sám odpovie na časté otázky: ceny, adresa, otváracie hodiny</li><li>žiadosti vám prídu do Telegramu</li></ul><ul class="list" data-lang="ua"><li>приймає записи 24/7, навіть уночі</li><li>сам відповідає на типові запитання: ціни, адреса, години роботи</li><li>заявки приходять вам у Telegram</li></ul><div class="from"><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><b><span data-lang="sk">od 300 €</span><span data-lang="ua">від 5 000 грн</span></b></div></div><div class="card reveal"><div class="ico">📊</div><h3><span data-lang="sk">Excel / Google tabuľky</span><span data-lang="ua">Таблиці Excel / Google</span></h3><p><span data-lang="sk">Tabuľka na mieru pre vašu firmu: klienti, rezervácie, sklad a tržby.</span><span data-lang="ua">Таблиця під ваш бізнес: клієнти, записи, склад і виручка.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>všetky rezervácie a klienti na jednom mieste</li><li>tržby sa rátajú samy, s grafmi</li><li>vidíte, ktoré služby zarábajú najviac</li></ul><ul class="list" data-lang="ua"><li>усі записи й клієнти в одному місці</li><li>виручка рахується сама, з графіками</li><li>видно, які послуги заробляють найбільше</li></ul><div class="from"><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><b><span data-lang="sk">od 120 €</span><span data-lang="ua">від 2 000 грн</span></b></div></div></div>
+</section>
+
+<section id="pre-koho">
+  <span class="kicker" data-lang="sk">Pre koho</span><span class="kicker" data-lang="ua">Для кого</span>
+  <h2 data-lang="sk">Pracujem s malými firmami</h2><h2 data-lang="ua">Працюю з малим бізнесом</h2>
+  <div class="chips"><span class="chip reveal"><span data-lang="sk">Kaderníctva a salóny</span><span data-lang="ua">Салони краси й перукарні</span></span><span class="chip reveal"><span data-lang="sk">Nechtové a kozmetické štúdiá</span><span data-lang="ua">Манікюр і косметологія</span></span><span class="chip reveal"><span data-lang="sk">Inštalatéri a remeselníci</span><span data-lang="ua">Сантехніки й майстри</span></span><span class="chip reveal"><span data-lang="sk">Kaviarne a bistrá</span><span data-lang="ua">Кафе й кав’ярні</span></span><span class="chip reveal"><span data-lang="sk">Malé obchody</span><span data-lang="ua">Невеликі магазини</span></span></div>
+  <p class="after-chips" data-lang="sk">Nenašli ste sa? Napíšte mi a poradím, čo sa hodí práve vám.</p><p class="after-chips" data-lang="ua">Не знайшли себе? Напишіть, і я підкажу, що підійде саме вам.</p>
 </section>
 
 <section id="work">
@@ -300,7 +326,7 @@
   </div>
 </section>
 
-<section>
+<section id="ceny">
   <span class="kicker" data-lang="sk">Cenník</span><span class="kicker" data-lang="ua">Ціни</span>
   <h2><span data-lang="sk">Férové ceny</span><span data-lang="ua">Чесні ціни</span><span class="badge">−40 %</span></h2>
   <div class="card price-card reveal" data-lang="sk"><div class="scroll"><table class="price">
@@ -321,12 +347,18 @@
   </tbody></table></div><p class="note">Точну ціну назву після короткої розмови. Приклад для вашого бізнесу зроблю безкоштовно.</p></div>
 </section>
 
+<section id="faq">
+  <span class="kicker" data-lang="sk">Otázky</span><span class="kicker" data-lang="ua">Питання</span>
+  <h2 data-lang="sk">Časté otázky</h2><h2 data-lang="ua">Часті запитання</h2>
+  <div class="faq"><details class="reveal"><summary><span data-lang="sk">Musím sa vyznať v technike?</span><span data-lang="ua">Мені треба розумітися на техніці?</span></summary><p data-lang="sk">Nie. Všetko nastavím a ukážem vám, ako to používať. Stačí vám mobil alebo počítač.</p><p data-lang="ua">Ні. Я все налаштую й покажу, як цим користуватися. Вам потрібен лише телефон або комп’ютер.</p></details><details class="reveal"><summary><span data-lang="sk">Ako dlho to trvá?</span><span data-lang="ua">Скільки часу займає робота?</span></summary><p data-lang="sk">Tabuľka 1–3 dni, web a chatbot 3–7 dní.</p><p data-lang="ua">Таблиця — 1–3 дні, сайт і чат-бот — 3–7 днів.</p></details><details class="reveal"><summary><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">А якщо результат не сподобається?</span></summary><p data-lang="sk">Najprv vám zadarmo ukážem návrh pre vašu firmu. Dve kolá úprav sú v cene a doplatok platíte až po odovzdaní.</p><p data-lang="ua">Спочатку я безкоштовно покажу приклад саме для вас. Два раунди правок входять у ціну, а решту ви оплачуєте лише після здачі.</p></details><details class="reveal"><summary><span data-lang="sk">Kto bude neskôr meniť ceny a informácie?</span><span data-lang="ua">Хто потім змінюватиме ціни й інформацію?</span></summary><p data-lang="sk">Môžem ja v rámci podpory za 15 € mesačne, prvý mesiac je zadarmo.</p><p data-lang="ua">Можу я в межах підтримки за 400 грн на місяць, перший місяць безкоштовно.</p></details><details class="reveal"><summary><span data-lang="sk">Ako začať?</span><span data-lang="ua">Як почати?</span></summary><p data-lang="sk">Napíšte mi e-mail alebo do Telegramu a v krátkosti mi povedzte o svojej firme. Odpoviem do 24 hodín.</p><p data-lang="ua">Напишіть мені на пошту або в Telegram і коротко розкажіть про свій бізнес. Відповім протягом доби.</p></details></div>
+</section>
+
 <section id="contact">
   <div class="contact reveal">
     
     <div style="position:relative">
       <h2 data-lang="sk">Chcete ukážku pre svoju firmu?</h2><h2 data-lang="ua">Хочете приклад для свого бізнесу?</h2>
-      <p data-lang="sk">Napíšte mi — odpoviem do 24 hodín.</p><p data-lang="ua">Напишіть мені — відповім протягом доби.</p>
+      <p data-lang="sk">Napíšte mi — odpoviem do 24 hodín. Ukážka je zadarmo a k ničomu vás nezaväzuje.</p><p data-lang="ua">Напишіть мені — відповім протягом доби. Приклад безкоштовний і ні до чого не зобов’язує.</p>
       <div class="cta">
         <a class="btn main" href="mailto:stormspirit3415@gmail.com">✉️ stormspirit3415@gmail.com</a>
         <a class="btn ghost" href="https://t.me/WhyIsta">✈️ Telegram @WhyIsta</a>
