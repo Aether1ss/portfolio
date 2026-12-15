@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salón Lumi Košice — ukážková stránka</title>
+<meta name="description" content="Ukážková webová vizitka pre kadernícky a kozmetický salón. Fiktívny salón.">
+<style>
+  :root{--plum:#7a3e65;--rose:#f4e4ec;--ink:#2b2230;--muted:#6f6572;--bg:#fffafc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .demo{background:#2b2230;color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+  .demo a{color:#f6c1dc}
+  header{position:sticky;top:0;background:rgba(255,250,252,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eedde6;z-index:5}
+  .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+  .logo{font-weight:800;font-size:1.35rem;color:var(--plum);letter-spacing:.5px}
+  .nav a{color:var(--ink);text-decoration:none;margin-left:1.2rem;font-size:.95rem}
+  .nav .cta{background:var(--plum);color:#fff;padding:.5rem 1rem;border-radius:999px}
+  .hero{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 1.2rem}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin:0 0 1rem}
+  .hero p{color:var(--muted);font-size:1.1rem;margin:0 0 1.6rem}
+  .btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;font-weight:600}
+  .btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum);margin-left:.6rem}
+  .pic{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#f6c1dc,#7a3e65);display:flex;align-items:flex-end;padding:1.5rem;color:#fff;font-weight:600;box-shadow:0 20px 50px rgba(122,62,101,.25)}
+  section{max-width:1080px;margin:auto;padding:3.5rem 1.2rem}
+  h2{font-size:1.9rem;margin:0 0 1.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+  .card{background:#fff;border:1px solid #f0e2ea;border-radius:18px;padding:1.3rem}
+  .price{display:flex;justify-content:space-between;border-bottom:1px dashed #e6d3de;padding:.55rem 0}
+  .price b{color:var(--plum)}
+  .band{background:var(--rose)}
+  .quote{font-style:italic}
+  .quote small{display:block;font-style:normal;color:var(--muted);margin-top:.5rem}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  form{display:grid;gap:.7rem}
+  input,select,textarea{font:inherit;padding:.75rem;border:1px solid #e2cfda;border-radius:12px;background:#fff}
+  footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+  @media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.nav a:not(.cta){display:none}}
+  .lang{display:inline-flex;gap:3px;background:rgba(255,255,255,.15);padding:3px;border-radius:999px;margin-left:.8rem;vertical-align:middle}
+  .lang button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:.1rem .6rem;border-radius:999px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--plum)}
+  [data-lang]{display:none}
+  body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
+</style>
+</head>
+<body class="sk">
+<div class="demo"><span data-lang="sk">Ukážková stránka — fiktívny salón, vytvorené ako portfólio.</span><span data-lang="ua">Демонстраційна сторінка — салон вигаданий, зроблено для портфоліо.</span> <a href="../index.html"><span data-lang="sk">← späť na portfólio</span><span data-lang="ua">← назад до портфоліо</span></a>
+  <span class="lang"><button id="bsk" class="on" onclick="setLang('sk')">SK</button><button id="bua" onclick="setLang('ua')">UA</button></span></div>
+<header><div class="nav"><span class="logo"><span data-lang="sk">Salón Lumi</span><span data-lang="ua">Салон Lumi</span></span>
+<nav><a href="#sluzby"><span data-lang="sk">Služby</span><span data-lang="ua">Послуги</span></a><a href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a><a href="#recenzie"><span data-lang="sk">Recenzie</span><span data-lang="ua">Відгуки</span></a><a class="cta" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span></a></nav></div></header>
+
+<div class="hero">
+  <div>
+    <h1 data-lang="sk">Krásne vlasy a nechty v&nbsp;centre Košíc</h1>
+    <h1 data-lang="ua">Гарне волосся й нігті в&nbsp;центрі Кошиць</h1>
+    <p data-lang="sk">Strih, farbenie, manikúra a starostlivosť o pleť. Rezervujte si termín online za 30 sekúnd — bez telefonovania.</p>
+    <p data-lang="ua">Стрижка, фарбування, манікюр і догляд за шкірою. Записуйтеся онлайн за 30 секунд — без дзвінків.</p>
+    <a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span></a><a class="btn ghost" href="tel:+421900000000"><span data-lang="sk">Zavolať</span><span data-lang="ua">Подзвонити</span></a>
+  </div>
+  <div class="pic"><span data-lang="sk">Sem príde fotka salónu ✨</span><span data-lang="ua">Тут буде фото салону ✨</span></div>
+</div>
+
+<section id="sluzby">
+  <h2><span data-lang="sk">Naše služby</span><span data-lang="ua">Наші послуги</span></h2>
+  <div class="grid">
+    <div class="card"><h3>✂️ <span data-lang="sk">Kaderníctvo</span><span data-lang="ua">Перукарські послуги</span></h3><p><span data-lang="sk">Dámske a pánske strihy, fúkaná, spoločenské účesy.</span><span data-lang="ua">Жіночі та чоловічі стрижки, укладання, вечірні зачіски.</span></p></div>
+    <div class="card"><h3>🎨 <span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></h3><p><span data-lang="sk">Farbenie, melír, balayage. Konzultácia zdarma.</span><span data-lang="ua">Фарбування, мелірування, балаяж. Консультація безкоштовно.</span></p></div>
+    <div class="card"><h3>💅 <span data-lang="sk">Nechty</span><span data-lang="ua">Нігті</span></h3><p><span data-lang="sk">Manikúra, gélové nechty, pedikúra.</span><span data-lang="ua">Манікюр, гелеві нігті, педикюр.</span></p></div>
+    <div class="card"><h3>🌸 <span data-lang="sk">Kozmetika</span><span data-lang="ua">Косметологія</span></h3><p><span data-lang="sk">Úprava obočia, čistenie pleti, masky.</span><span data-lang="ua">Корекція брів, чистка обличчя, маски.</span></p></div>
+  </div>
+</section>
+
+<section id="cennik" class="band" style="max-width:none"><div style="max-width:1080px;margin:auto">
+  <h2><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></h2>
+  <div class="grid">
+    <div class="card">
+      <div class="price"><span><span data-lang="sk">Dámsky strih</span><span data-lang="ua">Жіноча стрижка</span></span><b><span data-lang="sk">od 25 €</span><span data-lang="ua">від 25 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Pánsky strih</span><span data-lang="ua">Чоловіча стрижка</span></span><b><span data-lang="sk">od 14 €</span><span data-lang="ua">від 14 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Fúkaná</span><span data-lang="ua">Укладання</span></span><b><span data-lang="sk">od 15 €</span><span data-lang="ua">від 15 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></span><b><span data-lang="sk">od 45 €</span><span data-lang="ua">від 45 €</span></b></div>
+    </div>
+    <div class="card">
+      <div class="price"><span><span data-lang="sk">Melír</span><span data-lang="ua">Мелірування</span></span><b><span data-lang="sk">od 60 €</span><span data-lang="ua">від 60 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></span><b><span data-lang="sk">od 20 €</span><span data-lang="ua">від 20 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Gélové nechty</span><span data-lang="ua">Гелеві нігті</span></span><b><span data-lang="sk">od 30 €</span><span data-lang="ua">від 30 €</span></b></div>
+      <div class="price"><span><span data-lang="sk">Úprava obočia</span><span data-lang="ua">Корекція брів</span></span><b><span data-lang="sk">od 8 €</span><span data-lang="ua">від 8 €</span></b></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="recenzie">
+  <h2><span data-lang="sk">Čo hovoria klientky</span><span data-lang="ua">Що кажуть клієнтки</span></h2>
+  <div class="grid">
+    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — tu budú skutočné hodnotenia z Google.“</span><span data-lang="ua">«Приклад відгуку — тут будуть справжні відгуки з Google».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — príjemné prostredie, presný čas.“</span><span data-lang="ua">«Приклад відгуку — затишно, приймають вчасно».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — rezervácia online je super.“</span><span data-lang="ua">«Приклад відгуку — онлайн-запис дуже зручний».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+  </div>
+</section>
+
+<section id="rezervacia" class="contact">
+  <div>
+    <h2><span data-lang="sk">Rezervácia</span><span data-lang="ua">Запис</span></h2>
+    <p data-lang="sk"><b>Adresa:</b> Hlavná 1, 040 01 Košice (ukážka)<br><b>Telefón:</b> +421 900 000 000<br><b>Otvorené:</b> Po–Pi 9:00–19:00, So 9:00–13:00</p>
+    <p data-lang="ua"><b>Адреса:</b> Hlavná 1, 040 01 Košice (приклад)<br><b>Телефон:</b> +421 900 000 000<br><b>Працюємо:</b> Пн–Пт 9:00–19:00, Сб 9:00–13:00</p>
+    <p data-lang="sk">Na skutočnej stránke tu bude mapa Google a odkaz na rezervačný systém alebo chatbot.</p>
+    <p data-lang="ua">На справжньому сайті тут буде Google-мапа й посилання на онлайн-запис або чат-бот.</p>
+  </div>
+  <form id="f" onsubmit="event.preventDefault();this.innerHTML=document.body.className==='ua'?'<p><b>Дякуємо!</b> Це приклад — на справжньому сайті заявка прийде на пошту салону.</p>':'<p><b>Ďakujeme!</b> Toto je ukážka — na skutočnej stránke príde žiadosť do e-mailu salónu.</p>'">
+    <input required placeholder="Meno" data-ua="Ім’я">
+    <input required type="tel" placeholder="Telefón" data-ua="Телефон">
+    <select><option data-ua="Жіноча стрижка">Dámsky strih</option><option data-ua="Фарбування">Farbenie</option><option data-ua="Манікюр">Manikúra</option><option data-ua="Інше">Iné</option></select>
+    <input type="date">
+    <textarea rows="3" placeholder="Poznámka" data-ua="Коментар"></textarea>
+    <button class="btn" style="border:0;cursor:pointer"><span data-lang="sk">Odoslať žiadosť</span><span data-lang="ua">Надіслати заявку</span></button>
+  </form>
+</section>
+<footer><span data-lang="sk">© Salón Lumi — ukážková stránka · Webová vizitka na mieru pre malé firmy</span><span data-lang="ua">© Салон Lumi — демонстраційна сторінка · Сайт-візитка під ключ для малого бізнесу</span></footer>
+<script>
+var TITLE={sk:document.title,ua:'Салон Lumi Košice — демонстраційна сторінка'};
+function setLang(l){
+  document.body.className=l;
+  document.getElementById('bsk').className=l==='sk'?'on':'';
+  document.getElementById('bua').className=l==='ua'?'on':'';
+  document.documentElement.lang=l==='ua'?'uk':'sk';
+  document.title=TITLE[l];
+  document.querySelectorAll('[data-ua]').forEach(function(el){
+    if(el.dataset.sk===undefined)el.dataset.sk=el.tagName==='OPTION'?el.textContent:el.placeholder;
+    var v=l==='ua'?el.dataset.ua:el.dataset.sk;
+    if(el.tagName==='OPTION')el.textContent=v;else el.placeholder=v;
+  });
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+if(location.hash==='#ua'||saved==='ua')setLang('ua');
+</script>
+</body>
+</html>
