@@ -4,87 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel: evidencia salónu — pred a po (ukážka)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#14182b;--muted:#5d6478;--bg:#f6f7fb;--line:#e6e8f0;--a1:#6c5ce7;--a2:#00b8d9;--xl:#107c41;--bad:#e5484d;--ok:#12a150}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  .wrap{max-width:1180px;margin:auto;padding:0 1.1rem}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
-  .back{text-decoration:none;color:var(--a1);font-weight:700}
-  .lang{display:flex;gap:4px;background:#eef0f6;padding:4px;border-radius:999px}
-  .lang button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:.3rem .8rem;border-radius:999px;cursor:pointer}
-  .lang button.on{background:#fff;color:var(--a1);box-shadow:0 2px 6px rgba(0,0,0,.1)}
-  h1{font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.02em;margin:.4rem 0 .3rem}
-  .sub{color:var(--muted);margin:0 0 1.4rem}
+  :root{--bg:#0d0b09;--bg2:#15120f;--bg3:#1c1814;--ink:#f2ebe1;--muted:#a1978a;--line:#2b2520;--warm:#e8763a;--amber:#f2b45c;--ok:#9fc27a;--bad:#e8763a;--xl:#1f6b44;--ease:cubic-bezier(.2,.8,.2,1)}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+  .wrap{max-width:1220px;margin:auto;padding:0 1.1rem}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0}
+  .back{text-decoration:none;color:var(--muted);font-weight:600;transition:color .3s}.back:hover{color:var(--warm)}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);padding:3px;border-radius:999px}
+  .lang button{border:0;background:transparent;color:var(--muted);font:600 .85rem "Inter",sans-serif;padding:.4rem .85rem;border-radius:999px;cursor:pointer;transition:.3s}
+  .lang button.on{background:var(--ink);color:var(--bg)}
+  h1{font:800 clamp(2rem,5vw,3.4rem)/1.02 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:1rem 0 .6rem;animation:up .9s var(--ease) both}
+  .sub{color:var(--muted);margin:0 0 1.8rem;max-width:640px;animation:up .9s .1s var(--ease) both}
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
   /* switch */
-  .switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:1.2rem;box-shadow:0 6px 20px -12px rgba(40,30,120,.3)}
-  .switch button{position:relative;z-index:1;border:0;background:transparent;font-weight:800;font-size:1rem;padding:.7rem 1.6rem;cursor:pointer;color:var(--muted);transition:color .3s}
-  .switch button.on{color:#fff}
-  .switch .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:12px;background:var(--bad);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .45s}
+  .switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:1.4rem;animation:up .9s .2s var(--ease) both}
+  .switch button{position:relative;z-index:1;border:0;background:transparent;font:700 1rem "Inter",sans-serif;padding:.7rem 1.8rem;cursor:pointer;color:var(--muted);transition:color .4s;min-height:44px}
+  .switch button.on{color:#140d08}
+  .switch .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--warm);transition:transform .5s var(--ease),background .5s}
   .switch.po .pill{transform:translateX(100%);background:var(--ok)}
   /* layout */
-  .layout{display:grid;grid-template-columns:1fr 300px;gap:1.2rem;align-items:start}
-  .side{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem;position:sticky;top:1rem}
-  .side h3{margin:.1rem 0 .6rem;font-size:1.05rem}
-  .side ul{list-style:none;padding:0;margin:0 0 1rem}
-  .side li{padding:.45rem 0 .45rem 1.7rem;position:relative;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.93rem}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.2rem;align-items:start}
+  .mode.on .layout{animation:up .6s var(--ease) both}
+  .side{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1.3rem;position:sticky;top:1rem}
+  .side h3{margin:.1rem 0 .8rem;font:700 1.15rem "Inter Tight",sans-serif}
+  .side ul{list-style:none;padding:0;margin:0 0 .8rem}
+  .side li{padding:.5rem 0 .5rem 1.8rem;position:relative;border-bottom:1px solid var(--line);color:var(--muted);font-size:.93rem}
   .side li:last-child{border:0}
-  .side li::before{position:absolute;left:0;top:.42rem;width:1.2rem;height:1.2rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:900}
-  .bad li::before{content:"✕";background:#ffeceb;color:var(--bad)}
-  .good li::before{content:"✓";background:#e8fbef;color:var(--ok)}
-  .dl{display:block;text-align:center;text-decoration:none;font-weight:700;padding:.75rem;border-radius:12px;background:var(--xl);color:#fff;transition:transform .2s}
-  .dl:hover{transform:translateY(-2px)}
-  .hint{font-size:.8rem;color:var(--muted);text-align:center;margin:.5rem 0 0}
+  .side li::before{position:absolute;left:0;top:.5rem;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:900}
+  .bad li::before{content:"✕";background:rgba(232,118,58,.15);color:var(--bad)}
+  .good li::before{content:"✓";background:rgba(159,194,122,.15);color:var(--ok)}
+  .mode.on .side li{animation:up .6s var(--ease) both}
+  .mode.on .side li:nth-child(2){animation-delay:.06s}.mode.on .side li:nth-child(3){animation-delay:.12s}.mode.on .side li:nth-child(4){animation-delay:.18s}.mode.on .side li:nth-child(5){animation-delay:.24s}.mode.on .side li:nth-child(6){animation-delay:.3s}
+  .hint{font-size:.82rem;color:var(--muted);margin:.4rem 0 0}
   /* excel window */
-  .win{background:#fff;border:1px solid #d5d9e0;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,40,80,.45)}
-  .bar{background:var(--xl);color:#fff;display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;font-size:.9rem;font-weight:600}
-  .bar .dots{display:flex;gap:6px}.bar .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.45)}
-  .fx{display:flex;border-bottom:1px solid #e3e6ea;font-size:.82rem;color:#555}
-  .fx span{padding:.35rem .7rem;border-right:1px solid #e3e6ea;font-weight:700;color:#333;min-width:56px}
-  .fx code{padding:.35rem .7rem;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .grid{max-height:560px;overflow:auto}
+  .win{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .bar{background:var(--xl);color:#eaf5ee;display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;font-size:.9rem;font-weight:600}
+  .bar .dots{display:flex;gap:6px}.bar .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .bar .dots i:first-child{background:#f2b45c}
+  .fx{display:flex;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted);background:var(--bg3)}
+  .fx span{padding:.4rem .7rem;border-right:1px solid var(--line);font-weight:700;color:var(--ink);min-width:56px}
+  .fx code{padding:.4rem .7rem;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--amber)}
+  .grid{max-height:560px;overflow:auto;scrollbar-color:var(--line) transparent}
   table.xl{border-collapse:collapse;font-size:.82rem;min-width:100%}
-  .xl th{position:sticky;top:0;background:#f3f4f6;color:#666;font-weight:500;border:1px solid #e1e4e8;padding:.2rem .5rem;z-index:1}
-  .xl td{border:1px solid #eceef1;padding:.28rem .6rem;white-space:nowrap}
-  .xl .rn{background:#f3f4f6;color:#888;text-align:center;width:38px;position:sticky;left:0}
-  .xl tr.h td:not(.rn){font-weight:700}
-  #pred .xl td:not(.rn){font-family:Calibri,"Segoe UI",sans-serif}
-  .xl.po tr.h td:not(.rn){background:#7a3e65;color:#fff}
-  .xl.po tr:not(.h):nth-child(odd) td:not(.rn){background:#fbf7fa}
+  .xl th{position:sticky;top:0;background:var(--bg3);color:var(--muted);font-weight:500;border:1px solid var(--line);padding:.25rem .5rem;z-index:1}
+  .xl td{border:1px solid var(--line);padding:.32rem .65rem;white-space:nowrap;color:#ddd3c6}
+  .xl .rn{background:var(--bg3);color:#6f665c;text-align:center;width:38px;position:sticky;left:0}
+  .xl tr.h td:not(.rn){font-weight:700;color:var(--ink)}
+  #pred .xl td:not(.rn){font-family:ui-monospace,Menlo,monospace;color:#9b9084}
+  .xl.po tr.h td:not(.rn){background:var(--warm);color:#140d08}
+  .xl.po tr:not(.h):nth-child(odd) td:not(.rn){background:rgba(255,255,255,.02)}
+  .xl tbody tr,.xl tr{transition:background .2s}
+  .xl.po tr:not(.h):hover td:not(.rn){background:rgba(232,118,58,.08)}
   .xl td.n{text-align:right}
-  .st{padding:.05rem .5rem;border-radius:6px;font-size:.76rem;font-weight:700}
-  .st.ok{background:#e8fbef;color:var(--ok)}.st.no{background:#ffeceb;color:var(--bad)}
-  .tabs{display:flex;gap:2px;background:#f3f4f6;border-top:1px solid #e1e4e8;padding:0 .5rem;overflow-x:auto}
-  .tabs button{border:0;background:transparent;padding:.5rem 1rem;font-size:.84rem;cursor:pointer;color:#555;border-bottom:3px solid transparent;white-space:nowrap}
-  .tabs button.on{background:#fff;color:var(--xl);font-weight:700;border-bottom-color:var(--xl)}
-  .sheet{display:none}.sheet.on{display:block;animation:fade .35s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .st{padding:.1rem .55rem;border-radius:999px;font-size:.74rem;font-weight:700}
+  .st.ok{background:rgba(159,194,122,.15);color:var(--ok)}.st.no{background:rgba(232,118,58,.15);color:var(--bad)}
+  tr.rowin{animation:row .5s var(--ease) both;animation-delay:calc(var(--i)*25ms)}
+  @keyframes row{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .tabs{display:flex;gap:2px;background:var(--bg3);border-top:1px solid var(--line);padding:0 .5rem;overflow-x:auto}
+  .tabs button{border:0;background:transparent;padding:.6rem 1rem;font:500 .84rem "Inter",sans-serif;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;transition:color .3s,background .3s}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button.on{background:var(--bg2);color:var(--ok);font-weight:700;border-bottom-color:var(--ok)}
+  .sheet{display:none}.sheet.on{display:block;animation:up .45s var(--ease) both}
   /* dashboard */
-  .dash{padding:1.2rem}
-  .dash h2{margin:0 0 1rem;color:#7a3e65;font-size:1.3rem}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem}
-  .kpis div{background:#fbf7fa;border:1px solid #efe2ea;border-radius:12px;padding:.8rem}
+  .dash{padding:1.3rem}
+  .dash h2{margin:0 0 1rem;color:var(--ink);font:800 1.5rem "Inter Tight",sans-serif;letter-spacing:-.02em}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1rem}
+  .kpis div{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:.9rem;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .go .kpis div{opacity:1;transform:none}
+  .go .kpis div:nth-child(2){transition-delay:.08s}.go .kpis div:nth-child(3){transition-delay:.16s}.go .kpis div:nth-child(4){transition-delay:.24s}
   .kpis span{display:block;font-size:.78rem;color:var(--muted)}
-  .kpis b{font-size:1.35rem;color:#7a3e65}
+  .kpis b{font:800 clamp(1.05rem,1.8vw,1.4rem) "Inter Tight",sans-serif;color:var(--amber);white-space:nowrap}
   .charts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-  .ch{border:1px solid var(--line);border-radius:12px;padding:.9rem}
+  .ch{border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--bg2)}
   .ch.wide{grid-column:1/-1}
-  .ch h4{margin:0 0 .7rem;font-size:.9rem}
+  .ch h4{margin:0 0 .8rem;font-size:.9rem;color:var(--ink)}
   .cols{display:flex;align-items:flex-end;gap:1rem;height:170px;padding-top:1.4rem}
   .col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
-  .col i{position:relative;display:block;width:70%;height:0;background:linear-gradient(#c98aa9,#7a3e65);border-radius:6px 6px 0 0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
-  .col em{position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;font-weight:700;white-space:nowrap}
+  .col i{position:relative;display:block;width:70%;height:0;background:linear-gradient(var(--amber),var(--warm));border-radius:6px 6px 0 0;transition:height 1.2s var(--ease)}
+  .col em{position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;font-weight:700;white-space:nowrap;color:var(--ink)}
   .col span{font-size:.75rem;color:var(--muted);margin-top:.3rem}
-  .br{display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.8rem}
-  .bt{background:#f3f1f6;border-radius:6px;height:14px;overflow:hidden}
-  .bt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a3e65,#c98aa9);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-  .br b{text-align:right}
+  .br{display:grid;grid-template-columns:130px 1fr 96px;align-items:center;gap:.6rem;margin:.4rem 0;font-size:.8rem;color:#ddd3c6}
+  .bt{background:var(--bg3);border-radius:6px;height:12px;overflow:hidden}
+  .bt i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--warm),var(--amber));border-radius:6px;transition:width 1.2s var(--ease)}
+  .br b{text-align:right;white-space:nowrap}
   .go .col i{height:var(--h)}.go .bt i{width:var(--w)}
+  .go .col:nth-child(2) i{transition-delay:.1s}.go .col:nth-child(3) i{transition-delay:.2s}
   [data-lang]{display:none}
   body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
+  body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
   .mode{display:none}.mode.on{display:block}
-  @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.br{grid-template-columns:96px minmax(30px,1fr) auto;font-size:.76rem}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.kpis div{opacity:1;transform:none}}
+  .fx{display:none}
 </style>
 </head>
 <body class="sk">
@@ -117,9 +132,8 @@
       <aside class="side bad">
         <h3 data-lang="sk">Čo je zle</h3><h3 data-lang="ua">Що не так</h3>
         <ul data-lang="sk"><li>dátumy v 4 rôznych formátoch</li><li>ceny ako text („8,-“, „25 eur“) — Excel ich nesčíta</li><li>ten istý klient zapísaný rôzne</li><li>služby raz veľkým, raz malým písmenom</li><li>prázdne a zdvojené riadky</li><li>„SPOLU? ???“ — žiadny súčet tržieb</li></ul>
-        <ul data-lang="ua"><li>дати у 4 різних форматах</li><li>ціни текстом («8,-», «25 євро») — Excel їх не підсумує</li><li>той самий клієнт записаний по-різному</li><li>послуги то з великої, то з малої літери</li><li>порожні й задвоєні рядки</li><li>«РАЗОМ? ???» — немає підсумку виручки</li></ul>
-        <a class="dl" href="pred-salon-evidencia.xlsx" download>⬇ <span data-lang="sk">Stiahnuť súbor „pred“</span><span data-lang="ua">Завантажити файл «до»</span></a>
-        <p class="hint" data-lang="sk">77 riadkov · otvorí sa v Exceli</p><p class="hint" data-lang="ua">77 рядків · відкривається в Excel</p>
+        <ul data-lang="ua"><li>дати у 4 різних форматах</li><li>ціни текстом («320,-», «1000 грн») — Excel їх не підсумує</li><li>той самий клієнт записаний по-різному</li><li>послуги то з великої, то з малої літери</li><li>порожні й задвоєні рядки</li><li>«РАЗОМ? ???» — немає підсумку виручки</li></ul>
+        <p class="hint" data-lang="sk">77 riadkov</p><p class="hint" data-lang="ua">77 рядків</p>
       </aside>
     </div>
   </div>
@@ -156,7 +170,6 @@
         <h3 data-lang="sk">Čo je lepšie</h3><h3 data-lang="ua">Що стало краще</h3>
         <ul data-lang="sk"><li>4 hárky: prehľad, služby, klienti, rezervácie</li><li>jednotný formát dátumu</li><li>služba, majsterka a stav sa vyberajú zo zoznamu</li><li>cena a meno klienta sa doplnia samy</li><li>karta klienta: počet návštev a útrata</li><li>tržby + grafy sa prepočítajú samy</li></ul>
         <ul data-lang="ua"><li>4 аркуші: огляд, послуги, клієнти, записи</li><li>єдиний формат дат</li><li>послуга, майстриня і статус — вибір зі списку</li><li>ціна та ім'я клієнта підставляються самі</li><li>картка клієнта: кількість візитів і витрати</li><li>виручка й графіки перераховуються самі</li></ul>
-        <a class="dl" href="po-salon-evidencia.xlsx" download>⬇ <span data-lang="sk">Stiahnuť súbor „po“</span><span data-lang="ua">Завантажити файл «після»</span></a>
         <p class="hint" data-lang="sk">234 rezervácií · kliknite na hárky dole</p><p class="hint" data-lang="ua">234 записів · клацніть на аркуші внизу</p>
       </aside>
     </div>
@@ -173,10 +186,10 @@ var UA={
  'dámsky strih':'жіноча стрижка','pánsky strih':'чоловіча стрижка','farbenie':'фарбування','melír':'мелірування',
  'fúkaná':'укладання','manikúra':'манікюр','gélové nechty':'гелеві нігті','úprava obočia':'корекція брів',
  'Dámsky':'Жіноча','Pánsky':'Чоловіча','Gélové':'Гелеві','Úprava':'Корекція',
- 'zrusila':'скасувала','volat!!':'подзвонити!!','zaplatila kartou':'оплатила карткою','dlzi 10e':'винна 10е',
- 'Služba':'Послуга','Cena (€)':'Ціна (€)','Trvanie (min)':'Тривалість (хв)',
+ 'zrusila':'скасувала','volat!!':'подзвонити!!','zaplatila kartou':'оплатила карткою','dlzi 10e':'винна 400 грн',
+ 'Služba':'Послуга','Cena (€)':'Ціна (грн)','Trvanie (min)':'Тривалість (хв)',
  'Meno a priezvisko':'Ім’я та прізвище','Telefón':'Телефон','Počet návštev':'Кількість візитів',
- 'Útrata spolu (€)':'Витрачено всього (€)','Posledná návšteva':'Останній візит',
+ 'Útrata spolu (€)':'Витрачено всього (грн)','Posledná návšteva':'Останній візит',
  'Dátum':'Дата','Čas':'Час','ID klienta':'ID клієнта','Majsterka':'Майстриня','Stav':'Статус',
  'Meno klienta':'Ім’я клієнта','Mesiac':'Місяць',
  'Hotovo':'Виконано','Zrušené':'Скасовано','Neprišiel':'Не прийшов',
@@ -186,17 +199,35 @@ var UA={
  'Tržby podľa služieb':'Виручка за послугами',
  'Prehľad':'Огляд','Služby':'Послуги','Klienti':'Клієнти','Rezervácie':'Записи','Hárok1':'Аркуш1'
 };
+/* UA: ціни в гривнях (приклад, курс умовний: 1 € = 40 грн) */
+var K=40;
+function fmt(x){var p=x.toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+p[1]}
+function money(t,n){var m;
+  if(m=/^([\d ]+),(\d\d) €$/.exec(t))return fmt((+m[1].replace(/ /g,'')+m[2]/100)*K)+' грн';
+  if(m=/^(\d+)(€| €| eur)$/.exec(t))return m[1]*K+' грн';
+  if(m=/^(\d+),-$/.exec(t))return m[1]*K+',-';
+  if(/^\d+$/.test(t)&&n.parentNode.cellIndex===4&&n.parentNode.closest('#pred'))return String(t*K);
+}
+
+var FN={'Katarína':'Катерина','Jana':'Яна','Eva':'Єва','Lenka':'Олена','Michal':'Мирослава','Andrea':'Андріана','Ivana':'Іванна','Peter':'Оксана','Mária':'Марія','Zuzana':'Зоряна','Veronika':'Вероніка','Lucia':'Людмила','Martina':'Марина','Petra':'Поліна',
+ 'Horváthová':'Гордієнко','Kováčová':'Коваленко','Molnárová':'Мельник','Tóthová':'Ткачук','Nová':'Новак','Szabó':'Шевчук','Baláž':'Бондар','Kollár':'Кравець','Bartošová':'Бойко','Vargová':'Василенко'};
+var FNL={};for(var k in FN)FNL[k.toLowerCase()]=FN[k].toLowerCase();
+function nameUA(t){var p=t.split(' '),o=[];for(var i=0;i<p.length;i++){var w=FN[p[i]]||FNL[p[i]];if(!w)return;o.push(w)}return o.join(' ')}
+var OPS=['67','50','93','97','63','66','68','73'];
+function phoneUA(t){var m=/^09(\d)(\d) (\d{3}) (\d{3})$/.exec(t);if(!m)return;var r=m[3]+m[4]+m[2];return '0'+OPS[(+m[1]+ +m[2])%8]+' '+r.slice(0,3)+' '+r.slice(3,5)+' '+r.slice(5)}
 var TITLE={sk:document.title,ua:'Excel: облік салону — до і після (приклад)'};
 function trText(l){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while(n=w.nextNode()){
     if(!n.parentNode.closest('.win'))continue;
     if(n._sk===undefined){var v=n.nodeValue,t=v.trim(),u=UA[t];
-      if(!u){var m=/^(\d+) eur$/.exec(t);if(m)u=m[1]+' євро'}
+      if(!u)u=money(t,n);
+      if(!u)u=nameUA(t)||phoneUA(t);
       if(!u)continue;n._sk=v;n._ua=v.replace(t,u)}
     n.nodeValue=l==='ua'?n._ua:n._sk}
 }
 function fx(f){if(document.body.className!=='ua')return f;
+  if(/^\d+$/.test(f))return String(f*K);
   return f.replace(/Rezervácie!/g,'Записи!').replace(/Služby!/g,'Послуги!').replace(/"Hotovo"/g,'"Виконано"')}
 function setLang(l){document.body.className=l;bsk.className=l==='sk'?'on':'';bua.className=l==='ua'?'on':'';
   document.documentElement.lang=l==='ua'?'uk':'sk';document.title=TITLE[l];trText(l);
@@ -210,12 +241,16 @@ function mode(m){
   bpred.className=m==='pred'?'on':'';bpo.className=m==='po'?'on':'';
   sw.className='switch '+m;
   if(m==='po'){var d=document.querySelector('#s-preh .dash');d.classList.remove('go');void d.offsetWidth;setTimeout(function(){d.classList.add('go')},60)}
+  cascade(document.getElementById(m));
   history.replaceState(null,'','#'+m+(document.body.className==='ua'?'-ua':''));
 }
+function cascade(root){var rows=root.querySelectorAll('table.xl tr:not(:first-child)');
+  for(var i=0;i<rows.length;i++){rows[i].classList.remove('rowin');if(i<30){void rows[i].offsetWidth;rows[i].style.setProperty('--i',i);rows[i].classList.add('rowin')}}}
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#tabs button').forEach(function(x){x.className=x===b?'on':''});
   document.querySelectorAll('#po .sheet').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.s)});
   fxc.textContent=b.dataset.c;fxv.textContent=fx(b.dataset.f);
+  var sh=document.getElementById(b.dataset.s);if(sh)cascade(sh);
   if(b.dataset.s==='s-preh'){var d=document.querySelector('#s-preh .dash');d.classList.remove('go');void d.offsetWidth;setTimeout(function(){d.classList.add('go')},60)}
 }});
 mode(/po/.test(location.hash)?'po':'pred');

@@ -5,42 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salón Lumi Košice — ukážková stránka</title>
 <meta name="description" content="Ukážková webová vizitka pre kadernícky a kozmetický salón. Fiktívny salón.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--plum:#7a3e65;--rose:#f4e4ec;--ink:#2b2230;--muted:#6f6572;--bg:#fffafc}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  .demo{background:#2b2230;color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
-  .demo a{color:#f6c1dc}
-  header{position:sticky;top:0;background:rgba(255,250,252,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eedde6;z-index:5}
-  .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
-  .logo{font-weight:800;font-size:1.35rem;color:var(--plum);letter-spacing:.5px}
-  .nav a{color:var(--ink);text-decoration:none;margin-left:1.2rem;font-size:.95rem}
-  .nav .cta{background:var(--plum);color:#fff;padding:.5rem 1rem;border-radius:999px}
-  .hero{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:4rem 1.2rem}
-  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin:0 0 1rem}
-  .hero p{color:var(--muted);font-size:1.1rem;margin:0 0 1.6rem}
-  .btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;font-weight:600}
-  .btn.ghost{background:transparent;color:var(--plum);border:2px solid var(--plum);margin-left:.6rem}
-  .pic{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#f6c1dc,#7a3e65);display:flex;align-items:flex-end;padding:1.5rem;color:#fff;font-weight:600;box-shadow:0 20px 50px rgba(122,62,101,.25)}
-  section{max-width:1080px;margin:auto;padding:3.5rem 1.2rem}
-  h2{font-size:1.9rem;margin:0 0 1.5rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
-  .card{background:#fff;border:1px solid #f0e2ea;border-radius:18px;padding:1.3rem}
-  .price{display:flex;justify-content:space-between;border-bottom:1px dashed #e6d3de;padding:.55rem 0}
-  .price b{color:var(--plum)}
-  .band{background:var(--rose)}
-  .quote{font-style:italic}
-  .quote small{display:block;font-style:normal;color:var(--muted);margin-top:.5rem}
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-  form{display:grid;gap:.7rem}
-  input,select,textarea{font:inherit;padding:.75rem;border:1px solid #e2cfda;border-radius:12px;background:#fff}
-  footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
-  @media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.nav a:not(.cta){display:none}}
-  .lang{display:inline-flex;gap:3px;background:rgba(255,255,255,.15);padding:3px;border-radius:999px;margin-left:.8rem;vertical-align:middle}
-  .lang button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:.1rem .6rem;border-radius:999px;cursor:pointer}
-  .lang button.on{background:#fff;color:var(--plum)}
+  :root{--bg:#f6efe9;--blush:#ecdcd2;--clay:#b9714f;--clay2:#9a5a3d;--ink:#2b1f1a;--muted:#7a6a61;--deep:#2f221c;--line:#e2d2c7;--ease:cubic-bezier(.2,.8,.2,1)}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 "Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+  h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+  .demo{background:var(--deep);color:#f3e7de;text-align:center;font-size:.85rem;padding:.45rem 1rem}
+  .demo a{color:#f0c7ad}
+  .lang{display:inline-flex;gap:3px;background:rgba(255,255,255,.12);padding:3px;border-radius:999px;margin-left:.8rem;vertical-align:middle}
+  .lang button{border:0;background:transparent;color:#f3e7de;font:inherit;font-weight:700;padding:.1rem .6rem;border-radius:999px;cursor:pointer}
+  .lang button.on{background:#f6efe9;color:var(--deep)}
+  header{position:sticky;top:0;background:rgba(246,239,233,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+  .nav{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem}
+  .logo{font-size:1.7rem;font-weight:700;color:var(--ink)}
+  .nav a{color:var(--ink);text-decoration:none;margin-left:1.4rem;font-size:.95rem;font-weight:500;position:relative}
+  .nav a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:var(--clay);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  .nav a:not(.cta):hover::after{transform:scaleX(1);transform-origin:left}
+  .nav .cta{background:var(--ink);color:#f6efe9;padding:.55rem 1.1rem;border-radius:999px;transition:background .3s}
+  .nav .cta:hover{background:var(--clay)}
+  .hero{max-width:1140px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4.5rem 1.25rem 5rem}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:0 0 1.2rem}
+  .hero p{color:var(--muted);font-size:1.12rem;margin:0 0 2rem;max-width:480px}
+  .hero>div:first-child>*{animation:up 1s var(--ease) both}
+  .hero>div:first-child>p{animation-delay:.15s}.hero>div:first-child>a{animation-delay:.3s}
+  @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .btn{display:inline-flex;align-items:center;min-height:48px;background:var(--clay);color:#fff;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600;transition:background .3s,transform .3s var(--ease)}
+  .btn:hover{background:var(--clay2);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:.6rem}
+  .btn.ghost:hover{background:var(--ink);color:#f6efe9}
+  .pic{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:2rem;color:#fff;font-weight:600;
+    background:linear-gradient(170deg,#f1d6c6,#d79f82 45%,#9a5a3d);animation:arch 1.4s var(--ease) both .1s}
+  .pic::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 40%);animation:drift 10s ease-in-out infinite}
+  .pic::after{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.5);top:14%;left:19%;animation:spin 30s linear infinite;border-style:dashed}
+  .pic span{position:relative;z-index:1;background:rgba(43,31,26,.35);backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:999px;font-size:.9rem}
+  @keyframes arch{from{clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px)}to{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px)}}
+  @keyframes drift{50%{transform:translate(12%,10%)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  section{max-width:1140px;margin:auto;padding:5rem 1.25rem}
+  h2{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.05;margin:0 0 2.2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.1rem}
+  .card{background:#fffaf6;border:1px solid var(--line);border-radius:22px;padding:1.6rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(90,50,30,.45);border-color:#d8b9a6}
+  .card h3{font-size:1.6rem;margin:.2rem 0 .4rem}
+  .card p{color:var(--muted);margin:0}
+  #sluzby .card{counter-increment:c}
+  #sluzby .card::before{content:"0" counter(c);display:block;font:600 .85rem "Manrope",sans-serif;color:var(--clay);margin-bottom:.8rem;letter-spacing:.05em}
+  .band{background:var(--deep);color:#f3e7de;max-width:none}
+  .band h2{color:#f6efe9}
+  .band .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  .band .card:hover{border-color:rgba(240,199,173,.5);box-shadow:none}
+  .price{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0}
+  .price>span{order:0}
+  .price::after{content:"";flex:1;order:1;border-bottom:1px dotted rgba(243,231,222,.3);transform:translateY(-4px)}
+  .price b{order:2;color:#f0c7ad;font-weight:600;white-space:nowrap}
+  .quote{font:italic 500 1.3rem/1.45 "Cormorant Garamond",serif;position:relative;border-left:3px solid var(--clay)}
+  .quote small{display:block;font:500 .85rem "Manrope",sans-serif;color:var(--muted);margin-top:.8rem}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .contact p{color:var(--muted)}.contact b{color:var(--ink)}
+  form{display:grid;gap:.75rem;background:#fffaf6;border:1px solid var(--line);border-radius:24px;padding:1.6rem}
+  input,select,textarea{font:inherit;font-size:16px;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .3s,box-shadow .3s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--clay);box-shadow:0 0 0 3px rgba(185,113,79,.18)}
+  footer{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:.9rem;border-top:1px solid var(--line)}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .grid>.reveal:nth-child(2){transition-delay:.1s}.grid>.reveal:nth-child(3){transition-delay:.2s}.grid>.reveal:nth-child(4){transition-delay:.3s}
+  .card.reveal.in:hover{transform:translateY(-6px)}
   [data-lang]{display:none}
   body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
+  body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+  @media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.hero{padding-top:2.5rem}.pic{max-width:380px;width:100%;margin:auto}.nav a:not(.cta){display:none}section{padding:3.5rem 1.25rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="sk">
@@ -52,71 +90,71 @@
 <div class="hero">
   <div>
     <h1 data-lang="sk">Krásne vlasy a nechty v&nbsp;centre Košíc</h1>
-    <h1 data-lang="ua">Гарне волосся й нігті в&nbsp;центрі Кошиць</h1>
+    <h1 data-lang="ua">Гарне волосся й нігті в&nbsp;центрі міста</h1>
     <p data-lang="sk">Strih, farbenie, manikúra a starostlivosť o pleť. Rezervujte si termín online za 30 sekúnd — bez telefonovania.</p>
     <p data-lang="ua">Стрижка, фарбування, манікюр і догляд за шкірою. Записуйтеся онлайн за 30 секунд — без дзвінків.</p>
     <a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span></a><a class="btn ghost" href="tel:+421900000000"><span data-lang="sk">Zavolať</span><span data-lang="ua">Подзвонити</span></a>
   </div>
-  <div class="pic"><span data-lang="sk">Sem príde fotka salónu ✨</span><span data-lang="ua">Тут буде фото салону ✨</span></div>
+  <div class="pic"><span data-lang="sk">Sem príde fotka salónu</span><span data-lang="ua">Тут буде фото салону</span></div>
 </div>
 
 <section id="sluzby">
-  <h2><span data-lang="sk">Naše služby</span><span data-lang="ua">Наші послуги</span></h2>
+  <h2 class="reveal"><span data-lang="sk">Naše služby</span><span data-lang="ua">Наші послуги</span></h2>
   <div class="grid">
-    <div class="card"><h3>✂️ <span data-lang="sk">Kaderníctvo</span><span data-lang="ua">Перукарські послуги</span></h3><p><span data-lang="sk">Dámske a pánske strihy, fúkaná, spoločenské účesy.</span><span data-lang="ua">Жіночі та чоловічі стрижки, укладання, вечірні зачіски.</span></p></div>
-    <div class="card"><h3>🎨 <span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></h3><p><span data-lang="sk">Farbenie, melír, balayage. Konzultácia zdarma.</span><span data-lang="ua">Фарбування, мелірування, балаяж. Консультація безкоштовно.</span></p></div>
-    <div class="card"><h3>💅 <span data-lang="sk">Nechty</span><span data-lang="ua">Нігті</span></h3><p><span data-lang="sk">Manikúra, gélové nechty, pedikúra.</span><span data-lang="ua">Манікюр, гелеві нігті, педикюр.</span></p></div>
-    <div class="card"><h3>🌸 <span data-lang="sk">Kozmetika</span><span data-lang="ua">Косметологія</span></h3><p><span data-lang="sk">Úprava obočia, čistenie pleti, masky.</span><span data-lang="ua">Корекція брів, чистка обличчя, маски.</span></p></div>
+    <div class="card reveal"><h3><span data-lang="sk">Kaderníctvo</span><span data-lang="ua">Перукарські послуги</span></h3><p><span data-lang="sk">Dámske a pánske strihy, fúkaná, spoločenské účesy.</span><span data-lang="ua">Жіночі та чоловічі стрижки, укладання, вечірні зачіски.</span></p></div>
+    <div class="card reveal"><h3><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></h3><p><span data-lang="sk">Farbenie, melír, balayage. Konzultácia zdarma.</span><span data-lang="ua">Фарбування, мелірування, балаяж. Консультація безкоштовно.</span></p></div>
+    <div class="card reveal"><h3><span data-lang="sk">Nechty</span><span data-lang="ua">Нігті</span></h3><p><span data-lang="sk">Manikúra, gélové nechty, pedikúra.</span><span data-lang="ua">Манікюр, гелеві нігті, педикюр.</span></p></div>
+    <div class="card reveal"><h3><span data-lang="sk">Kozmetika</span><span data-lang="ua">Косметологія</span></h3><p><span data-lang="sk">Úprava obočia, čistenie pleti, masky.</span><span data-lang="ua">Корекція брів, чистка обличчя, маски.</span></p></div>
   </div>
 </section>
 
-<section id="cennik" class="band" style="max-width:none"><div style="max-width:1080px;margin:auto">
-  <h2><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></h2>
+<div class="band"><section id="cennik">
+  <h2 class="reveal"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></h2>
   <div class="grid">
-    <div class="card">
-      <div class="price"><span><span data-lang="sk">Dámsky strih</span><span data-lang="ua">Жіноча стрижка</span></span><b><span data-lang="sk">od 25 €</span><span data-lang="ua">від 25 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Pánsky strih</span><span data-lang="ua">Чоловіча стрижка</span></span><b><span data-lang="sk">od 14 €</span><span data-lang="ua">від 14 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Fúkaná</span><span data-lang="ua">Укладання</span></span><b><span data-lang="sk">od 15 €</span><span data-lang="ua">від 15 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></span><b><span data-lang="sk">od 45 €</span><span data-lang="ua">від 45 €</span></b></div>
+    <div class="card reveal">
+      <div class="price"><span><span data-lang="sk">Dámsky strih</span><span data-lang="ua">Жіноча стрижка</span></span><b><span data-lang="sk">od 25 €</span><span data-lang="ua">від 1 000 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Pánsky strih</span><span data-lang="ua">Чоловіча стрижка</span></span><b><span data-lang="sk">od 14 €</span><span data-lang="ua">від 560 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Fúkaná</span><span data-lang="ua">Укладання</span></span><b><span data-lang="sk">od 15 €</span><span data-lang="ua">від 600 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></span><b><span data-lang="sk">od 45 €</span><span data-lang="ua">від 1 800 грн</span></b></div>
     </div>
-    <div class="card">
-      <div class="price"><span><span data-lang="sk">Melír</span><span data-lang="ua">Мелірування</span></span><b><span data-lang="sk">od 60 €</span><span data-lang="ua">від 60 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></span><b><span data-lang="sk">od 20 €</span><span data-lang="ua">від 20 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Gélové nechty</span><span data-lang="ua">Гелеві нігті</span></span><b><span data-lang="sk">od 30 €</span><span data-lang="ua">від 30 €</span></b></div>
-      <div class="price"><span><span data-lang="sk">Úprava obočia</span><span data-lang="ua">Корекція брів</span></span><b><span data-lang="sk">od 8 €</span><span data-lang="ua">від 8 €</span></b></div>
+    <div class="card reveal">
+      <div class="price"><span><span data-lang="sk">Melír</span><span data-lang="ua">Мелірування</span></span><b><span data-lang="sk">od 60 €</span><span data-lang="ua">від 2 400 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></span><b><span data-lang="sk">od 20 €</span><span data-lang="ua">від 800 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Gélové nechty</span><span data-lang="ua">Гелеві нігті</span></span><b><span data-lang="sk">od 30 €</span><span data-lang="ua">від 1 200 грн</span></b></div>
+      <div class="price"><span><span data-lang="sk">Úprava obočia</span><span data-lang="ua">Корекція брів</span></span><b><span data-lang="sk">od 8 €</span><span data-lang="ua">від 320 грн</span></b></div>
     </div>
   </div>
-</div></section>
+</section></div>
 
 <section id="recenzie">
-  <h2><span data-lang="sk">Čo hovoria klientky</span><span data-lang="ua">Що кажуть клієнтки</span></h2>
+  <h2 class="reveal"><span data-lang="sk">Čo hovoria klientky</span><span data-lang="ua">Що кажуть клієнтки</span></h2>
   <div class="grid">
-    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — tu budú skutočné hodnotenia z Google.“</span><span data-lang="ua">«Приклад відгуку — тут будуть справжні відгуки з Google».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
-    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — príjemné prostredie, presný čas.“</span><span data-lang="ua">«Приклад відгуку — затишно, приймають вчасно».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
-    <div class="card quote"><span data-lang="sk">„Ukážková recenzia — rezervácia online je super.“</span><span data-lang="ua">«Приклад відгуку — онлайн-запис дуже зручний».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+    <div class="card quote reveal"><span data-lang="sk">„Ukážková recenzia — tu budú skutočné hodnotenia z Google.“</span><span data-lang="ua">«Приклад відгуку — тут будуть справжні відгуки з Google».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+    <div class="card quote reveal"><span data-lang="sk">„Ukážková recenzia — príjemné prostredie, presný čas.“</span><span data-lang="ua">«Приклад відгуку — затишно, приймають вчасно».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
+    <div class="card quote reveal"><span data-lang="sk">„Ukážková recenzia — rezervácia online je super.“</span><span data-lang="ua">«Приклад відгуку — онлайн-запис дуже зручний».</span><small><span data-lang="sk">— meno klientky</span><span data-lang="ua">— ім’я клієнтки</span></small></div>
   </div>
 </section>
 
 <section id="rezervacia" class="contact">
   <div>
-    <h2><span data-lang="sk">Rezervácia</span><span data-lang="ua">Запис</span></h2>
+    <h2 class="reveal"><span data-lang="sk">Rezervácia</span><span data-lang="ua">Запис</span></h2>
     <p data-lang="sk"><b>Adresa:</b> Hlavná 1, 040 01 Košice (ukážka)<br><b>Telefón:</b> +421 900 000 000<br><b>Otvorené:</b> Po–Pi 9:00–19:00, So 9:00–13:00</p>
-    <p data-lang="ua"><b>Адреса:</b> Hlavná 1, 040 01 Košice (приклад)<br><b>Телефон:</b> +421 900 000 000<br><b>Працюємо:</b> Пн–Пт 9:00–19:00, Сб 9:00–13:00</p>
+    <p data-lang="ua"><b>Адреса:</b> вул. Центральна, 1 (приклад)<br><b>Телефон:</b> +380 00 000 00 00<br><b>Працюємо:</b> Пн–Пт 9:00–19:00, Сб 9:00–13:00</p>
     <p data-lang="sk">Na skutočnej stránke tu bude mapa Google a odkaz na rezervačný systém alebo chatbot.</p>
     <p data-lang="ua">На справжньому сайті тут буде Google-мапа й посилання на онлайн-запис або чат-бот.</p>
   </div>
-  <form id="f" onsubmit="event.preventDefault();this.innerHTML=document.body.className==='ua'?'<p><b>Дякуємо!</b> Це приклад — на справжньому сайті заявка прийде на пошту салону.</p>':'<p><b>Ďakujeme!</b> Toto je ukážka — na skutočnej stránke príde žiadosť do e-mailu salónu.</p>'">
+  <form id="f" class="reveal" onsubmit="event.preventDefault();this.innerHTML=document.body.className==='ua'?'<p><b>Дякуємо!</b> Це приклад — на справжньому сайті заявка прийде на пошту салону.</p>':'<p><b>Ďakujeme!</b> Toto je ukážka — na skutočnej stránke príde žiadosť do e-mailu salónu.</p>'">
     <input required placeholder="Meno" data-ua="Ім’я">
     <input required type="tel" placeholder="Telefón" data-ua="Телефон">
     <select><option data-ua="Жіноча стрижка">Dámsky strih</option><option data-ua="Фарбування">Farbenie</option><option data-ua="Манікюр">Manikúra</option><option data-ua="Інше">Iné</option></select>
     <input type="date">
     <textarea rows="3" placeholder="Poznámka" data-ua="Коментар"></textarea>
-    <button class="btn" style="border:0;cursor:pointer"><span data-lang="sk">Odoslať žiadosť</span><span data-lang="ua">Надіслати заявку</span></button>
+    <button class="btn"><span data-lang="sk">Odoslať žiadosť</span><span data-lang="ua">Надіслати заявку</span></button>
   </form>
 </section>
 <footer><span data-lang="sk">© Salón Lumi — ukážková stránka · Webová vizitka na mieru pre malé firmy</span><span data-lang="ua">© Салон Lumi — демонстраційна сторінка · Сайт-візитка під ключ для малого бізнесу</span></footer>
 <script>
-var TITLE={sk:document.title,ua:'Салон Lumi Košice — демонстраційна сторінка'};
+var TITLE={sk:document.title,ua:'Салон Lumi — демонстраційна сторінка'};
 function setLang(l){
   document.body.className=l;
   document.getElementById('bsk').className=l==='sk'?'on':'';
@@ -132,6 +170,9 @@ function setLang(l){
 }
 var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 if(location.hash==='#ua'||saved==='ua')setLang('ua');
+
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
 </script>
 </body>
 </html>
