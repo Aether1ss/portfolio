@@ -18,79 +18,94 @@ function canvasTex(w, h, draw) {
 }
 function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
-const FOAM = '#f3e6d2';
-function baseCoffee(ctx, S, inner, edge) {
-  const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.05, S / 2, S / 2, S / 2);
-  g.addColorStop(0, inner); g.addColorStop(0.78, edge); g.addColorStop(0.93, '#c9a27a'); g.addColorStop(1, '#e9d5b9');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+/* ---------- latte art, drawn like real milk foam on crema ---------- */
+// Soft fills and lines through the shadow trick: works in every browser (no ctx.filter needed).
+function blurDraw(ctx, path, color, blur, w = 0) {
+  ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = blur; ctx.shadowOffsetX = 6000; ctx.translate(-6000 / ctx.getTransform().a, 0);
+  ctx.fillStyle = ctx.strokeStyle = '#000'; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; path(); w ? ctx.stroke() : ctx.fill(); ctx.restore();
 }
-function soft(ctx, fn, color, blur = 6) { ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = blur; ctx.fillStyle = color; fn(); ctx.restore(); }
+function crema(ctx, S, { c0 = '#c98f52', c1 = '#a3602b', c2 = '#74390f', c3 = '#3f1d08', seed = 1, flecks = 1, light = 'rgba(214,160,100,.16)', dark = 'rgba(80,35,10,.22)' } = {}) {
+  const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(0.86, c2); g.addColorStop(1, c3);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  const r = rnd(seed);
+  for (let i = 0; i < 80; i++) { const a = r() * TAU, d = Math.sqrt(r()) * S * 0.48, x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d, rr = S * (0.015 + r() * 0.04); blurDraw(ctx, () => { ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); }, r() > 0.5 ? light : dark, S * 0.05); }
+  for (let i = 0; i < 6000 * flecks; i++) { // tiger flecks, denser towards the rim
+    const a = r() * TAU, d = Math.pow(r(), 0.45) * S * 0.5, x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d, rr = (0.7 + r() * 2) * S / 1024;
+    ctx.fillStyle = `rgba(${r() > 0.25 ? '55,22,5' : '240,196,138'},${(0.12 + r() * 0.5) * (0.25 + d / (S * 0.5))})`; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill();
+  }
+}
+function foam(ctx, S, path) {
+  blurDraw(ctx, path, 'rgba(226,196,156,.95)', S * 0.014); // creamy halo where the milk meets the crema
+  blurDraw(ctx, path, 'rgba(251,245,236,1)', S * 0.004);
+}
+const brown = (ctx, S, path, a = 0.8, w = 1) => blurDraw(ctx, path, `rgba(146,84,38,${a})`, S * 0.0035, S * 0.005 * w);
 function heartPath(ctx, cx, cy, s) {
-  ctx.beginPath();
-  ctx.moveTo(cx, cy + 0.95 * s);
+  ctx.beginPath(); ctx.moveTo(cx, cy + 0.95 * s);
   ctx.bezierCurveTo(cx - 1.25 * s, cy + 0.35 * s, cx - 1.15 * s, cy - 0.85 * s, cx - 0.42 * s, cy - 0.82 * s);
   ctx.bezierCurveTo(cx - 0.12 * s, cy - 0.8 * s, cx, cy - 0.55 * s, cx, cy - 0.42 * s);
   ctx.bezierCurveTo(cx, cy - 0.55 * s, cx + 0.12 * s, cy - 0.8 * s, cx + 0.42 * s, cy - 0.82 * s);
-  ctx.bezierCurveTo(cx + 1.15 * s, cy - 0.85 * s, cx + 1.25 * s, cy + 0.35 * s, cx, cy + 0.95 * s);
-  ctx.closePath();
+  ctx.bezierCurveTo(cx + 1.15 * s, cy - 0.85 * s, cx + 1.25 * s, cy + 0.35 * s, cx, cy + 0.95 * s); ctx.closePath();
 }
 const ART = {
-  heart: (ctx, S) => {
-    baseCoffee(ctx, S, '#9a6338', '#6e3f1f');
-    soft(ctx, () => { heartPath(ctx, S / 2, S / 2 + 6, S * 0.27); ctx.fill(); }, FOAM, 10);
-    ctx.strokeStyle = 'rgba(122,74,40,.55)'; ctx.lineWidth = 5;
-    for (const k of [0.78, 0.56, 0.34]) { heartPath(ctx, S / 2, S / 2 + 6 + (1 - k) * 34, S * 0.27 * k); ctx.stroke(); }
-    ctx.strokeStyle = '#8a5530'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(S / 2, S * 0.27); ctx.lineTo(S / 2, S * 0.74); ctx.stroke();
+  heart: (ctx, S) => { // layered heart: inner outlines converge at the tip, like a real pour
+    crema(ctx, S, { seed: 2, c0: '#b87a40', c1: '#9a5626', c2: '#6c330e' });
+    const cx = S / 2, tip = S * 0.76, s0 = S * 0.29;
+    foam(ctx, S, () => heartPath(ctx, cx, tip - 0.95 * s0, s0));
+    for (const k of [0.8, 0.62, 0.45, 0.3]) { const s = s0 * k; brown(ctx, S, () => heartPath(ctx, cx + (1 - k) * S * 0.006, tip - 0.95 * s - S * 0.012, s), 0.55 + (1 - k) * 0.3, 0.9); }
+    brown(ctx, S, () => { ctx.beginPath(); ctx.moveTo(cx, S * 0.27); ctx.quadraticCurveTo(cx + S * 0.008, S * 0.55, cx, tip + S * 0.03); }, 0.9, 1.1);
   },
-  rosetta: (ctx, S) => {
-    baseCoffee(ctx, S, '#a06a3d', '#704222');
-    const n = 9;
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1), y = S * (0.74 - t * 0.48), w = S * (0.36 - t * 0.25);
-      soft(ctx, () => { ctx.beginPath(); ctx.ellipse(S / 2, y, w, S * 0.05, 0, 0, TAU); ctx.fill(); }, FOAM, 4);
-      ctx.fillStyle = '#8f5a32'; ctx.beginPath(); ctx.ellipse(S / 2, y - S * 0.028, w * 0.92, S * 0.034, 0, 0, TAU); ctx.fill();
-    }
-    soft(ctx, () => { ctx.beginPath(); ctx.arc(S / 2, S * 0.22, S * 0.035, 0, TAU); ctx.fill(); }, FOAM, 4);
-    ctx.strokeStyle = '#8a5530'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(S / 2, S * 0.18); ctx.lineTo(S / 2, S * 0.8); ctx.stroke();
+  rosetta: (ctx, S) => { // stacked wavy leaves with a pull-through stem
+    crema(ctx, S, { seed: 4, c0: '#b87a40', c1: '#9a5626', c2: '#6c330e' });
+    const cx = S / 2, n = 11, L = [];
+    for (let i = 0; i < n; i++) { const t = i / (n - 1); L.push({ y: S * (0.74 - t * 0.47), w: S * (0.34 - t * 0.25), h: S * (0.06 - t * 0.02) }); }
+    L.forEach(l => foam(ctx, S, () => { ctx.beginPath(); ctx.ellipse(cx, l.y, l.w, l.h, 0, 0, TAU); }));
+    L.forEach((l, i) => i && brown(ctx, S, () => { ctx.beginPath(); for (let a = 0; a <= 1; a += 0.04) { const th = Math.PI * (1.08 + a * 0.84), x = cx + Math.cos(th) * l.w * 0.96, y = l.y + Math.sin(th) * l.h * 0.9 + Math.sin(a * 18) * S * 0.002; a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }, 0.75, 0.8));
+    foam(ctx, S, () => heartPath(ctx, cx, S * 0.22, S * 0.05));
+    brown(ctx, S, () => { ctx.beginPath(); ctx.moveTo(cx, S * 0.17); ctx.quadraticCurveTo(cx - S * 0.01, S * 0.5, cx, S * 0.82); }, 0.9, 1);
   },
-  tulip: (ctx, S) => {
-    baseCoffee(ctx, S, '#9c6539', '#6b3d1d');
-    const b = [[0.66, 0.19], [0.47, 0.15], [0.31, 0.11]];
-    b.forEach(([y, r], i) => {
-      soft(ctx, () => { ctx.beginPath(); ctx.arc(S / 2, S * y, S * r, 0, TAU); ctx.fill(); }, FOAM, 6);
-      if (i < b.length) { ctx.strokeStyle = 'rgba(130,80,45,.6)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(S / 2, S * y + S * r * 0.25, S * r * 0.75, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
-    });
-    ctx.strokeStyle = '#8a5530'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(S / 2, S * 0.18); ctx.lineTo(S / 2, S * 0.86); ctx.stroke();
+  tulip: (ctx, S) => { // three pushed blobs
+    crema(ctx, S, { seed: 6, c0: '#b87a40', c1: '#9a5626', c2: '#6c330e' });
+    const cx = S / 2, b = [[0.66, 0.2, 0.16], [0.46, 0.15, 0.12], [0.31, 0.105, 0.085]];
+    b.forEach(([y, rx, ry]) => foam(ctx, S, () => { ctx.beginPath(); ctx.ellipse(cx, S * y, S * rx, S * ry, 0, 0, TAU); }));
+    b.forEach(([y, rx, ry], i) => { if (i === b.length - 1) return; for (const k of [0.78, 0.55]) brown(ctx, S, () => { ctx.beginPath(); ctx.ellipse(cx, S * y + S * ry * (1 - k) * 0.9, S * rx * k, S * ry * k, 0, Math.PI * 1.08, Math.PI * 1.92); }, 0.7, 0.8); });
+    brown(ctx, S, () => { ctx.beginPath(); ctx.moveTo(cx, S * 0.2); ctx.quadraticCurveTo(cx + S * 0.008, S * 0.55, cx, S * 0.87); }, 0.9, 1);
   },
-  crema: (ctx, S) => {
-    const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    g.addColorStop(0, '#d39a5a'); g.addColorStop(0.6, '#a8692f'); g.addColorStop(0.95, '#6d3a17'); g.addColorStop(1, '#4a2410');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
-    const r = rnd(7);
-    for (let i = 0; i < 140; i++) { ctx.fillStyle = `rgba(${r() > .5 ? '90,45,18' : '235,190,130'},${0.08 + r() * 0.15})`; ctx.beginPath(); ctx.ellipse(S / 2 + (r() - .5) * S * .8, S / 2 + (r() - .5) * S * .8, 2 + r() * 10, 1 + r() * 3, r() * TAU, 0, TAU); ctx.fill(); }
+  crema: (ctx, S) => { // espresso: hazelnut crema with tiger stripes
+    crema(ctx, S, { c0: '#d9a062', c1: '#b8743a', c2: '#83461a', c3: '#4a220a', seed: 8, flecks: 1.6, light: 'rgba(236,190,128,.45)' });
+    const r = rnd(12);
+    for (let i = 0; i < 26; i++) { const a0 = r() * TAU, rr = S * (0.12 + r() * 0.3); brown(ctx, S, () => { ctx.beginPath(); ctx.arc(S / 2, S / 2, rr, a0, a0 + 0.4 + r() * 0.8); }, 0.25 + r() * 0.2, 1.5 + r() * 2); }
   },
-  cocoa: (ctx, S) => {
-    const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    g.addColorStop(0, '#5a2f1a'); g.addColorStop(0.9, '#3d1f10'); g.addColorStop(1, '#2a150b');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
-    const r = rnd(3);
-    for (let i = 0; i < 900; i++) { ctx.fillStyle = `rgba(120,70,40,${r() * 0.5})`; const a = r() * TAU, d = Math.sqrt(r()) * S * 0.33; ctx.fillRect(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, 2, 2); }
+  cocoa: (ctx, S) => { // glossy chocolate with cocoa dust and tiny bubbles at the rim
+    crema(ctx, S, { c0: '#6a3a20', c1: '#55291a', c2: '#3d1d10', c3: '#24100a', seed: 3, flecks: 0.6, light: 'rgba(130,75,45,.4)', dark: 'rgba(25,10,5,.4)' });
+    const r = rnd(5);
+    for (let i = 0; i < 4000; i++) { const a = r() * TAU, d = Math.sqrt(r()) * S * 0.3; ctx.fillStyle = `rgba(150,95,60,${r() * 0.55})`; ctx.fillRect(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, 2.4, 2.4); }
+    for (let i = 0; i < 160; i++) { const a = r() * TAU, d = S * (0.44 + r() * 0.05), x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d, rr = S * (0.003 + r() * 0.008); ctx.strokeStyle = 'rgba(200,150,120,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.stroke(); }
   },
-  swirl: (ctx, S) => {
-    ctx.fillStyle = '#e8d6bd'; ctx.fillRect(0, 0, S, S);
-    ctx.strokeStyle = 'rgba(140,88,50,.55)'; ctx.lineCap = 'round';
-    for (let k = 0; k < 2; k++) { ctx.lineWidth = 14 - k * 6; ctx.beginPath();
-      for (let a = 0; a < TAU * 2.6; a += 0.05) { const rr = 8 + a * 15 + k * 10; const x = S / 2 + Math.cos(a + k) * rr, y = S / 2 + Math.sin(a + k) * rr; a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke(); }
+  swirl: (ctx, S) => { // cold foam with coffee marbling
+    ctx.fillStyle = '#eadbc5'; ctx.fillRect(0, 0, S, S);
+    const r = rnd(9);
+    for (let k = 0; k < 3; k++) brown(ctx, S, () => { ctx.beginPath(); for (let a = 0; a < TAU * 2.4; a += 0.04) { const rr = S * (0.02 + a * 0.028 + k * 0.02), x = S / 2 + Math.cos(a + k * 2) * rr, y = S / 2 + Math.sin(a + k * 2) * rr; a ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }, 0.35 - k * 0.08, 5 - k);
+    for (let i = 0; i < 3000; i++) { ctx.fillStyle = `rgba(${r() > .5 ? '255,255,255' : '150,100,60'},${r() * 0.2})`; ctx.beginPath(); ctx.arc(r() * S, r() * S, 1 + r() * 2, 0, TAU); ctx.fill(); }
   },
 };
 const artCache = {};
 function microfoam(ctx, S, k) {
   const r = rnd(k.length * 31);
-  for (let i = 0; i < 6000; i++) { ctx.fillStyle = r() > .5 ? 'rgba(255,248,236,.10)' : 'rgba(70,35,15,.08)'; ctx.beginPath(); ctx.arc(r() * S, r() * S, 0.3 + r() * 1.1, 0, TAU); ctx.fill(); }
-  const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.36, S / 2, S / 2, S / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,30,10,.22)'); ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  for (let i = 0; i < 9000; i++) { ctx.fillStyle = r() > .5 ? 'rgba(255,250,240,.10)' : 'rgba(70,35,15,.07)'; ctx.beginPath(); ctx.arc(r() * S, r() * S, (0.5 + r() * 1.6) * S / 1024, 0, TAU); ctx.fill(); }
 }
-const artTex = k => artCache[k] || (artCache[k] = canvasTex(1024, 1024, (c) => { c.scale(2, 2); ART[k](c, 512); microfoam(c, 512, k); }));
+const artTex = k => artCache[k] || (artCache[k] = canvasTex(1024, 1024, (c, S) => { ART[k](c, S); microfoam(c, S, k); }));
+// liquid seen through glass: soft layers with streaks where coffee sinks into milk
+function marbleTex(stops, { seed = 1, streaks = 40, col = 'rgba(90,45,18,.5)', from = 0.3, to = 0.75 } = {}) {
+  return canvasTex(512, 512, (c, w, h) => {
+    const g = c.createLinearGradient(0, h, 0, 0); stops.forEach(([o, cc]) => g.addColorStop(o, cc)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const r = rnd(seed);
+    c.lineCap = 'round'; c.strokeStyle = col;
+    for (let i = 0; i < streaks; i++) { const x0 = r() * w, y0 = h * (1 - to) + r() * h * (to - from) * 0.3, len = h * (0.06 + r() * 0.28), sw = 5 + r() * 12, drift = (r() - 0.5) * 16;
+      for (let k = 5; k >= 1; k--) { c.globalAlpha = 0.11; c.lineWidth = sw * k / 2.5; c.beginPath(); c.moveTo(x0, y0); c.bezierCurveTo(x0 + drift, y0 + len * 0.3, x0 - drift, y0 + len * 0.7, x0 + drift * 0.5, y0 + len * (0.55 + k * 0.09)); c.stroke(); } }
+    c.globalAlpha = 1;
+  });
+}
 const gradTex = stops => canvasTex(4, 256, (c, w, h) => { const g = c.createLinearGradient(0, h, 0, 0); stops.forEach(([o, col]) => g.addColorStop(o, col)); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 const blobTex = canvasTex(128, 128, (c, S) => { const g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, S, S); });
 const shadowTex = canvasTex(128, 128, (c, S) => { const g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.55, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, S, S); });
@@ -146,13 +161,17 @@ function glazeTex(color, circ, len, { clayTo = 0, clay = '#c49a72', logo = false
 const glaze = (map, rough = 0.28) => new THREE.MeshPhysicalMaterial({ map, roughness: rough, clearcoat: 0.85, clearcoatRoughness: 0.1, envMapIntensity: 1 });
 
 /* ---------- cup: outer wall with foot, rolled rim, glazed inside ---------- */
-function vessel({ h, r, th, outer, inner = '#f3e8d9', foot = 0.016, logo = false, dark = false, clay = '#c49a72', glass = false }) {
+function frostMat(to) { // condensation haze on a cold glass, strongest below the liquid line
+  const a = canvasTex(256, 512, (c, w, h) => { const g = c.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#555'); g.addColorStop(to * 0.9, '#4a4a4a'); g.addColorStop(to, '#1c1c1c'); g.addColorStop(1, '#151515'); c.fillStyle = g; c.fillRect(0, 0, w, h); const r = rnd(13); for (let i = 0; i < 3500; i++) { const y = h * (1 - r() * to); c.fillStyle = `rgba(255,255,255,${r() * 0.5})`; c.beginPath(); c.arc(r() * w, y, 0.5 + r() * 1.5, 0, TAU); c.fill(); } });
+  a.colorSpace = THREE.NoColorSpace; const m = glassMat(0.55); m.alphaMap = a; m.roughness = 0.25; return m;
+}
+function vessel({ h, r, th, outer, inner = '#f3e8d9', foot = 0.016, logo = false, dark = false, clay = '#c49a72', glass = false, frost = 0 }) {
   const n = 40, base = Math.max(th * 1.7, foot + 0.02), r0 = r(0);
   const out = [[0.001, 0.012], [r0 * 0.74, 0.012], [r0 * 0.78, 0], [r0 * 0.9, 0], [r0 * 0.96, 0.004]];
   for (let i = 0; i <= n; i++) { const t = i / n; out.push([r(t), foot + t * (h - foot)]); }
   const g = new THREE.Group(), O = resample(out, 90), circ = TAU * (r0 + r(1)) / 2;
   const clayTo = glass ? 0 : (() => { let d = 0; for (let i = 1; i < O.pts.length; i++) { d += O.pts[i].distanceTo(O.pts[i - 1]); if (O.pts[i].y > foot + 0.035) return d / O.len; } return 0; })();
-  const outerMat = glass ? glassMat() : glaze(glazeTex(outer, circ, O.len, { clayTo, logo, dark, clay }));
+  const outerMat = glass ? (frost ? frostMat(frost) : glassMat()) : glaze(glazeTex(outer, circ, O.len, { clayTo, logo, dark, clay }));
   g.add(new THREE.Mesh(new THREE.LatheGeometry(O.pts, 128, Math.PI), outerMat));
   // inside, from the rim down to the bottom centre
   const inn = [];
@@ -194,7 +213,7 @@ function surface(v, fill, tex, { dome = 0.014, ring = '#ead9c1', tube = 0.011 } 
   const geo = new THREE.RingGeometry(0.0005, r - 0.002, 112, 16), p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { const d = Math.hypot(p.getX(i), p.getY(i)) / r; p.setZ(i, dome * (1 - d * d)); }
   geo.computeVertexNormals();
-  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: tex, bumpMap: foamBump, bumpScale: 0.35, roughness: 0.5, sheen: 0.2, sheenRoughness: 0.6, sheenColor: 0xfff4e6 }));
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: tex, bumpMap: foamBump, bumpScale: 0.35, roughness: 0.5, envMapIntensity: 0.55 }));
   m.rotation.x = -Math.PI / 2; m.rotation.z = Math.PI; g.add(m);
   if (ring) { const t = new THREE.Mesh(new THREE.TorusGeometry(r - tube * 0.7, tube, 10, 112), new THREE.MeshStandardMaterial({ color: ring, roughness: 0.6 })); t.rotation.x = Math.PI / 2; g.add(t); }
   g.position.y = y; return g;
@@ -207,6 +226,7 @@ function liquidBody(v, fill, tex, top, opts) {
   g.add(surface(v, fill, top, opts));
   return g;
 }
+function contact(R, y, o = 0.85) { const m = shadow(R * 0.95); m.material.opacity = o; m.position.y = y + 0.002; return m; }
 function shadow(R) { const m = new THREE.Mesh(new THREE.PlaneGeometry(R * 3, R * 3), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -0.002; m.renderOrder = -1; return m; }
 
 /* ---------- small props ---------- */
@@ -277,44 +297,45 @@ const BUILD = {
     const g = new THREE.Group(), r = shape({ rb: 0.19, rt: 0.29, belly: 0.035 });
     const sc = saucer('#efe5d7', 0.58), v = vessel({ h: 0.42, r, th: 0.03, outer: '#efe5d7', logo: true, clay: '#cfae8b' });
     v.position.y = sc.userData.well; v.add(surface(v, 0.78, artTex('crema'), { dome: 0.006, ring: '#7a4320', tube: 0.008 }));
-    handle(v, r, 0.42, glaze(glazeTex('#efe5d7', 1, 0.3, { speck: .5 })), { a1: 0.74, a2: 0.34, out: 0.12, tube: 0.024 });
+    handle(v, r, 0.42, glaze(glazeTex('#efe5d7', 1, 0.3, { speck: .5 })), { a1: 0.74, a2: 0.34, out: 0.13, tube: 0.03, flat: 0.62 });
     const sp = spoon(0.26, 0.04); sp.position.set(-0.12, 0.066, 0.43); sp.rotation.set(0, -Math.PI / 2 - 0.3, 0);
     const c1 = sugarCube(2); c1.position.set(0.33, 0.094, 0.24); c1.rotation.y = 0.4;
-    g.add(sc, v, sp, c1, shadow(0.58)); g.userData.top = v.position.y + v.userData.inner(0.78).y; return g;
+    g.add(sc, v, sp, c1, contact(0.22, sc.userData.well), shadow(0.58)); g.userData.top = v.position.y + v.userData.inner(0.78).y; return g;
   },
   cappuccino() {
     const g = new THREE.Group(), r = shape({ rb: 0.29, rt: 0.56, belly: 0.03, pow: 0.7 }), col = '#c4673d';
     const sc = saucer('#efe3d3', 0.88), v = vessel({ h: 0.62, r, th: 0.032, outer: col, logo: true, clay: '#d3a984' });
     v.position.y = sc.userData.well; v.add(surface(v, 0.9, artTex('heart')));
-    handle(v, r, 0.62, glaze(glazeTex(col, 1, 0.4, { seed: 5 })), { a1: 0.8, a2: 0.36, out: 0.16 });
+    handle(v, r, 0.62, glaze(glazeTex(col, 1, 0.4, { seed: 5 })), { a1: 0.8, a2: 0.36, out: 0.17, tube: 0.046, flat: 0.6 });
     const sp = spoon(0.4, 0.058); sp.position.set(-0.17, 0.058, 0.62); sp.rotation.set(0, -Math.PI / 2 - 0.3, 0);
-    g.add(sc, v, sp, shadow(0.88)); g.userData.top = v.position.y + v.userData.inner(0.9).y; return g;
+    g.add(sc, v, sp, contact(0.32, sc.userData.well), shadow(0.88)); g.userData.top = v.position.y + v.userData.inner(0.9).y; return g;
   },
   flatwhite() {
     const g = new THREE.Group(), r = shape({ rb: 0.26, rt: 0.45, belly: 0.05, pow: 0.9 }), col = '#2b221c';
     const sc = saucer('#1f1813', 0.76, { dark: true }), v = vessel({ h: 0.5, r, th: 0.03, outer: col, inner: '#f1e6d6', logo: true, dark: true, clay: '#8a6a52' });
     v.position.y = sc.userData.well; v.add(surface(v, 0.9, artTex('tulip')));
-    handle(v, r, 0.5, glaze(glazeTex(col, 1, 0.4, { dark: true })), { a1: 0.78, a2: 0.36, out: 0.14 });
+    handle(v, r, 0.5, glaze(glazeTex(col, 1, 0.4, { dark: true })), { a1: 0.78, a2: 0.36, out: 0.15, tube: 0.04, flat: 0.6 });
     const b = biscuit(); b.position.set(-0.28, 0.086, 0.5); b.rotation.set(-0.12, 0.35, 0);
-    g.add(sc, v, b, shadow(0.76)); g.userData.top = v.position.y + v.userData.inner(0.9).y; return g;
+    g.add(sc, v, b, contact(0.29, sc.userData.well), shadow(0.76)); g.userData.top = v.position.y + v.userData.inner(0.9).y; return g;
   },
   latte() {
     const g = new THREE.Group(), r = shape({ rb: 0.3, rt: 0.36, pow: 1 });
     const sc = saucer('#efe3d3', 0.62), v = vessel({ h: 1.05, r, th: 0.022, glass: true, foot: 0.06 }); v.position.y = sc.userData.well;
-    v.add(liquidBody(v, 0.88, gradTex([[0, '#3b1f10'], [0.16, '#5e3218'], [0.3, '#a8784c'], [0.46, '#dcc3a3'], [0.84, '#ecdcc6'], [1, '#f7eee2']]), artTex('rosetta'), { dome: 0.02, ring: '#f4ead9', tube: 0.014 }));
+    v.add(liquidBody(v, 0.88, marbleTex([[0, '#3b1f10'], [0.16, '#5e3218'], [0.3, '#a8784c'], [0.46, '#dcc3a3'], [0.84, '#ecdcc6'], [1, '#f7eee2']], { seed: 3, streaks: 0 }), artTex('rosetta'), { dome: 0.02, ring: '#f4ead9', tube: 0.014 }));
     handle(v, r, 1.05, glassMat(0.2), { a1: 0.76, a2: 0.3, out: 0.17, tube: 0.03 });
-    g.add(sc, v, shadow(0.62)); g.userData.top = v.position.y + v.userData.inner(0.88).y; return g;
+    g.add(sc, v, contact(0.32, sc.userData.well, 0.6), shadow(0.62)); g.userData.top = v.position.y + v.userData.inner(0.88).y; return g;
   },
   iced() {
     const g = new THREE.Group(), r = shape({ rb: 0.3, rt: 0.42, pow: 1 });
-    const co = coaster(0.56), v = vessel({ h: 1.0, r, th: 0.022, glass: true, foot: 0.07 }); v.position.y = co.userData.top;
-    v.add(liquidBody(v, 0.82, gradTex([[0, '#efe2cf'], [0.4, '#e2c9a6'], [0.6, '#a5703f'], [0.84, '#5e3216'], [1, '#b88d5f']]), artTex('swirl'), { dome: 0.004, ring: '#c9a37b', tube: 0.008 }));
+    const co = coaster(0.56), v = vessel({ h: 1.0, r, th: 0.022, glass: true, foot: 0.07, frost: 0.8 }); v.position.y = co.userData.top;
+    v.add(liquidBody(v, 0.82, marbleTex([[0, '#f1e6d6'], [0.38, '#e6d2b5'], [0.56, '#a5703f'], [0.8, '#5a2f14'], [1, '#7a4421']], { seed: 7, streaks: 34, col: 'rgba(95,48,18,.55)', from: 0.2, to: 0.62 }), artTex('swirl'), { dome: 0.004, ring: '#c9a37b', tube: 0.008 }));
     const ice = new THREE.MeshPhysicalMaterial({ color: 0xf2f8fa, roughness: 0.12, transparent: true, opacity: 0.5, clearcoat: 1, envMapIntensity: 1.8, bumpMap: foamBump, bumpScale: 0.4 });
     const R = rnd(11), y = v.userData.inner(0.82).y;
-    for (let i = 0; i < 6; i++) { const s = 0.13 + R() * 0.05; const c = new THREE.Mesh(new RoundedBoxGeometry(s, s * (0.85 + R() * 0.3), s, 3, 0.03), ice); const a = i / 6 * TAU + R(); const d = 0.12 + R() * 0.08; c.position.set(Math.cos(a) * d, y - 0.02 - (i % 2) * 0.09 + R() * 0.04, Math.sin(a) * d); c.rotation.set(R() * 3, R() * 3, R() * 3); v.add(c); }
+    const ice0 = [[0.13, -0.16], [-0.12, -0.13], [0.02, -0.09], [0.15, -0.02], [-0.15, 0.0], [0.0, 0.03], [0.1, 0.08], [-0.08, 0.1], [0.02, 0.15]];
+    ice0.forEach(([d, dy], i) => { const s = 0.12 + R() * 0.05; const c = new THREE.Mesh(new RoundedBoxGeometry(s, s * (0.8 + R() * 0.35), s * (0.9 + R() * 0.2), 3, 0.028), ice); const a = i * 2.39 + R() * 0.5, rr = Math.abs(d) + 0.04; c.position.set(Math.cos(a) * rr, y + dy, Math.sin(a) * rr); c.rotation.set(R() * 3, R() * 3, R() * 3); v.add(c); });
     const st = stripedStraw(1.2); st.position.set(0.1, 0.78, -0.06); st.rotation.z = -0.22; v.add(st);
     v.add(droplets(v, r, 1.0, 0.06, 0.8, 150, 31));
-    g.add(co, v, shadow(0.56)); g.userData.top = v.position.y + y; return g;
+    g.add(co, v, contact(0.33, co.userData.top, 0.6), shadow(0.56)); g.userData.top = v.position.y + y; return g;
   },
   cocoa() {
     const g = new THREE.Group(), r = shape({ rb: 0.31, rt: 0.42, belly: 0.06, pow: 1 }), col = '#e6d6bf';
@@ -322,9 +343,9 @@ const BUILD = {
     const y = v.userData.inner(0.88).y; v.add(surface(v, 0.88, artTex('cocoa'), { dome: 0.008, ring: '#4a2614', tube: 0.01 }));
     const R = rnd(5);
     for (let i = 0; i < 7; i++) { const m = marshmallow(i % 3 ? 0xfaf3ea : 0xf6d9d6); const a = R() * TAU, d = Math.sqrt(R()) * 0.24; m.position.set(Math.cos(a) * d, y - 0.02, Math.sin(a) * d); m.rotation.set((R() - .5) * 1.4, R() * 3, (R() - .5) * 1.4); v.add(m); }
-    handle(v, r, 0.66, glaze(glazeTex(col, 1, 0.4, { seed: 7 })), { a1: 0.78, a2: 0.3, out: 0.19, tube: 0.04 });
+    handle(v, r, 0.66, glaze(glazeTex(col, 1, 0.4, { seed: 7 })), { a1: 0.78, a2: 0.3, out: 0.2, tube: 0.052, flat: 0.62 });
     const ch = chocoPiece(); ch.position.set(-0.05, co.userData.top + 0.016, 0.5); ch.rotation.y = 0.5;
-    g.add(co, v, ch, shadow(0.62)); g.userData.top = v.position.y + y; return g;
+    g.add(co, v, ch, contact(0.34, co.userData.top), shadow(0.62)); g.userData.top = v.position.y + y; return g;
   },
 };
 
