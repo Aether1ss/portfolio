@@ -14,12 +14,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="sk">
-<script>(function(){var l=null;try{l=localStorage.getItem('zrno-lang')||localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}try{if(sessionStorage.getItem('zrno-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen');sessionStorage.setItem('zrno-seen',1)}catch(e){}})()</script>
+<script>(function(){var l=null;try{l=localStorage.getItem('zrno-lang')||localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}try{if(window.__noLoader||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}})()</script>
 <a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">До змісту</span></a>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="word"><span class="o">ZRNO</span><span class="f" id="fill">ZRNO</span></div>
-  <div class="lrow"><span><span data-lang="sk">varíme kávu</span><span data-lang="ua">варимо каву</span><i>_</i></span><b id="pct">0</b></div>
+  <div class="lc">
+    <svg class="lcup" viewBox="0 0 220 190" fill="none">
+      <defs><clipPath id="lclip"><path d="M46 60H156V92C156 132 131 158 101 158S46 132 46 92Z"/></clipPath></defs>
+      <g class="lsteam"><path pathLength="1" d="M84 46c-9-10 9-17 0-30"/><path pathLength="1" d="M101 48c-9-11 9-18 0-33"/><path pathLength="1" d="M118 46c-9-10 9-17 0-30"/></g>
+      <g clip-path="url(#lclip)"><g id="lwave" transform="translate(0 160)"><g class="lw"><path class="liq" d="M-60 0q15-7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V120H-60Z"/><path class="crema" d="M-60 0q15-7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V7q-15 7-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0t-30 0Z"/></g></g></g>
+      <path class="ln1" pathLength="1" d="M46 60H156V92C156 132 131 158 101 158S46 132 46 92Z"/>
+      <path class="ln2" pathLength="1" d="M156 72c30 0 31 42 0 46"/>
+      <path class="ln3" pathLength="1" d="M24 170H178"/>
+    </svg>
+    <div class="lword">ZRNO</div>
+  </div>
+  <div class="lrow"><span><span data-lang="sk">varíme kávu</span><span data-lang="ua">варимо каву</span><i>_</i></span><b><span id="pct">0</span>%</b></div>
 </div>
 
 <div class="demo"><span data-lang="sk">Ukážka: fiktívna kaviareň.</span><span data-lang="ua">Приклад: вигадана кав’ярня.</span> <a href="../../#work"><span data-lang="sk">Web vytvoril Max</span><span data-lang="ua">Сайт зробив Макс</span> →</a></div>
