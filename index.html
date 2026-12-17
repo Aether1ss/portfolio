@@ -2,412 +2,701 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel tabuľky, webové vizitky a chatboty pre malé firmy — portfólio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Max — weby, chatboty a Excel tabuľky pre malé firmy</title>
+<meta name="description" content="Webové vizitky, chatboty na rezervácie a Excel tabuľky pre salóny, remeselníkov a malé prevádzky. Prvým 5 klientom −50 %.">
+<meta name="theme-color" content="#0c0a08">
+<meta property="og:title" content="Max — weby, chatboty a Excel tabuľky pre malé firmy">
+<meta property="og:description" content="Ukážky prác, ceny a kontakt. Ukážku pre vašu firmu pripravím zadarmo.">
+<meta property="og:image" content="assets/works/ozero-desktop.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0a08'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' text-anchor='middle' fill='%23e8763a'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0d0b09;--bg2:#15120f;--ink:#f2ebe1;--muted:#a1978a;--line:#2b2520;
-    --warm:#e8763a;--amber:#f2b45c;--ok:#9fc27a;--bad:#e8763a;
-    --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
-  }
-  *{box-sizing:border-box;min-width:0}
-  html{scroll-behavior:smooth}
-  body{margin:0;font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
-  a{color:inherit}
-  h1,h2,h3,.logo,.stats b{font-family:"Inter Tight","Inter",sans-serif}
-  .wrap{max-width:1180px;margin:auto;padding:0 1.25rem}
+:root{
+  --bg:#0c0a08;--bg2:#14110e;--bg3:#1c1814;--ink:#f3ece2;--muted:#a69b8d;--dim:#6f665b;--line:#2a241e;
+  --warm:#e8763a;--amber:#f2b45c;--ok:#a9c98a;
+  --sans:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif;
+  --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
+  --navh:72px;--pad:clamp(1.25rem,4vw,3rem);--max:1280px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--navh) + 1rem)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--warm);color:#140b05}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--warm);letter-spacing:-.01em}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--bg);padding:.7rem 1rem;border-radius:10px;font-weight:600}
+.skip:focus{top:1rem}
 
-  /* top bar */
-  nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-  nav.solid{background:rgba(13,11,9,.8);backdrop-filter:blur(14px);border-color:var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
-  .logo b{color:var(--warm)}
-  .lang{display:flex;gap:2px;border:1px solid var(--line);padding:3px;border-radius:999px}
-  .lang button{border:0;background:transparent;color:var(--muted);font:600 .85rem "Inter",sans-serif;padding:.4rem .85rem;border-radius:999px;cursor:pointer;transition:.3s}
-  .lang button.on{background:var(--ink);color:var(--bg)}
+/* languages */
+[data-lang]{display:none}
+body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
 
-  /* hero */
-  header{position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:flex-end;padding:8rem 0 4rem}
-  .glow{position:absolute;width:70vmax;height:70vmax;right:-25vmax;top:-30vmax;border-radius:50%;
-    background:radial-gradient(circle,rgba(232,118,58,.35),rgba(242,180,92,.08) 45%,transparent 65%);animation:breathe 9s ease-in-out infinite;pointer-events:none}
-  @keyframes breathe{50%{transform:scale(1.12) translate(-3%,4%)}}
-  header .wrap{position:relative;width:100%}
-  .pill{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.9rem;font-weight:500}
-  .pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:ping 2s infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,180,92,.6)}100%{box-shadow:0 0 0 12px rgba(242,180,92,0)}}
-  h1{font-size:clamp(2.6rem,8.5vw,7rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:1.2rem 0 1.6rem;max-width:1000px}
-  h1 em{font-style:normal;color:var(--warm)}
-  body.sk h1[data-lang=sk],body.ua h1[data-lang=ua]{animation:rise 1.1s var(--ease) both}
-  @keyframes rise{from{opacity:0;transform:translateY(40px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
-  header p.lead{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 0 2.2rem;animation:rise 1.1s .15s var(--ease) both}
-  .cta{display:flex;flex-wrap:wrap;gap:.75rem}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;padding:.95rem 1.5rem;border-radius:999px;border:1px solid var(--line);cursor:pointer;min-height:48px;transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease)}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.main,.btn.grad{background:var(--warm);border-color:var(--warm);color:#140d08}
-  .btn.main:hover,.btn.grad:hover{background:var(--amber);border-color:var(--amber)}
-  .btn.ghost,.btn.soft{background:transparent;color:var(--ink)}
-  .btn.ghost:hover,.btn.soft:hover{border-color:var(--ink)}
-  .btn .arr{transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(5px)}
-  .stats{display:flex;flex-wrap:wrap;gap:3rem;margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid var(--line)}
-  .stats div b{display:block;font-size:2.2rem;line-height:1;font-weight:800;color:var(--amber)}
-  .stats div span{color:var(--muted);font-size:.9rem}
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;pointer-events:none}
+.intro .mark{font:600 clamp(4rem,14vw,10rem)/1 var(--sans);letter-spacing:-.05em;display:flex;overflow:hidden}
+.intro .mark span{display:block;transform:translateY(105%);animation:up .9s var(--out) forwards}
+.intro .mark span:nth-child(2){animation-delay:.06s}.intro .mark span:nth-child(3){animation-delay:.12s}
+.intro .mark i{font-family:var(--serif);font-weight:500;color:var(--warm);transform:translateY(105%);animation:up .9s .18s var(--out) forwards;display:block}
+.intro .bar{position:absolute;left:var(--pad);right:var(--pad);bottom:12vh;height:1px;background:var(--line);overflow:hidden}
+.intro .bar::after{content:"";position:absolute;inset:0;background:var(--warm);transform:scaleX(0);transform-origin:left;animation:grow 1s .1s var(--inout) forwards}
+.intro.out{animation:lift .9s var(--inout) forwards}
+@keyframes up{to{transform:none}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes lift{to{clip-path:inset(0 0 100% 0)}}
+html.seen .intro,html.rm .intro{display:none}
 
-  /* marquee */
-  .marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--bg2)}
-  .marquee div{display:flex;gap:3rem;width:max-content;animation:run 28s linear infinite;font:700 clamp(1.3rem,3vw,2rem) "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
-  .marquee span::after{content:"✦";color:var(--warm);margin-left:3rem;font-size:.7em;vertical-align:middle}
-  @keyframes run{to{transform:translateX(-50%)}}
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:var(--navh);transition:background .4s,border-color .4s,transform .5s var(--out);border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,10,8,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:1.5rem}
+.logo{font:600 1.35rem/1 var(--sans);letter-spacing:-.04em;display:flex;align-items:baseline;gap:.05em}
+.logo i{font-family:var(--serif);color:var(--warm);font-size:1.15em}
+.links{display:flex;gap:.25rem;margin-left:auto}
+.links a{padding:.55rem .85rem;border-radius:999px;color:var(--muted);font-size:.95rem;font-weight:500;transition:color .25s,background .25s}
+.links a:hover{color:var(--ink);background:var(--bg3)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);padding:3px;border-radius:999px}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.82rem;padding:.45rem .8rem;border-radius:999px;cursor:pointer;min-height:36px;transition:background .3s var(--out),color .3s}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nav .btn{padding:.7rem 1.15rem;min-height:44px}
+.burger{display:none;border:1px solid var(--line);background:transparent;border-radius:999px;width:48px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:15px;right:15px;height:1.5px;background:var(--ink);transition:transform .4s var(--out)}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:35;background:var(--bg);padding:calc(var(--navh) + 2rem) var(--pad) 2rem;display:flex;flex-direction:column;gap:.2rem;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--inout),visibility 0s .6s;visibility:hidden}
+.menu.open{clip-path:inset(0);visibility:visible;transition:clip-path .6s var(--inout)}
+.menu>a{font:600 clamp(2.4rem,11vw,3.4rem)/1.15 var(--sans);letter-spacing:-.04em;padding:.25rem 0;border-bottom:1px solid var(--line)}
+.menu .mc{margin-top:auto;display:grid;gap:.6rem}
 
-  /* sections */
-  section{padding:6rem 0;border-bottom:1px solid var(--line)}
-  .kicker{display:inline-block;font-size:.9rem;font-weight:500;color:var(--warm)}
-  h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1.02;font-weight:800;margin:.4rem 0 2.5rem;max-width:800px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem}
-  .card{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:2rem;transition:background .5s var(--ease)}
-  .card:hover{background:var(--bg2)}
-  .card h3{margin:.3rem 0 .6rem;font-size:1.35rem;letter-spacing:-.02em}
-  .card p{color:var(--muted);margin:.3rem 0 1.2rem}
-  .ico{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem;margin-bottom:1rem;transition:transform .6s var(--ease),border-color .4s}
-  .card:hover .ico{transform:rotate(-12deg) scale(1.08);border-color:var(--warm)}
-  ul.list{list-style:none;padding:0;margin:.4rem 0 1.4rem}
-  ul.list li{padding-left:1.5rem;position:relative;margin:.4rem 0;color:var(--muted)}
-  ul.list li::before{content:"";position:absolute;left:0;top:.6em;width:.6rem;height:.6rem;border-radius:50%;background:var(--ok)}
-  ul.list.x li::before{background:var(--warm);border-radius:2px;transform:rotate(45deg)}
+/* ---------- buttons ---------- */
+.btn{--bx:0px;--by:0px;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;font-size:1rem;border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transform:translate(var(--bx),var(--by));transition:transform .5s var(--out),border-color .3s,color .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--out)}
+.btn:hover::before{transform:none}
+.btn:active{transform:translate(var(--bx),var(--by)) scale(.97);transition-duration:.12s}
+.btn.main{background:var(--warm);border-color:var(--warm);color:#170c05}
+.btn.main::before{background:var(--amber)}
+.btn.ghost{color:var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{color:var(--bg);border-color:var(--ink)}
+.btn svg{width:18px;height:18px;transition:transform .45s var(--out)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-  /* work previews */
-  .thumb{height:170px;border-radius:12px;margin:-.3rem -.3rem 1.4rem;overflow:hidden;position:relative;background:var(--bg2);border:1px solid var(--line)}
-  .thumb.web{background:linear-gradient(150deg,#2a1d15,#5a3320)}
-  .thumb.web .bar{position:absolute;inset:14px 14px auto;height:8px;border-radius:4px;background:rgba(242,235,225,.15)}
-  .thumb.web .t1{position:absolute;left:20px;top:44px;width:58%;height:16px;border-radius:4px;background:var(--ink)}
-  .thumb.web .t2{position:absolute;left:20px;top:70px;width:38%;height:10px;border-radius:4px;background:rgba(242,235,225,.4)}
-  .thumb.web .t3{position:absolute;left:20px;top:100px;width:96px;height:30px;border-radius:999px;background:var(--warm);animation:pulse 2.4s infinite}
-  @keyframes pulse{50%{transform:scale(1.06)}}
-  .thumb.xl{display:flex;align-items:flex-end;gap:10px;padding:20px 24px}
-  .thumb.xl span{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--amber),var(--warm));height:0;transition:height 1.4s var(--ease)}
-  .in .thumb.xl span{height:var(--h)}
-  .thumb.ba{display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:2.4rem;background:linear-gradient(90deg,#1d1511 50%,#1a1a12 50%)}
-  .thumb.ba::after{content:"→";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--warm);color:#140d08;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;animation:nudge 1.8s ease-in-out infinite}
-  @keyframes nudge{50%{transform:translate(-30%,-50%)}}
-  .card .btn{margin:.2rem .3rem .2rem 0}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--navh) + 2rem) 0 3rem;overflow:hidden}
+.glow{position:absolute;width:60vmax;height:60vmax;left:var(--gx,70%);top:var(--gy,30%);translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(232,118,58,.28),rgba(242,180,92,.06) 45%,transparent 66%);pointer-events:none;transition:left 1.6s var(--out),top 1.6s var(--out)}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+.status{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.95rem;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem .4rem .7rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(169,201,138,.6);animation:ping 2.4s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(169,201,138,0)}}
+h1{font:600 clamp(2.7rem,6.4vw,5.9rem)/.98 var(--sans);letter-spacing:-.045em;margin:1.4rem 0 1.5rem}
+h1 em.s{font-size:1.08em;line-height:.9}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--muted);max-width:34rem;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2.2rem;color:var(--muted);font-size:.95rem}
+.facts b{color:var(--ink);font-weight:600}
+.facts span{display:flex;align-items:center;gap:.5rem}
+.facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--warm)}
 
-  /* before / after */
-  .ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-  .ba-wrap .card{border:1px solid var(--line);border-radius:var(--r)}
-  .tag{display:inline-block;font-weight:700;font-size:.75rem;letter-spacing:.06em;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;border:1px solid}
-  .tag.b{color:var(--warm)}.tag.a{color:var(--ok)}
-  table{border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  th,td{padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line)}
-  tr:last-child td,tr:last-child th{border-bottom:0}
-  .before th{background:var(--bg2);color:var(--muted);font-weight:500}
-  .before td{font-family:ui-monospace,Menlo,monospace;color:#8a8076}
-  .before .err{background:rgba(232,118,58,.1);color:var(--warm)}
-  .after th{background:var(--ink);color:var(--bg);font-weight:600}
-  .after tr.total th{background:var(--warm);color:#140d08}
-  .after tbody tr:hover{background:var(--bg2)}
-  .scroll{overflow-x:auto}
+/* hero entrance (runs whenever the language block appears) */
+.go .ln>span{animation:rise 1.1s var(--out) both;animation-delay:calc(var(--i,0)*.08s + var(--hd,0s))}
+.go .lead,.go .cta,.go .facts,.go .status{animation:fade 1s var(--out) both;animation-delay:calc(.35s + var(--hd,0s))}
+.go .cta{animation-delay:calc(.45s + var(--hd,0s))}.go .facts{animation-delay:calc(.55s + var(--hd,0s))}
+@keyframes rise{from{transform:translateY(105%) rotate(2deg)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s;border-top:1px solid var(--line)}
-  .step{padding:1.6rem 1.2rem 1.6rem 0;position:relative}
-  .step::before{counter-increment:s;content:"0" counter(s);display:block;font:800 2.6rem/1 "Inter Tight",sans-serif;color:var(--warm);margin-bottom:1rem;letter-spacing:-.04em}
-  .step b{display:block;font-size:1.05rem;margin-bottom:.3rem}.step span{color:var(--muted);font-size:.93rem}
+/* hero preview stack */
+.stack{position:relative;display:block;height:clamp(420px,46vw,600px)}
+.shot{position:absolute;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid #3a3129;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 8px 24px -8px rgba(0,0,0,.5);transition:transform .9s var(--out)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .chrome{height:22px;background:#1d1915;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid #2e2721}
+.shot .chrome i{width:7px;height:7px;border-radius:50%;background:#3d342c}
+.shot.d1{width:78%;height:62%;right:0;top:0;--r:2deg;--k:-14px}
+.shot.d2{width:70%;height:50%;left:0;bottom:6%;--r:-3deg;--k:10px}
+.shot.p{width:31%;aspect-ratio:9/19.5;right:6%;bottom:0;border-radius:26px;border:6px solid #1d1915;--r:4deg;--k:22px}
+.shot .imgw{height:calc(100% - 22px)}
+.shot{transform:translate(calc(var(--mx,0)*var(--k)),calc(var(--my,0)*var(--k))) rotate(var(--r))}
+.stack:hover .shot.d1{transform:translate(calc(var(--mx,0)*var(--k)),calc(var(--my,0)*var(--k) - 8px)) rotate(1deg)}
+.go .shot{animation:card 1.3s var(--out) both}
+.go .shot.d1{animation-delay:calc(.3s + var(--hd,0s))}.go .shot.d2{animation-delay:calc(.45s + var(--hd,0s))}.go .shot.p{animation-delay:calc(.6s + var(--hd,0s))}
+@keyframes card{from{opacity:0;translate:0 60px;scale:.94}to{opacity:1;translate:0;scale:1}}
 
-  /* prices */
-  .price-card{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r)}
-  .price{border:0;border-radius:0;font-size:1rem}
-  .price th{background:var(--bg2);color:var(--muted);font-weight:500;font-size:.85rem}
-  .price th,.price td{padding:1.1rem 1.4rem}
-  .price td:nth-child(n+2),.price th:nth-child(n+2){text-align:right;white-space:nowrap}
-  .price td:nth-child(2){color:#6f665c;text-decoration:line-through}
-  .price .disc{font-weight:700;color:var(--amber)}
-  .price tbody tr{transition:background .3s}.price tbody tr:hover{background:var(--bg2)}
-  .badge{display:inline-block;background:var(--warm);color:#140d08;font:700 .85rem "Inter",sans-serif;padding:.35rem .85rem;border-radius:999px;margin-left:.8rem;vertical-align:middle;letter-spacing:0}
-  .note{color:var(--muted);font-size:.92rem;padding:1rem 1.4rem;margin:0;border-top:1px solid var(--line)}
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.3rem 0;background:var(--bg2)}
+.marquee .track{display:flex;width:max-content;animation:run 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .track>span{font:600 clamp(1.4rem,3vw,2.3rem)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap;padding-right:2.5rem;align-items:center;gap:2.5rem}
+body.sk .marquee .track>span[data-lang=sk],body.ua .marquee .track>span[data-lang=ua]{display:flex}
+.marquee .track>span::after{content:"";width:.45em;height:.45em;border-radius:50%;background:var(--warm)}
+.marquee .track>span.i{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--amber)}
+@keyframes run{to{transform:translateX(-50%)}}
 
-  /* contact */
-  #contact{border:0}
-  .contact{position:relative;overflow:hidden;border-radius:28px;padding:5rem 2rem;text-align:center;background:var(--warm);color:#140d08}
-  .contact h2{margin:0 auto .8rem;font-size:clamp(2.2rem,6vw,4.4rem)}
-  .contact p{margin:0 0 2rem;font-size:1.1rem;opacity:.8}
-  .contact .cta{justify-content:center}
-  .contact .btn.main{background:#140d08;border-color:#140d08;color:var(--ink)}
-  .contact .btn.ghost{border-color:rgba(20,13,8,.35);color:#140d08}
-  .contact .btn.ghost:hover{border-color:#140d08}
-  .contact .glow{display:none}
-  footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center}
+/* ---------- sections ---------- */
+section.s{padding:clamp(5rem,10vw,8.5rem) 0;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem 3rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+h2{font:600 clamp(2.2rem,5.2vw,4.6rem)/1 var(--sans);letter-spacing:-.045em;margin:0;max-width:16ch;text-wrap:balance}
+.head p{color:var(--muted);max-width:26rem;margin:0}
 
-  /* language + reveal */
-  [data-lang]{display:none}
-  body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
-  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .grid>.reveal:nth-child(2),.steps>.reveal:nth-child(2){transition-delay:.1s}
-  .grid>.reveal:nth-child(3),.steps>.reveal:nth-child(3){transition-delay:.2s}
-  .steps>.reveal:nth-child(4){transition-delay:.3s}.steps>.reveal:nth-child(5){transition-delay:.4s}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* ---------- best work ---------- */
+.works{display:grid;gap:1.25rem}
+.work{position:sticky;top:calc(var(--navh) + 1rem + var(--n)*14px);height:min(calc(100svh - var(--navh) - 4rem),720px);min-height:560px;display:grid;grid-template-columns:.8fr 1.2fr;background:var(--bg2);border:1px solid var(--line);border-radius:28px;overflow:hidden;transform-origin:50% 0;transform:scale(calc(1 - var(--p,0)*.05))}
+.work::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--p,0)*.55);pointer-events:none;border-radius:inherit}
+.work .info{padding:clamp(1.75rem,3vw,2.75rem);display:flex;flex-direction:column;gap:1rem}
+.work .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:.9rem;font-variant-numeric:tabular-nums}
+.work h3{font:600 clamp(1.9rem,3.2vw,3rem)/1.02 var(--sans);letter-spacing:-.04em;margin:auto 0 0}
+.work h3 em.s{display:block;font-size:.8em;margin-top:.15em;color:var(--amber)}
+.work p{color:var(--muted);margin:0;max-width:30rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 .5rem}
+.tags span{font-size:.82rem;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem}
+.work .btn{align-self:flex-start}
+.media{position:relative;background:var(--bg3);border-left:1px solid var(--line);overflow:hidden;display:block}
+.browser{position:absolute;left:7%;right:-6%;top:9%;bottom:-6%;border-radius:14px 0 0 0;overflow:hidden;background:var(--bg);border:1px solid #3a3129;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.browser .chrome{height:30px;background:#1d1915;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #2e2721;font-size:.72rem;color:var(--dim)}
+.browser .chrome i{width:9px;height:9px;border-radius:50%;background:#3d342c}
+.browser .chrome b{font-weight:500;margin-left:10px;background:#141110;border-radius:6px;padding:.1rem .6rem}
+.browser .view{position:absolute;inset:30px 0 0;overflow:hidden}
+.browser .view img{width:100%;transition:transform 6s cubic-bezier(.45,.05,.55,.95)}
+.media:hover .browser .view img{transform:translateY(var(--shift,0px))}
+.phone{position:absolute;left:4%;bottom:6%;width:min(25%,170px);aspect-ratio:9/19.5;border-radius:26px;border:6px solid #1d1915;overflow:hidden;background:var(--bg);box-shadow:0 30px 60px -15px rgba(0,0,0,.8);transition:transform .8s var(--out)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.media:hover .phone{transform:translateY(-10px) rotate(-2deg)}
+.work.next{background:var(--bg);border-style:dashed;border-color:#3a3129}
+.work.next .media{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(242,180,92,.035) 14px 15px);display:grid;place-items:center}
+.slot{width:min(70%,420px);aspect-ratio:4/3;border:1px dashed #4a3f35;border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:1.5rem;transition:border-color .4s,transform .6s var(--out)}
+.media:hover .slot{border-color:var(--warm);transform:scale(1.02)}
+.slot b{display:block;font:500 clamp(3rem,6vw,5rem)/1 var(--serif);font-style:italic;color:var(--warm)}
 
-  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-  @media(max-width:760px){.ba-wrap{grid-template-columns:1fr}.stats{gap:1.6rem}header{min-height:auto;padding:7.5rem 0 3.5rem}.steps{grid-template-columns:1fr}section{padding:4.5rem 0}.card{padding:1.5rem}}
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.thumb.xl span{height:var(--h)}}
-  /* fix: hide the other language everywhere */
-  body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
-  body .step b[data-lang],body .step span[data-lang]{display:block}
-  .after td:last-child,.after th:last-child{white-space:nowrap}
-  /* ---- appear animations ---- */
-  .grid>.card.reveal{transform:translateY(70px) scale(.96)}
-  .grid>.card.reveal.in{transform:none}
-  .card.reveal::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--warm),var(--amber));transition:width 1.3s var(--ease) .35s}
-  .card.reveal.in::after{width:100%}
-  .reveal .ico{transform:scale(0) rotate(-60deg);transition:transform .9s var(--ease) .3s,border-color .4s}
-  .reveal.in .ico{transform:none}
-  .card.reveal.in:hover .ico{transform:rotate(-12deg) scale(1.08);border-color:var(--warm)}
-  .h-anim{clip-path:inset(0 0 100% 0);transform:translateY(34px);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
-  .h-anim.in{clip-path:inset(-10% 0 -20% 0);transform:none}
-  .steps{position:relative}
-  .steps::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--warm);transition:width 1.8s var(--ease)}
-  .steps.in::after{width:100%}
-  .step.reveal::before{transform:translateY(100%);opacity:0;transition:transform .9s var(--ease) .2s,opacity .9s .2s}
-  .step.reveal.in::before{transform:none;opacity:1}
-  .price-card .price tbody tr{opacity:0;transform:translateX(-24px);transition:opacity .7s var(--ease),transform .7s var(--ease),background .3s}
-  .price-card.in .price tbody tr{opacity:1;transform:none}
-  .price-card.in .price tbody tr:nth-child(2){transition-delay:.08s}.price-card.in .price tbody tr:nth-child(3){transition-delay:.16s}
-  .price-card.in .price tbody tr:nth-child(4){transition-delay:.24s}.price-card.in .price tbody tr:nth-child(5){transition-delay:.32s}
-  .contact.reveal{transform:scale(.92);border-radius:60px}
-  .contact.reveal.in{transform:none;border-radius:28px;transition:opacity 1s var(--ease),transform 1.1s var(--ease),border-radius 1.1s var(--ease)}
-  .glow{transition:translate 1.2s var(--ease)}
-  @media(prefers-reduced-motion:reduce){.h-anim,.reveal .ico,.price-card .price tbody tr,.step.reveal::before{clip-path:none;transform:none;opacity:1}}
-  .stats div b span{font-size:inherit;color:inherit;opacity:1}
-  .scroll{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
-  @media(max-width:600px){
-    .price-card{padding:0!important}
-    .price thead{display:none}
-    .price tbody tr{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.2rem 1rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
-    .price tbody tr:last-child{border-bottom:0}
-    .price td{padding:0!important;border:0!important}
-    .price td:first-child{grid-column:1/-1}
-    .price td:nth-child(2){text-align:left!important}
-    .ba-wrap .card{padding:1.1rem}
-    table{font-size:12px}
-  }
-  /* marketing blocks */
-  .links{display:flex;gap:1.6rem;margin-left:auto;margin-right:1.4rem}
-  .links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;transition:color .3s}
-  .links a:hover{color:var(--ink)}
-  .grid.g4{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
-  #problem .card h3{font-size:1.2rem}
-  .get{font-size:.8rem;font-weight:600;color:var(--amber);margin:.2rem 0 -.1rem}
-  .from{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.9rem}
-  .from b{font:800 1.3rem "Inter Tight",sans-serif;color:var(--ink)}
-  .chips{display:flex;flex-wrap:wrap;gap:.7rem}
-  .chip{border:1px solid var(--line);border-radius:999px;padding:.75rem 1.3rem;font-weight:600;font-size:1.02rem;transition:border-color .3s,color .3s,background .3s}
-  .chip:hover{border-color:var(--warm);color:var(--warm)}
-  .chips>.reveal:nth-child(2){transition-delay:.06s}.chips>.reveal:nth-child(3){transition-delay:.12s}.chips>.reveal:nth-child(4){transition-delay:.18s}.chips>.reveal:nth-child(5){transition-delay:.24s}
-  .after-chips{color:var(--muted);margin:1.6rem 0 0}
-  .faq{max-width:860px;border-top:1px solid var(--line)}
-  .faq details{border-bottom:1px solid var(--line)}
-  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 0;font:700 clamp(1.05rem,2vw,1.3rem) "Inter Tight",sans-serif;min-height:44px}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--warm);font-size:1.3rem;transition:transform .4s var(--ease),background .3s}
-  .faq details[open] summary::after{transform:rotate(45deg);background:var(--warm);color:#140d08;border-color:var(--warm)}
-  .faq details p{color:var(--muted);margin:0 0 1.4rem;max-width:700px;animation:rise .5s var(--ease) both}
-  @media(max-width:860px){.links{display:none}}
-  .from{flex-wrap:wrap;gap:.5rem}
-  .from .fl{display:flex;align-items:center;gap:.5rem}
-  .from .fl i{font-style:normal;font-weight:700;font-size:.75rem;background:var(--warm);color:#140d08;padding:.15rem .5rem;border-radius:999px}
-  .from .fp{display:flex;align-items:baseline;gap:.6rem}
-  .from s{color:#6f665c;font-size:.9rem}
+/* ---------- problems ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pgrid>div{padding:2rem 1.5rem 2rem 0;border-right:1px solid var(--line);margin-right:1.5rem}
+.pgrid>div:last-child{border-right:0;margin-right:0}
+.pgrid .ico{width:30px;height:30px;color:var(--warm);margin-bottom:2.5rem}
+.pgrid h3{font:600 1.3rem/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 .6rem}
+.pgrid p{color:var(--muted);margin:0;font-size:.98rem}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:3rem;color:var(--muted)}
+.who b{color:var(--ink);font-weight:600;margin-right:.5rem}
+.who>span{border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;color:var(--ink);font-size:.95rem;transition:border-color .3s,background .3s}
+.who>span:hover{border-color:var(--warm);background:rgba(232,118,58,.08)}
+
+/* ---------- services ---------- */
+.badge{display:inline-flex;vertical-align:middle;font:600 .9rem/1 var(--sans);letter-spacing:0;background:var(--warm);color:#170c05;border-radius:999px;padding:.45rem .8rem;margin-left:.6rem;transform:translateY(-.4em) rotate(-4deg)}
+.svc{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 11rem;gap:1rem 3rem;padding:2.2rem 0;border-bottom:1px solid var(--line);position:relative;align-items:start}
+.row::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:linear-gradient(90deg,rgba(232,118,58,.07),transparent 70%);opacity:0;transition:opacity .5s var(--out);pointer-events:none}
+.row:hover::before{opacity:1}
+.row h3{font:600 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--sans);letter-spacing:-.035em;margin:0;display:flex;gap:1rem;align-items:center}
+.row h3 .ico{width:28px;height:28px;color:var(--warm)}
+.row p{margin:0 0 .6rem;color:var(--muted)}
+.row ul{list-style:none;padding:0;margin:0;display:grid;gap:.3rem}
+.row li{padding-left:1.4rem;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--ok)}
+.price{text-align:right}
+.price s{display:block;color:var(--dim);font-size:.95rem}
+.price b{display:block;font:600 1.6rem/1.2 var(--sans);letter-spacing:-.03em;color:var(--amber)}
+.row.mini{padding:1.4rem 0}
+.row.mini h3{font-size:clamp(1.15rem,1.8vw,1.4rem)}
+.row.mini .price b{font-size:1.2rem}
+.note{color:var(--muted);margin:1.5rem 0 0}
+
+/* ---------- before / after ---------- */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(1.25rem,2.5vw,2rem)}
+.panel .tag{display:inline-block;font-weight:600;font-size:.82rem;border-radius:999px;padding:.3rem .8rem;margin-bottom:1rem}
+.tag.b{background:rgba(232,118,58,.14);color:var(--warm)}.tag.a{background:rgba(169,201,138,.14);color:var(--ok)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}
+table.before{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:#c9bfb2}
+table.before th{color:var(--dim);font-weight:400}
+td.err{color:var(--warm);text-decoration:wavy underline rgba(232,118,58,.6);text-underline-offset:3px}
+table.after th{color:var(--muted);font-weight:500;font-size:.8rem}
+table.after tr.total th{color:var(--ink);font-weight:600;font-size:.95rem;border-bottom:0;border-top:1px solid #3a3129}
+table.after tr.total th:last-child{color:var(--ok)}
+.panel ul{list-style:none;padding:0;margin:1.25rem 0 0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem}
+.panel li{padding-left:1.4rem;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--ok)}
+.panel.bad li::before{border-color:var(--warm);border-radius:2px;transform:rotate(45deg)}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;position:relative;padding-top:2.4rem;counter-reset:st}
+.steps::before,.steps::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line);border-radius:2px}
+.steps::after{background:linear-gradient(90deg,var(--warm),var(--amber));transform:scaleX(var(--sp,0));transform-origin:left}
+.step{position:relative;counter-increment:st}
+.step::before{content:"";position:absolute;top:-2.4rem;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);translate:0 -6px;transition:border-color .4s,background .4s}
+.step.on::before{border-color:var(--warm);background:var(--warm)}
+.step small{display:block;color:var(--dim);font-variant-numeric:tabular-nums;margin-bottom:.6rem}
+.step small::before{content:counter(st,decimal-leading-zero)}
+.step b{display:block;font:600 1.25rem/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:.4rem}
+.step>span{color:var(--muted);font-size:.98rem}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line);max-width:900px}
+.faq details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:hidden;transition:height .45s var(--out),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem 0;font:600 clamp(1.1rem,1.8vw,1.35rem)/1.3 var(--sans);letter-spacing:-.02em;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .45s var(--out),background-color .3s,border-color .3s}
+.faq summary:hover::after{border-color:var(--muted)}
+.faq details[open] summary::after{transform:rotate(45deg);border-color:var(--warm);background-color:rgba(232,118,58,.12)}
+.faq details p{margin:0;padding:0 3.5rem 1.6rem 0;color:var(--muted);max-width:44rem}
+
+/* ---------- contact ---------- */
+.contact{padding:clamp(6rem,12vw,10rem) 0 clamp(4rem,8vw,6rem);position:relative;overflow:hidden}
+.contact .glow{left:50%;top:75%;opacity:.8}
+.big{font:600 clamp(3rem,9.5vw,9rem)/.95 var(--sans);letter-spacing:-.055em;margin:0 0 2rem;max-width:none}
+.big .ln>span{transform:translateY(105%)}
+.big.go .ln>span{animation:rise 1.1s var(--out) forwards}
+.big.go .ln+.ln>span{animation-delay:.1s}
+.contact p{color:var(--muted);font-size:1.15rem;max-width:34rem;margin:0 0 2.5rem}
+.ways{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.way{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.8rem 0;border-bottom:1px solid var(--line)}
+.way+.way{padding-left:2rem;border-left:1px solid var(--line)}
+.way small{display:block;color:var(--dim);font-size:.88rem;margin-bottom:.2rem}
+.way strong{font:600 clamp(1.15rem,2.2vw,1.75rem)/1.2 var(--sans);letter-spacing:-.03em;overflow-wrap:anywhere;background:linear-gradient(var(--warm),var(--warm)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--out);padding-bottom:2px}
+.way:hover strong{background-size:100% 2px}
+.way .arrow{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s var(--out),border-color .3s,transform .5s var(--out)}
+.way:hover .arrow{background:var(--warm);border-color:var(--warm);color:#170c05;transform:rotate(45deg)}
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--dim);font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+footer a{color:var(--muted);padding:.6rem 0;min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--ink)}
+
+/* ---------- cursor ---------- */
+.cur{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;transition:width .4s var(--out),height .4s var(--out),margin .4s var(--out),background .3s,opacity .3s;display:grid;place-items:center;opacity:0}
+.cur.on{opacity:1}
+.cur span{font:600 .85rem var(--sans);color:#170c05;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:100px;height:100px;margin:-50px 0 0 -50px;background:var(--amber);mix-blend-mode:normal}
+.cur.big span{opacity:1}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .links{display:none}
+  .lang{margin-left:auto}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .pgrid>div:nth-child(2){border-right:0;margin-right:0}
+  .pgrid>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr;gap:2rem;padding:0 0 0 2.6rem}
+  .steps::before,.steps::after{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .steps::after{transform:scaleY(var(--sp,0));transform-origin:top}
+  .step::before{top:2px;left:-2.6rem;translate:0}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 9.5rem;gap:1rem 2rem}
+}
+@media (max-width:860px){
+  :root{--navh:64px}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .hero{min-height:auto;padding-top:calc(var(--navh) + 2.5rem)}
+  .hero .wrap{grid-template-columns:1fr}
+  .stack{height:clamp(330px,88vw,480px);margin-top:1rem}
+  .head{grid-template-columns:1fr}
+  .work{position:relative;top:auto;height:auto;min-height:0;grid-template-columns:1fr;transform:none}
+  .work::after{display:none}
+  .work .media{order:-1;aspect-ratio:4/3.4;border-left:0;border-bottom:1px solid var(--line)}
+  .work .btn{align-self:stretch}
+  .work h3{margin-top:.5rem}
+  .row,.row.mini{grid-template-columns:1fr;gap:.8rem}
+  .price{text-align:left;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+  .ba{grid-template-columns:1fr}
+  .ways{grid-template-columns:1fr}
+  .way+.way{padding-left:0;border-left:0}
+  .cta .btn{flex:1 1 100%}
+  .faq details p{padding-right:0}
+}
+@media (max-width:560px){
+  .pgrid{grid-template-columns:1fr}
+  .pgrid>div{border-right:0;margin-right:0;padding-right:0}
+  .pgrid>div+div{border-top:1px solid var(--line)}
+  .pgrid .ico{margin-bottom:1rem}
+  body{font-size:16px}
+  .badge{font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .marquee .track{animation:none}
+}
 </style>
 </head>
 <body class="sk">
+<script>
+/* language + intro once per session, before paint */
+(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem('lang')}catch(e){}
+if(location.hash==='#ua')l='ua';if(location.hash==='#sk')l='sk';
+if(l==='ua'){document.body.className='ua';d.lang='uk'}
+try{if(sessionStorage.getItem('seen'))d.classList.add('seen');sessionStorage.setItem('seen',1)}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
+if(!d.classList.contains('seen')&&!d.classList.contains('rm'))d.style.setProperty('--hd','1.15s')})();
+</script>
+<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">До змісту</span></a>
 
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#top">Web<b>&amp;</b>Excel</a>
-  <div class="links"><a href="#sluzby"><span data-lang="sk">Služby</span><span data-lang="ua">Послуги</span></a><a href="#work"><span data-lang="sk">Ukážky</span><span data-lang="ua">Роботи</span></a><a href="#ceny"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a><a href="#faq"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></a></div>
-  <div class="lang"><button id="bsk" class="on" onclick="setLang('sk')">SK</button><button id="bua" onclick="setLang('ua')">UA</button></div>
-</div></nav>
+<div class="intro" aria-hidden="true"><div class="mark"><span>M</span><span>a</span><span>x</span><i>.</i></div><div class="bar"></div></div>
 
-<header id="top">
-  <div class="glow"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Max">Max<i>.</i></a>
+  <nav class="links" aria-label="Menu">
+    <a href="#work"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></a>
+    <a href="#sluzby"><span data-lang="sk">Služby a ceny</span><span data-lang="ua">Послуги й ціни</span></a>
+    <a href="#postup"><span data-lang="sk">Postup</span><span data-lang="ua">Етапи</span></a>
+    <a href="#faq"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
+  <a class="btn main" href="#contact"><span data-lang="sk">Napísať mi</span><span data-lang="ua">Написати мені</span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+</div></header>
+
+<div class="menu" id="menu">
+  <a href="#work"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></a>
+  <a href="#sluzby"><span data-lang="sk">Služby a ceny</span><span data-lang="ua">Послуги й ціни</span></a>
+  <a href="#postup"><span data-lang="sk">Postup</span><span data-lang="ua">Етапи</span></a>
+  <a href="#faq"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></a>
+  <div class="mc">
+    <a class="btn main" href="mailto:EMAIL_HERE"><span data-lang="sk">Napísať e-mail</span><span data-lang="ua">Написати на пошту</span></a>
+    <a class="btn ghost" href="https://t.me/WhyIsta"><span data-lang="sk">Napísať do Telegramu</span><span data-lang="ua">Написати в Telegram</span></a>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="glow" id="glow"></div>
   <div class="wrap">
-    <span class="pill"><i></i><span data-lang="sk">Prijímam nové zákazky</span><span data-lang="ua">Беру нові замовлення</span></span>
-    <h1 data-lang="sk">Viac rezervácií a poriadok vo firme <em>bez starostí</em></h1>
-    <h1 data-lang="ua">Більше записів і порядок у справах <em>без зайвих клопотів</em></h1>
-    <p class="lead" data-lang="sk">Pre salóny, remeselníkov a malé prevádzky robím web, chatbot na rezervácie a tabuľky v Exceli. Zákazníci vás ľahko nájdu a objednajú sa sami, vy máte všetky rezervácie a tržby na jednom mieste.</p>
-    <p class="lead" data-lang="ua">Роблю для салонів, майстрів і невеликих закладів сайт, чат-бот для запису та таблиці Excel. Клієнти легко знаходять вас і записуються самі, а ви бачите всі записи й виручку в одному місці.</p>
-    <div class="cta">
-      <a class="btn main" href="#contact"><span data-lang="sk">Chcem ukážku zadarmo</span><span data-lang="ua">Отримати безкоштовний приклад</span> <span class="arr">→</span></a>
-      <a class="btn ghost" href="#work"><span data-lang="sk">Pozrieť ukážky</span><span data-lang="ua">Подивитися роботи</span></a>
-    </div>
-    <div class="stats">
-      <div><b>−50 %</b><span data-lang="sk">pre prvých 5 klientov</span><span data-lang="ua">першим 5 клієнтам</span></div>
-      <div><b>1–7</b><span data-lang="sk">dní na dodanie</span><span data-lang="ua">днів на виконання</span></div>
-      <div><b><span data-lang="sk">0 €</span><span data-lang="ua">0 грн</span></b><span data-lang="sk">ukážka pre vás</span><span data-lang="ua">приклад для вас</span></div>
-    </div>
-  </div>
-</header>
-
-<div class="marquee" aria-hidden="true"><div><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span><span data-lang="sk">Excel tabuľky</span><span data-lang="ua">Таблиці Excel</span><span data-lang="sk">Webové vizitky</span><span data-lang="ua">Сайти-візитки</span><span data-lang="sk">Chatboty</span><span data-lang="ua">Чат-боти</span><span data-lang="sk">Poriadok v tabuľkách</span><span data-lang="ua">Порядок у таблицях</span><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span></div></div>
-
-<main class="wrap">
-<section id="problem">
-  <span class="kicker" data-lang="sk">Poznáte to?</span><span class="kicker" data-lang="ua">Знайомо?</span>
-  <h2 data-lang="sk">Čo brzdí malú firmu</h2><h2 data-lang="ua">Що заважає малому бізнесу рости</h2>
-  <div class="grid g4"><div class="card reveal"><div class="ico">🔍</div><h3><span data-lang="sk">Klienti vás nenájdu</span><span data-lang="ua">Вас важко знайти</span></h3><p><span data-lang="sk">Máte len Facebook alebo telefón. Noví zákazníci hľadajú na Googli a idú tam, kde nájdu web.</span><span data-lang="ua">Є тільки Facebook або номер телефону. Нові клієнти шукають у Google і йдуть до тих, у кого є сайт.</span></p></div><div class="card reveal"><div class="ico">📞</div><h3><span data-lang="sk">Zmeškané hovory</span><span data-lang="ua">Пропущені дзвінки</span></h3><p><span data-lang="sk">Kým pracujete, telefón zvoní. Večer nikto neodpovedá a zákazník sa objedná inde.</span><span data-lang="ua">Поки ви з клієнтом, телефон дзвонить. Увечері ніхто не відповідає, і людина записується до інших.</span></p></div><div class="card reveal"><div class="ico">📒</div><h3><span data-lang="sk">Rezervácie všade</span><span data-lang="ua">Записи всюди</span></h3><p><span data-lang="sk">Zošit, správy, poznámky v mobile. Ľahko sa pomýlite v čase alebo na klienta zabudnete.</span><span data-lang="ua">Зошит, месенджери, нотатки в телефоні. Легко переплутати час або забути про клієнта.</span></p></div><div class="card reveal"><div class="ico">💸</div><h3><span data-lang="sk">Neviete, koľko ste zarobili</span><span data-lang="ua">Невідомо, скільки заробили</span></h3><p><span data-lang="sk">Tržby rátate ručne a nemáte čas zistiť, ktoré služby zarábajú najviac.</span><span data-lang="ua">Виручку рахуєте вручну, і немає часу зрозуміти, які послуги приносять найбільше.</span></p></div></div>
-</section>
-
-<section id="sluzby">
-  <span class="kicker" data-lang="sk">Riešenie</span><span class="kicker" data-lang="ua">Рішення</span>
-  <h2 data-lang="sk">Čo pre vás urobím</h2><h2 data-lang="ua">Що я зроблю для вас</h2>
-  <div class="grid"><div class="card reveal"><div class="ico">🌐</div><h3><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span></h3><p><span data-lang="sk">Jednostránkový web so službami, cenníkom, kontaktom, mapou a tlačidlom rezervácie.</span><span data-lang="ua">Односторінковий сайт з послугами, цінами, контактами, мапою та кнопкою запису.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>nájdu vás na Googli</li><li>zákazník vidí ceny a objedná sa za minútu</li><li>pohodlne funguje na mobile</li></ul><ul class="list" data-lang="ua"><li>вас знаходять у Google</li><li>клієнт бачить ціни й записується за хвилину</li><li>зручно відкривається з телефона</li></ul><div class="from"><span class="fl"><span data-lang="sk">Prvým 5 klientom</span><span data-lang="ua">Першим 5 клієнтам</span><i>−50 %</i></span><span class="fp"><s><span data-lang="sk">od 350 €</span><span data-lang="ua">від 6 000 грн</span></s><b><span data-lang="sk">od 175 €</span><span data-lang="ua">від 3 000 грн</span></b></span></div></div><div class="card reveal"><div class="ico">🤖</div><h3><span data-lang="sk">Chatbot na rezervácie</span><span data-lang="ua">Чат-бот для запису</span></h3><p><span data-lang="sk">Bot v Telegrame alebo na webe, ktorý komunikuje so zákazníkmi namiesto vás.</span><span data-lang="ua">Бот у Telegram або на сайті, який спілкується з клієнтами замість вас.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>prijíma rezervácie 24/7, aj v noci</li><li>sám odpovie na časté otázky: ceny, adresa, otváracie hodiny</li><li>žiadosti vám prídu do Telegramu</li></ul><ul class="list" data-lang="ua"><li>приймає записи 24/7, навіть уночі</li><li>сам відповідає на типові запитання: ціни, адреса, години роботи</li><li>заявки приходять вам у Telegram</li></ul><div class="from"><span class="fl"><span data-lang="sk">Prvým 5 klientom</span><span data-lang="ua">Першим 5 клієнтам</span><i>−50 %</i></span><span class="fp"><s><span data-lang="sk">od 300 €</span><span data-lang="ua">від 5 000 грн</span></s><b><span data-lang="sk">od 150 €</span><span data-lang="ua">від 2 500 грн</span></b></span></div></div><div class="card reveal"><div class="ico">📊</div><h3><span data-lang="sk">Excel / Google tabuľky</span><span data-lang="ua">Таблиці Excel / Google</span></h3><p><span data-lang="sk">Tabuľka na mieru pre vašu firmu: klienti, rezervácie, sklad a tržby.</span><span data-lang="ua">Таблиця під ваш бізнес: клієнти, записи, склад і виручка.</span></p><div class="get"><span data-lang="sk">Čo získate</span><span data-lang="ua">Що ви отримаєте</span></div><ul class="list" data-lang="sk"><li>všetky rezervácie a klienti na jednom mieste</li><li>tržby sa rátajú samy, s grafmi</li><li>vidíte, ktoré služby zarábajú najviac</li></ul><ul class="list" data-lang="ua"><li>усі записи й клієнти в одному місці</li><li>виручка рахується сама, з графіками</li><li>видно, які послуги заробляють найбільше</li></ul><div class="from"><span class="fl"><span data-lang="sk">Prvým 5 klientom</span><span data-lang="ua">Першим 5 клієнтам</span><i>−50 %</i></span><span class="fp"><s><span data-lang="sk">od 120 €</span><span data-lang="ua">від 2 000 грн</span></s><b><span data-lang="sk">od 60 €</span><span data-lang="ua">від 1 000 грн</span></b></span></div></div></div>
-</section>
-
-<section id="pre-koho">
-  <span class="kicker" data-lang="sk">Pre koho</span><span class="kicker" data-lang="ua">Для кого</span>
-  <h2 data-lang="sk">Pracujem s malými firmami</h2><h2 data-lang="ua">Працюю з малим бізнесом</h2>
-  <div class="chips"><span class="chip reveal"><span data-lang="sk">Kaderníctva a salóny</span><span data-lang="ua">Салони краси й перукарні</span></span><span class="chip reveal"><span data-lang="sk">Nechtové a kozmetické štúdiá</span><span data-lang="ua">Манікюр і косметологія</span></span><span class="chip reveal"><span data-lang="sk">Inštalatéri a remeselníci</span><span data-lang="ua">Сантехніки й майстри</span></span><span class="chip reveal"><span data-lang="sk">Kaviarne a bistrá</span><span data-lang="ua">Кафе й кав’ярні</span></span><span class="chip reveal"><span data-lang="sk">Malé obchody</span><span data-lang="ua">Невеликі магазини</span></span></div>
-  <p class="after-chips" data-lang="sk">Nenašli ste sa? Napíšte mi a poradím, čo sa hodí práve vám.</p><p class="after-chips" data-lang="ua">Не знайшли себе? Напишіть, і я підкажу, що підійде саме вам.</p>
-</section>
-
-<section id="work">
-  <span class="kicker" data-lang="sk">Portfólio</span><span class="kicker" data-lang="ua">Портфоліо</span>
-  <h2 data-lang="sk">Ukážky prác</h2><h2 data-lang="ua">Мої роботи</h2>
-  <div class="grid">
-    <div class="card reveal"><div class="thumb web"><div class="bar"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
-      <h3 data-lang="sk">Web pre salón „Lumi“</h3><h3 data-lang="ua">Сайт для салону «Lumi»</h3>
-      <p data-lang="sk">Ukážková webová vizitka pre kadernícky salón (salón je fiktívny).</p>
-      <p data-lang="ua">Демонстраційний сайт-візитка для перукарні (салон вигаданий).</p>
-      <a class="btn grad" href="demo-salon/index.html"><span data-lang="sk">Pozrieť web</span><span data-lang="ua">Переглянути сайт</span> <span class="arr">→</span></a></div>
-    <div class="card reveal"><div class="thumb xl"><span style="--h:45%"></span><span style="--h:70%"></span><span style="--h:55%"></span><span style="--h:90%"></span><span style="--h:65%"></span></div>
-      <h3 data-lang="sk">Excel: evidencia salónu</h3><h3 data-lang="ua">Excel: облік салону</h3>
-      <ul class="list" data-lang="sk"><li>rezervácie s výberom zo zoznamu</li><li>cena a meno klienta sa doplnia samy</li><li>tržby podľa mesiacov, majsteriek a služieb + grafy</li></ul>
-      <ul class="list" data-lang="ua"><li>записи з вибором зі списку</li><li>ціна та ім'я клієнта підставляються самі</li><li>виручка за місяцями, майстрами й послугами + графіки</li></ul>
-      <a class="btn grad" href="excel/ukazka.html#po"><span data-lang="sk">Pozrieť tabuľku</span><span data-lang="ua">Переглянути таблицю</span> <span class="arr">→</span></a></div>
-    <div class="card reveal"><div class="thumb ba"><span>😵</span><span>😌</span></div>
-      <h3 data-lang="sk">Pred → Po</h3><h3 data-lang="ua">До → Після</h3>
-      <p data-lang="sk">Ako z chaotického zošita vznikne prehľadná evidencia. Porovnanie nájdete nižšie.</p>
-      <p data-lang="ua">Як безладний файл перетворюється на зручний облік. Порівняння — нижче.</p>
-      <a class="btn soft" href="excel/ukazka.html#pred"><span data-lang="sk">Pred</span><span data-lang="ua">До</span></a>
-      <a class="btn grad" href="excel/ukazka.html#po"><span data-lang="sk">Po</span><span data-lang="ua">Після</span> <span class="arr">→</span></a></div>
-  </div>
-</section>
-
-<section>
-  <span class="kicker" data-lang="sk">Rozdiel</span><span class="kicker" data-lang="ua">Різниця</span>
-  <h2 data-lang="sk">Pred a po</h2><h2 data-lang="ua">До і після</h2>
-  <div class="ba-wrap">
-    <div class="card reveal"><span class="tag b" data-lang="sk">PRED</span><span class="tag b" data-lang="ua">ДО</span>
-      <div class="scroll"><table class="before"><tr><th><span data-lang="sk">datum</span><span data-lang="ua">дата</span></th><th><span data-lang="sk">kto</span><span data-lang="ua">хто</span></th><th><span data-lang="sk">co</span><span data-lang="ua">що</span></th><th><span data-lang="sk">cena</span><span data-lang="ua">ціна</span></th><th><span data-lang="sk">pozn.</span><span data-lang="ua">прим.</span></th></tr>
-      <tr><td>01.10.2026</td><td><span data-lang="sk">jana</span><span data-lang="ua">яна</span></td><td><span data-lang="sk">farbenie</span><span data-lang="ua">фарбування</span></td><td><span data-lang="sk">45€</span><span data-lang="ua">1800 грн</span></td><td><span data-lang="sk">volat!!</span><span data-lang="ua">подзвонити!!</span></td></tr>
-      <tr><td class="err">1/10</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Dámsky</span><span data-lang="ua">Жіноча</span></td><td class="err"><span data-lang="sk">25 eur</span><span data-lang="ua">1000 грн</span></td><td></td></tr>
-      <tr><td class="err">2026-10-02</td><td><span data-lang="sk">Zuzana</span><span data-lang="ua">Зоряна</span></td><td><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></td><td class="err"><span data-lang="sk">zrusila</span><span data-lang="ua">скасувала</span></td><td><span data-lang="sk">dlzi 10e</span><span data-lang="ua">винна 400 грн</span></td></tr>
-      <tr><td class="err">02.10.</td><td class="err"><span data-lang="sk">eva nová</span><span data-lang="ua">єва новак</span></td><td><span data-lang="sk">Gélové</span><span data-lang="ua">Гелеві</span></td><td class="err"><span data-lang="sk">30,-</span><span data-lang="ua">1200,-</span></td><td></td></tr>
-      <tr><td><span data-lang="sk">SPOLU?</span><span data-lang="ua">РАЗОМ?</span></td><td></td><td></td><td class="err">???</td><td></td></tr></table></div>
-      <ul class="list x" data-lang="sk"><li>4 rôzne formáty dátumu</li><li>ceny ako text — nedajú sa sčítať</li><li>ten istý klient zapísaný inak</li><li>žiadny prehľad tržieb</li></ul>
-      <ul class="list x" data-lang="ua"><li>чотири різні формати дат</li><li>ціни записані текстом — їх не можна підсумувати</li><li>той самий клієнт записаний по-різному</li><li>немає підсумку виручки</li></ul></div>
-    <div class="card reveal"><span class="tag a" data-lang="sk">PO</span><span class="tag a" data-lang="ua">ПІСЛЯ</span>
-      <div class="scroll"><table class="after"><thead><tr><th><span data-lang="sk">Dátum</span><span data-lang="ua">Дата</span></th><th><span data-lang="sk">Klient</span><span data-lang="ua">Клієнт</span></th><th><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></th><th><span data-lang="sk">Stav</span><span data-lang="ua">Статус</span></th><th><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></th></tr></thead><tbody>
-      <tr><td>01.10.2026</td><td><span data-lang="sk">Jana Kováčová</span><span data-lang="ua">Яна Коваленко</span></td><td><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">45,00 €</span><span data-lang="ua">1 800,00 грн</span></td></tr>
-      <tr><td>01.10.2026</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Dámsky strih</span><span data-lang="ua">Жіноча стрижка</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">25,00 €</span><span data-lang="ua">1 000,00 грн</span></td></tr>
-      <tr><td>02.10.2026</td><td><span data-lang="sk">Zuzana Tóthová</span><span data-lang="ua">Зоряна Ткачук</span></td><td><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></td><td><s><span data-lang="sk">Zrušené</span><span data-lang="ua">Скасовано</span></s></td><td><span data-lang="sk">0,00 €</span><span data-lang="ua">0,00 грн</span></td></tr>
-      <tr><td>02.10.2026</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Gélové nechty</span><span data-lang="ua">Гелеві нігті</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">30,00 €</span><span data-lang="ua">1 200,00 грн</span></td></tr>
-      <tr class="total"><th colspan="4"><span data-lang="sk">Tržba spolu</span><span data-lang="ua">Виручка всього</span></th><th><span data-lang="sk"><span class="count" data-to="100">100</span>,00 €</span><span data-lang="ua"><span class="count" data-to="4000">4000</span>,00 грн</span></th></tr></tbody></table></div>
-      <ul class="list" data-lang="sk"><li>jednotný dátum, výber zo zoznamu</li><li>cena sa doplní sama z cenníka</li><li>karta klienta: počet návštev a útrata</li><li>prehľad + grafy na jednom liste</li></ul>
-      <ul class="list" data-lang="ua"><li>єдиний формат дат, вибір зі списку</li><li>ціна підтягується з прайсу автоматично</li><li>картка клієнта: кількість візитів і сума витрат</li><li>підсумки й графіки на одному аркуші</li></ul></div>
-  </div>
-</section>
-
-<section>
-  <span class="kicker" data-lang="sk">Postup</span><span class="kicker" data-lang="ua">Етапи</span>
-  <h2 data-lang="sk">Ako to prebieha</h2><h2 data-lang="ua">Як ми працюємо</h2>
-  <div class="steps">
-    <div class="step reveal"><b data-lang="sk">Ukážka zadarmo</b><b data-lang="ua">Безкоштовний приклад</b><span data-lang="sk">Pošlem návrh pre vašu firmu.</span><span data-lang="ua">Покажу, як це виглядатиме саме у вас.</span></div>
-    <div class="step reveal"><b data-lang="sk">Záloha</b><b data-lang="ua">Передоплата</b><span data-lang="sk">30–50 % pred začiatkom práce.</span><span data-lang="ua">30–50 % перед початком роботи.</span></div>
-    <div class="step reveal"><b data-lang="sk">Realizácia</b><b data-lang="ua">Виконання</b><span data-lang="sk">Tabuľka 1–3 dni, web a bot 3–7 dní.</span><span data-lang="ua">Таблиця — 1–3 дні, сайт і бот — 3–7 днів.</span></div>
-    <div class="step reveal"><b data-lang="sk">Úpravy</b><b data-lang="ua">Правки</b><span data-lang="sk">Dve kolá úprav sú v cene.</span><span data-lang="ua">Два раунди правок входять у ціну.</span></div>
-    <div class="step reveal"><b data-lang="sk">Odovzdanie</b><b data-lang="ua">Готово</b><span data-lang="sk">Doplatok až po odovzdaní.</span><span data-lang="ua">Решту оплачуєте після здачі.</span></div>
-  </div>
-</section>
-
-<section id="ceny">
-  <span class="kicker" data-lang="sk">Cenník</span><span class="kicker" data-lang="ua">Ціни</span>
-  <h2><span data-lang="sk">Férové ceny</span><span data-lang="ua">Чесні ціни</span><span class="badge">−50 %</span></h2>
-  <div class="card price-card reveal" data-lang="sk"><div class="scroll"><table class="price">
-    <thead><tr><th>Služba</th><th>Bežná cena</th><th>Prvých 5 klientov</th></tr></thead><tbody>
-    <tr><td>Excel / Google tabuľka na mieru</td><td>od 120 €</td><td class="disc">od 60 €</td></tr>
-    <tr><td>Upratanie existujúcej tabuľky (pred → po)</td><td>od 60 €</td><td class="disc">od 30 €</td></tr>
-    <tr><td>Webová vizitka (1 stránka, mobil, formulár)</td><td>od 350 €</td><td class="disc">od 175 €</td></tr>
-    <tr><td>Chatbot na rezervácie a otázky</td><td>od 300 €</td><td class="disc">od 150 €</td></tr>
-    <tr><td>Mesačná podpora (úpravy, hosting webu)</td><td>15 € / mes.</td><td class="disc">1. mesiac zdarma</td></tr>
-  </tbody></table></div><p class="note">Presnú cenu poviem po krátkom rozhovore. Ukážku pre vašu firmu pripravím zadarmo.</p></div>
-  <div class="card price-card reveal" data-lang="ua"><div class="scroll"><table class="price">
-    <thead><tr><th>Послуга</th><th>Звичайна ціна</th><th>Першим 5 клієнтам</th></tr></thead><tbody>
-    <tr><td>Таблиця Excel або Google під ваші задачі</td><td>від 2 000 грн</td><td class="disc">від 1 000 грн</td></tr>
-    <tr><td>Упорядкування вашої таблиці (до → після)</td><td>від 1 000 грн</td><td class="disc">від 500 грн</td></tr>
-    <tr><td>Сайт-візитка (1 сторінка, мобільна версія, форма заявки)</td><td>від 6 000 грн</td><td class="disc">від 3 000 грн</td></tr>
-    <tr><td>Чат-бот для запису та відповідей на запитання</td><td>від 5 000 грн</td><td class="disc">від 2 500 грн</td></tr>
-    <tr><td>Щомісячна підтримка (правки, хостинг сайту)</td><td>400 грн / міс.</td><td class="disc">перший місяць безкоштовно</td></tr>
-  </tbody></table></div><p class="note">Точну ціну назву після короткої розмови. Приклад для вашого бізнесу зроблю безкоштовно.</p></div>
-</section>
-
-<section id="faq">
-  <span class="kicker" data-lang="sk">Otázky</span><span class="kicker" data-lang="ua">Питання</span>
-  <h2 data-lang="sk">Časté otázky</h2><h2 data-lang="ua">Часті запитання</h2>
-  <div class="faq"><details class="reveal"><summary><span data-lang="sk">Musím sa vyznať v technike?</span><span data-lang="ua">Мені треба розумітися на техніці?</span></summary><p data-lang="sk">Nie. Všetko nastavím a ukážem vám, ako to používať. Stačí vám mobil alebo počítač.</p><p data-lang="ua">Ні. Я все налаштую й покажу, як цим користуватися. Вам потрібен лише телефон або комп’ютер.</p></details><details class="reveal"><summary><span data-lang="sk">Ako dlho to trvá?</span><span data-lang="ua">Скільки часу займає робота?</span></summary><p data-lang="sk">Tabuľka 1–3 dni, web a chatbot 3–7 dní.</p><p data-lang="ua">Таблиця — 1–3 дні, сайт і чат-бот — 3–7 днів.</p></details><details class="reveal"><summary><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">А якщо результат не сподобається?</span></summary><p data-lang="sk">Najprv vám zadarmo ukážem návrh pre vašu firmu. Dve kolá úprav sú v cene a doplatok platíte až po odovzdaní.</p><p data-lang="ua">Спочатку я безкоштовно покажу приклад саме для вас. Два раунди правок входять у ціну, а решту ви оплачуєте лише після здачі.</p></details><details class="reveal"><summary><span data-lang="sk">Kto bude neskôr meniť ceny a informácie?</span><span data-lang="ua">Хто потім змінюватиме ціни й інформацію?</span></summary><p data-lang="sk">Môžem ja v rámci podpory za 15 € mesačne, prvý mesiac je zadarmo.</p><p data-lang="ua">Можу я в межах підтримки за 400 грн на місяць, перший місяць безкоштовно.</p></details><details class="reveal"><summary><span data-lang="sk">Ako začať?</span><span data-lang="ua">Як почати?</span></summary><p data-lang="sk">Napíšte mi e-mail alebo do Telegramu a v krátkosti mi povedzte o svojej firme. Odpoviem do 24 hodín.</p><p data-lang="ua">Напишіть мені на пошту або в Telegram і коротко розкажіть про свій бізнес. Відповім протягом доби.</p></details></div>
-</section>
-
-<section id="contact">
-  <div class="contact reveal">
-    
-    <div style="position:relative">
-      <h2 data-lang="sk">Chcete ukážku pre svoju firmu?</h2><h2 data-lang="ua">Хочете приклад для свого бізнесу?</h2>
-      <p data-lang="sk">Napíšte mi — odpoviem do 24 hodín. Ukážka je zadarmo a k ničomu vás nezaväzuje.</p><p data-lang="ua">Напишіть мені — відповім протягом доби. Приклад безкоштовний і ні до чого не зобов’язує.</p>
-      <div class="cta">
-        <a class="btn main" href="mailto:stormspirit3415@gmail.com">✉️ stormspirit3415@gmail.com</a>
-        <a class="btn ghost" href="https://t.me/WhyIsta">✈️ Telegram @WhyIsta</a>
+    <div class="htext">
+      <div data-lang="sk" class="go">
+        <span class="status"><i></i>Prijímam nové zákazky</span>
+        <h1><span class="ln" style="--i:0"><span>Viac rezervácií</span></span><span class="ln" style="--i:1"><span>a poriadok</span></span><span class="ln" style="--i:2"><span>vo firme</span></span><span class="ln" style="--i:3"><span><em class="s">bez starostí</em></span></span></h1>
+        <p class="lead">Pre salóny, remeselníkov a malé prevádzky robím web, chatbot na rezervácie a tabuľky v Exceli. Zákazníci vás ľahko nájdu a objednajú sa sami, vy máte všetky rezervácie a tržby na jednom mieste.</p>
+        <div class="cta"><a class="btn main" href="#contact">Chcem ukážku zadarmo <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn ghost" href="#work">Pozrieť práce</a></div>
+        <div class="facts"><span><b>−50 %</b>&nbsp;prvým 5 klientom</span><span><b>1–7</b>&nbsp;dní na dodanie</span><span><b>0 €</b>&nbsp;ukážka pre vás</span></div>
       </div>
+      <div data-lang="ua" class="go">
+        <span class="status"><i></i>Беру нові замовлення</span>
+        <h1><span class="ln" style="--i:0"><span>Більше записів</span></span><span class="ln" style="--i:1"><span>і порядок</span></span><span class="ln" style="--i:2"><span>у справах</span></span><span class="ln" style="--i:3"><span><em class="s">без зайвих клопотів</em></span></span></h1>
+        <p class="lead">Роблю для салонів, майстрів і невеликих закладів сайт, чат-бот для запису та таблиці Excel. Клієнти легко знаходять вас і записуються самі, а ви бачите всі записи й виручку в одному місці.</p>
+        <div class="cta"><a class="btn main" href="#contact">Отримати приклад безкоштовно <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="btn ghost" href="#work">Подивитися роботи</a></div>
+        <div class="facts"><span><b>−50 %</b>&nbsp;першим 5 клієнтам</span><span><b>1–7</b>&nbsp;днів на виконання</span><span><b>0 грн</b>&nbsp;приклад для вас</span></div>
+      </div>
+    </div>
+    <a class="stack go" href="#work" id="stack" aria-label="Práce / Роботи" data-cursor="down">
+      <div class="shot d1"><div class="chrome"><i></i><i></i><i></i></div><div class="imgw"><img src="assets/works/lumi-desktop.webp" alt="" width="1100" height="2281" fetchpriority="high"></div></div>
+      <div class="shot d2"><div class="chrome"><i></i><i></i><i></i></div><div class="imgw"><img src="assets/works/excel-desktop.webp" alt="" width="1100" height="888"></div></div>
+      <div class="shot p"><img src="assets/works/ozero-phone.webp" alt="" width="540" height="1169"></div>
+    </a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span data-lang="sk">Webové vizitky</span><span data-lang="sk" class="i">chatboty</span><span data-lang="sk">Excel tabuľky</span><span data-lang="sk" class="i">poriadok v tabuľkách</span><span data-lang="sk">Podpora</span><span data-lang="sk" class="i">Google tabuľky</span>
+  <span data-lang="sk">Webové vizitky</span><span data-lang="sk" class="i">chatboty</span><span data-lang="sk">Excel tabuľky</span><span data-lang="sk" class="i">poriadok v tabuľkách</span><span data-lang="sk">Podpora</span><span data-lang="sk" class="i">Google tabuľky</span>
+  <span data-lang="ua">Сайти-візитки</span><span data-lang="ua" class="i">чат-боти</span><span data-lang="ua">Таблиці Excel</span><span data-lang="ua" class="i">порядок у таблицях</span><span data-lang="ua">Підтримка</span><span data-lang="ua" class="i">Google таблиці</span>
+  <span data-lang="ua">Сайти-візитки</span><span data-lang="ua" class="i">чат-боти</span><span data-lang="ua">Таблиці Excel</span><span data-lang="ua" class="i">порядок у таблицях</span><span data-lang="ua">Підтримка</span><span data-lang="ua" class="i">Google таблиці</span>
+</div></div>
+
+<!-- ===== НАЙКРАЩІ РОБОТИ =====
+  Додати роботу: скопіювати один <article class="work">…</article>, вставити ПЕРЕД class="work next",
+  змінити --n (порядковий номер з 0), тексти, посилання і картинки в assets/works/
+  (desktop ~1100px завширшки, phone 540×1169). -->
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2><span data-lang="sk">Najlepšie <em class="s">práce</em></span><span data-lang="ua">Найкращі <em class="s">роботи</em></span></h2>
+      <p><span data-lang="sk">Každú si môžete otvoriť a prejsť ako zákazník. Na počítači stačí podržať myš na obrázku.</span><span data-lang="ua">Кожну можна відкрити й погортати, як це зробить клієнт. На комп’ютері просто наведіть мишку на картинку.</span></p>
+    </div>
+    <div class="works" id="works">
+
+      <article class="work" style="--n:0">
+        <div class="info">
+          <div class="meta"><span>01 / 03</span><span>2026</span></div>
+          <h3>OZERO<em class="s"><span data-lang="sk">web pre salón krásy, Kyjev</span><span data-lang="ua">сайт для салону краси, Київ</span></em></h3>
+          <p data-lang="sk">Ukážkový web, ktorý som pripravil pre skutočný salón. Služby, rezervácia v 3 krokoch a výber dňa a času ťuknutím. Navrhnutý najprv pre mobil, po ukrajinsky.</p>
+          <p data-lang="ua">Демо-сайт, який я зробив для справжнього салону. Послуги, запис у 3 кроки та вибір дня й часу одним дотиком. Спершу зроблений для телефона.</p>
+          <div class="tags"><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span><span data-lang="sk">Mobil</span><span data-lang="ua">Телефон</span><span data-lang="sk">Online rezervácia</span><span data-lang="ua">Запис онлайн</span></div>
+          <a class="btn ghost" href="demo/ozero/"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+        <a class="media" href="demo/ozero/" tabindex="-1" aria-hidden="true" data-cursor="open">
+          <div class="browser"><div class="chrome"><i></i><i></i><i></i><b>ozero · demo</b></div><div class="view"><img src="assets/works/ozero-desktop.webp" alt="" width="1100" height="2292" loading="lazy"></div></div>
+          <div class="phone"><img src="assets/works/ozero-phone.webp" alt="" width="540" height="1169" loading="lazy"></div>
+        </a>
+      </article>
+
+      <article class="work" style="--n:1">
+        <div class="info">
+          <div class="meta"><span>02 / 03</span><span>2026</span></div>
+          <h3>Salón Lumi<em class="s"><span data-lang="sk">web pre kadernícky salón</span><span data-lang="ua">сайт для перукарні</span></em></h3>
+          <p data-lang="sk">Webová vizitka so službami, cenníkom a formulárom na rezerváciu. Po slovensky aj po ukrajinsky. Salón je fiktívny, web je ukážka.</p>
+          <p data-lang="ua">Сайт-візитка з послугами, цінами та формою запису. Словацькою та українською. Салон вигаданий, сайт зроблений як приклад.</p>
+          <div class="tags"><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span><span>SK / UA</span><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></div>
+          <a class="btn ghost" href="demo-salon/index.html"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+        <a class="media" href="demo-salon/index.html" tabindex="-1" aria-hidden="true" data-cursor="open">
+          <div class="browser"><div class="chrome"><i></i><i></i><i></i><b>salon-lumi · demo</b></div><div class="view"><img src="assets/works/lumi-desktop.webp" alt="" width="1100" height="2281" loading="lazy"></div></div>
+          <div class="phone"><img src="assets/works/lumi-phone.webp" alt="" width="540" height="1169" loading="lazy"></div>
+        </a>
+      </article>
+
+      <article class="work" style="--n:2">
+        <div class="info">
+          <div class="meta"><span>03 / 03</span><span>2026</span></div>
+          <h3>Excel<em class="s"><span data-lang="sk">evidencia salónu</span><span data-lang="ua">облік салону</span></em></h3>
+          <p data-lang="sk">Rezervácie s výberom zo zoznamu, cena a meno klienta sa doplnia samy, tržby podľa mesiacov, majsteriek a služieb s grafmi. Údaje sú fiktívne.</p>
+          <p data-lang="ua">Записи з вибором зі списку, ціна та ім’я клієнта підставляються самі, виручка за місяцями, майстрами й послугами з графіками. Дані вигадані.</p>
+          <div class="tags"><span>Excel</span><span data-lang="sk">Grafy</span><span data-lang="ua">Графіки</span><span data-lang="sk">Pred → Po</span><span data-lang="ua">До → Після</span></div>
+          <a class="btn ghost" href="excel/ukazka.html#po"><span data-lang="sk">Pozrieť tabuľku</span><span data-lang="ua">Переглянути таблицю</span> <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+        <a class="media" href="excel/ukazka.html#po" tabindex="-1" aria-hidden="true" data-cursor="open">
+          <div class="browser"><div class="chrome"><i></i><i></i><i></i><b>po-salon-evidencia.xlsx</b></div><div class="view"><img src="assets/works/excel-desktop.webp" alt="" width="1100" height="888" loading="lazy"></div></div>
+          <div class="phone"><img src="assets/works/excel-phone.webp" alt="" width="540" height="1169" loading="lazy"></div>
+        </a>
+      </article>
+
+      <article class="work next" style="--n:3">
+        <div class="info">
+          <div class="meta"><span>04</span><span>2027</span></div>
+          <h3><span data-lang="sk">Tu bude</span><span data-lang="ua">Тут буде</span><em class="s"><span data-lang="sk">váš projekt</span><span data-lang="ua">ваш проєкт</span></em></h3>
+          <p data-lang="sk">Prvým 5 klientom robím web, chatbot alebo tabuľku za polovicu ceny. Ukážku pre vašu firmu pripravím zadarmo.</p>
+          <p data-lang="ua">Першим 5 клієнтам роблю сайт, чат-бот або таблицю за пів ціни. Приклад для вашого бізнесу зроблю безкоштовно.</p>
+          <a class="btn main" href="#contact"><span data-lang="sk">Chcem ukážku zadarmo</span><span data-lang="ua">Отримати приклад безкоштовно</span> <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+        <a class="media" href="#contact" tabindex="-1" aria-hidden="true" data-cursor="write">
+          <div class="slot"><div><b>−50 %</b><span data-lang="sk">prvým 5 klientom</span><span data-lang="ua">першим 5 клієнтам</span></div></div>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="s" id="problem">
+  <div class="wrap">
+    <div class="head"><h2><span data-lang="sk">Čo brzdí malú firmu</span><span data-lang="ua">Що заважає малому бізнесу рости</span></h2></div>
+    <div class="pgrid">
+      <div><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3><span data-lang="sk">Klienti vás nenájdu</span><span data-lang="ua">Вас важко знайти</span></h3><p><span data-lang="sk">Máte len Facebook alebo telefón. Noví zákazníci hľadajú na Googli a idú tam, kde nájdu web.</span><span data-lang="ua">Є тільки Facebook або номер телефону. Нові клієнти шукають у Google і йдуть до тих, у кого є сайт.</span></p></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><path d="m16 2 6 6M22 2l-6 6"/><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><h3><span data-lang="sk">Zmeškané hovory</span><span data-lang="ua">Пропущені дзвінки</span></h3><p><span data-lang="sk">Kým pracujete, telefón zvoní. Večer nikto neodpovedá a zákazník sa objedná inde.</span><span data-lang="ua">Поки ви з клієнтом, телефон дзвонить. Увечері ніхто не відповідає, і людина записується до інших.</span></p></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg><h3><span data-lang="sk">Rezervácie všade</span><span data-lang="ua">Записи всюди</span></h3><p><span data-lang="sk">Zošit, správy, poznámky v mobile. Ľahko sa pomýlite v čase alebo na klienta zabudnete.</span><span data-lang="ua">Зошит, месенджери, нотатки в телефоні. Легко переплутати час або забути про клієнта.</span></p></div>
+      <div><svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/></svg><h3><span data-lang="sk">Neviete, koľko ste zarobili</span><span data-lang="ua">Невідомо, скільки заробили</span></h3><p><span data-lang="sk">Tržby rátate ručne a nemáte čas zistiť, ktoré služby zarábajú najviac.</span><span data-lang="ua">Виручку рахуєте вручну, і немає часу зрозуміти, які послуги приносять найбільше.</span></p></div>
+    </div>
+    <div class="who"><b><span data-lang="sk">Pracujem s:</span><span data-lang="ua">Працюю з:</span></b>
+      <span><span data-lang="sk">kaderníctvami a salónmi</span><span data-lang="ua">салонами краси й перукарнями</span></span>
+      <span><span data-lang="sk">nechtovými a kozmetickými štúdiami</span><span data-lang="ua">манікюром і косметологією</span></span>
+      <span><span data-lang="sk">inštalatérmi a remeselníkmi</span><span data-lang="ua">сантехніками й майстрами</span></span>
+      <span><span data-lang="sk">kaviarňami a bistrami</span><span data-lang="ua">кафе й кав’ярнями</span></span>
+      <span><span data-lang="sk">malými obchodmi</span><span data-lang="ua">невеликими магазинами</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="sluzby">
+  <div class="wrap">
+    <div class="head">
+      <h2><span data-lang="sk">Služby a ceny</span><span data-lang="ua">Послуги й ціни</span><span class="badge">−50 %</span></h2>
+      <p><span data-lang="sk">Prvým 5 klientom polovičná cena a prvý mesiac podpory zadarmo.</span><span data-lang="ua">Першим 5 клієнтам пів ціни і перший місяць підтримки безкоштовно.</span></p>
+    </div>
+    <div class="svc">
+      <div class="row">
+        <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span></h3>
+        <div><p><span data-lang="sk">Jednostránkový web so službami, cenníkom, kontaktom, mapou a tlačidlom rezervácie.</span><span data-lang="ua">Односторінковий сайт з послугами, цінами, контактами, мапою та кнопкою запису.</span></p>
+          <ul data-lang="sk"><li>nájdu vás na Googli</li><li>zákazník vidí ceny a objedná sa za minútu</li><li>pohodlne funguje na mobile</li></ul>
+          <ul data-lang="ua"><li>вас знаходять у Google</li><li>клієнт бачить ціни й записується за хвилину</li><li>зручно відкривається з телефона</li></ul></div>
+        <div class="price"><s><span data-lang="sk">od 350 €</span><span data-lang="ua">від 6 000 грн</span></s><b><span data-lang="sk">od 175 €</span><span data-lang="ua">від 3 000 грн</span></b></div>
+      </div>
+      <div class="row">
+        <h3><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5M9 13v1M15 13v1M2 13v3M22 13v3"/><circle cx="12" cy="4" r="1"/></svg><span data-lang="sk">Chatbot na rezervácie</span><span data-lang="ua">Чат-бот для запису</span></h3>
+        <div><p><span data-lang="sk">Bot v Telegrame alebo na webe, ktorý komunikuje so zákazníkmi namiesto vás.</span><span data-lang="ua">Бот у Telegram або на сайті, який спілкується з клієнтами замість вас.</span></p>
+          <ul data-lang="sk"><li>prijíma rezervácie 24/7, aj v noci</li><li>sám odpovie na časté otázky: ceny, adresa, otváracie hodiny</li><li>žiadosti vám prídu do Telegramu</li></ul>
+          <ul data-lang="ua"><li>приймає записи 24/7, навіть уночі</li><li>сам відповідає на типові запитання: ціни, адреса, години роботи</li><li>заявки приходять вам у Telegram</li></ul></div>
+        <div class="price"><s><span data-lang="sk">od 300 €</span><span data-lang="ua">від 5 000 грн</span></s><b><span data-lang="sk">od 150 €</span><span data-lang="ua">від 2 500 грн</span></b></div>
+      </div>
+      <div class="row">
+        <h3><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span data-lang="sk">Excel / Google tabuľky</span><span data-lang="ua">Таблиці Excel / Google</span></h3>
+        <div><p><span data-lang="sk">Tabuľka na mieru pre vašu firmu: klienti, rezervácie, sklad a tržby.</span><span data-lang="ua">Таблиця під ваш бізнес: клієнти, записи, склад і виручка.</span></p>
+          <ul data-lang="sk"><li>všetky rezervácie a klienti na jednom mieste</li><li>tržby sa rátajú samy, s grafmi</li><li>vidíte, ktoré služby zarábajú najviac</li></ul>
+          <ul data-lang="ua"><li>усі записи й клієнти в одному місці</li><li>виручка рахується сама, з графіками</li><li>видно, які послуги заробляють найбільше</li></ul></div>
+        <div class="price"><s><span data-lang="sk">od 120 €</span><span data-lang="ua">від 2 000 грн</span></s><b><span data-lang="sk">od 60 €</span><span data-lang="ua">від 1 000 грн</span></b></div>
+      </div>
+      <div class="row mini">
+        <h3><span data-lang="sk">Upratanie existujúcej tabuľky</span><span data-lang="ua">Упорядкування вашої таблиці</span></h3>
+        <p><span data-lang="sk">Z chaotického súboru prehľadná evidencia (pred → po).</span><span data-lang="ua">З безладного файлу робимо зручний облік (до → після).</span></p>
+        <div class="price"><s><span data-lang="sk">od 60 €</span><span data-lang="ua">від 1 000 грн</span></s><b><span data-lang="sk">od 30 €</span><span data-lang="ua">від 500 грн</span></b></div>
+      </div>
+      <div class="row mini">
+        <h3><span data-lang="sk">Mesačná podpora</span><span data-lang="ua">Щомісячна підтримка</span></h3>
+        <p><span data-lang="sk">Úpravy cien a textov, hosting webu.</span><span data-lang="ua">Зміна цін і текстів, хостинг сайту.</span></p>
+        <div class="price"><s><span data-lang="sk">15 € / mes.</span><span data-lang="ua">400 грн / міс.</span></s><b><span data-lang="sk">1. mesiac zdarma</span><span data-lang="ua">1-й місяць безкоштовно</span></b></div>
+      </div>
+    </div>
+    <p class="note"><span data-lang="sk">Presnú cenu poviem po krátkom rozhovore. Ukážku pre vašu firmu pripravím zadarmo.</span><span data-lang="ua">Точну ціну назву після короткої розмови. Приклад для вашого бізнесу зроблю безкоштовно.</span></p>
+  </div>
+</section>
+
+<section class="s" id="pred-po">
+  <div class="wrap">
+    <div class="head">
+      <h2><span data-lang="sk">Tabuľka pred a po</span><span data-lang="ua">Таблиця до і після</span></h2>
+      <p><span data-lang="sk">Ten istý zošit salónu: vľavo ako ho vedie väčšina firiem, vpravo po úprave.</span><span data-lang="ua">Той самий журнал салону: ліворуч як його веде більшість, праворуч після впорядкування.</span></p>
+    </div>
+    <div class="ba">
+      <div class="panel bad"><span class="tag b"><span data-lang="sk">PRED</span><span data-lang="ua">ДО</span></span>
+        <div class="scroll"><table class="before"><tr><th><span data-lang="sk">datum</span><span data-lang="ua">дата</span></th><th><span data-lang="sk">kto</span><span data-lang="ua">хто</span></th><th><span data-lang="sk">co</span><span data-lang="ua">що</span></th><th><span data-lang="sk">cena</span><span data-lang="ua">ціна</span></th><th><span data-lang="sk">pozn.</span><span data-lang="ua">прим.</span></th></tr>
+        <tr><td>01.10.2026</td><td><span data-lang="sk">jana</span><span data-lang="ua">яна</span></td><td><span data-lang="sk">farbenie</span><span data-lang="ua">фарбування</span></td><td><span data-lang="sk">45€</span><span data-lang="ua">1800 грн</span></td><td><span data-lang="sk">volat!!</span><span data-lang="ua">подзвонити!!</span></td></tr>
+        <tr><td class="err">1/10</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Dámsky</span><span data-lang="ua">Жіноча</span></td><td class="err"><span data-lang="sk">25 eur</span><span data-lang="ua">1000 грн</span></td><td></td></tr>
+        <tr><td class="err">2026-10-02</td><td><span data-lang="sk">Zuzana</span><span data-lang="ua">Зоряна</span></td><td><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></td><td class="err"><span data-lang="sk">zrusila</span><span data-lang="ua">скасувала</span></td><td><span data-lang="sk">dlzi 10e</span><span data-lang="ua">винна 400 грн</span></td></tr>
+        <tr><td class="err">02.10.</td><td class="err"><span data-lang="sk">eva nová</span><span data-lang="ua">єва новак</span></td><td><span data-lang="sk">Gélové</span><span data-lang="ua">Гелеві</span></td><td class="err"><span data-lang="sk">30,-</span><span data-lang="ua">1200,-</span></td><td></td></tr>
+        <tr><td><span data-lang="sk">SPOLU?</span><span data-lang="ua">РАЗОМ?</span></td><td></td><td></td><td class="err">???</td><td></td></tr></table></div>
+        <ul data-lang="sk"><li>4 rôzne formáty dátumu</li><li>ceny ako text, nedajú sa sčítať</li><li>ten istý klient zapísaný inak</li><li>žiadny prehľad tržieb</li></ul>
+        <ul data-lang="ua"><li>чотири різні формати дат</li><li>ціни записані текстом, їх не можна підсумувати</li><li>той самий клієнт записаний по-різному</li><li>немає підсумку виручки</li></ul>
+      </div>
+      <div class="panel"><span class="tag a"><span data-lang="sk">PO</span><span data-lang="ua">ПІСЛЯ</span></span>
+        <div class="scroll"><table class="after"><thead><tr><th><span data-lang="sk">Dátum</span><span data-lang="ua">Дата</span></th><th><span data-lang="sk">Klient</span><span data-lang="ua">Клієнт</span></th><th><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></th><th><span data-lang="sk">Stav</span><span data-lang="ua">Статус</span></th><th><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></th></tr></thead><tbody>
+        <tr><td>01.10.2026</td><td><span data-lang="sk">Jana Kováčová</span><span data-lang="ua">Яна Коваленко</span></td><td><span data-lang="sk">Farbenie</span><span data-lang="ua">Фарбування</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">45,00 €</span><span data-lang="ua">1 800,00 грн</span></td></tr>
+        <tr><td>01.10.2026</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Dámsky strih</span><span data-lang="ua">Жіноча стрижка</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">25,00 €</span><span data-lang="ua">1 000,00 грн</span></td></tr>
+        <tr><td>02.10.2026</td><td><span data-lang="sk">Zuzana Tóthová</span><span data-lang="ua">Зоряна Ткачук</span></td><td><span data-lang="sk">Manikúra</span><span data-lang="ua">Манікюр</span></td><td><s><span data-lang="sk">Zrušené</span><span data-lang="ua">Скасовано</span></s></td><td><span data-lang="sk">0,00 €</span><span data-lang="ua">0,00 грн</span></td></tr>
+        <tr><td>02.10.2026</td><td><span data-lang="sk">Eva Nová</span><span data-lang="ua">Єва Новак</span></td><td><span data-lang="sk">Gélové nechty</span><span data-lang="ua">Гелеві нігті</span></td><td><span data-lang="sk">Hotovo</span><span data-lang="ua">Виконано</span></td><td><span data-lang="sk">30,00 €</span><span data-lang="ua">1 200,00 грн</span></td></tr>
+        <tr class="total"><th colspan="4"><span data-lang="sk">Tržba spolu</span><span data-lang="ua">Виручка всього</span></th><th><span data-lang="sk"><span class="count" data-to="100">100</span>,00 €</span><span data-lang="ua"><span class="count" data-to="4000">4 000</span>,00 грн</span></th></tr></tbody></table></div>
+        <ul data-lang="sk"><li>jednotný dátum, výber zo zoznamu</li><li>cena sa doplní sama z cenníka</li><li>karta klienta: počet návštev a útrata</li><li>prehľad a grafy na jednom liste</li></ul>
+        <ul data-lang="ua"><li>єдиний формат дат, вибір зі списку</li><li>ціна підтягується з прайсу автоматично</li><li>картка клієнта: кількість візитів і сума витрат</li><li>підсумки й графіки на одному аркуші</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="postup">
+  <div class="wrap">
+    <div class="head"><h2><span data-lang="sk">Ako to prebieha</span><span data-lang="ua">Як ми працюємо</span></h2></div>
+    <div class="steps" id="steps">
+      <div class="step"><small></small><b><span data-lang="sk">Ukážka zadarmo</span><span data-lang="ua">Безкоштовний приклад</span></b><span><span data-lang="sk">Pošlem návrh pre vašu firmu.</span><span data-lang="ua">Покажу, як це виглядатиме саме у вас.</span></span></div>
+      <div class="step"><small></small><b><span data-lang="sk">Záloha</span><span data-lang="ua">Передоплата</span></b><span><span data-lang="sk">30–50 % pred začiatkom práce.</span><span data-lang="ua">30–50 % перед початком роботи.</span></span></div>
+      <div class="step"><small></small><b><span data-lang="sk">Realizácia</span><span data-lang="ua">Виконання</span></b><span><span data-lang="sk">Tabuľka 1–3 dni, web a bot 3–7 dní.</span><span data-lang="ua">Таблиця 1–3 дні, сайт і бот 3–7 днів.</span></span></div>
+      <div class="step"><small></small><b><span data-lang="sk">Úpravy</span><span data-lang="ua">Правки</span></b><span><span data-lang="sk">Dve kolá úprav sú v cene.</span><span data-lang="ua">Два раунди правок входять у ціну.</span></span></div>
+      <div class="step"><small></small><b><span data-lang="sk">Odovzdanie</span><span data-lang="ua">Готово</span></b><span><span data-lang="sk">Doplatok až po odovzdaní.</span><span data-lang="ua">Решту оплачуєте після здачі.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="head"><h2><span data-lang="sk">Časté otázky</span><span data-lang="ua">Часті запитання</span></h2></div>
+    <div class="faq">
+      <details><summary><span data-lang="sk">Musím sa vyznať v technike?</span><span data-lang="ua">Мені треба розумітися на техніці?</span></summary><p><span data-lang="sk">Nie. Všetko nastavím a ukážem vám, ako to používať. Stačí vám mobil alebo počítač.</span><span data-lang="ua">Ні. Я все налаштую й покажу, як цим користуватися. Вам потрібен лише телефон або комп’ютер.</span></p></details>
+      <details><summary><span data-lang="sk">Ako dlho to trvá?</span><span data-lang="ua">Скільки часу займає робота?</span></summary><p><span data-lang="sk">Tabuľka 1–3 dni, web a chatbot 3–7 dní.</span><span data-lang="ua">Таблиця 1–3 дні, сайт і чат-бот 3–7 днів.</span></p></details>
+      <details><summary><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">А якщо результат не сподобається?</span></summary><p><span data-lang="sk">Najprv vám zadarmo ukážem návrh pre vašu firmu. Dve kolá úprav sú v cene a doplatok platíte až po odovzdaní.</span><span data-lang="ua">Спочатку я безкоштовно покажу приклад саме для вас. Два раунди правок входять у ціну, а решту ви оплачуєте лише після здачі.</span></p></details>
+      <details><summary><span data-lang="sk">Kto bude neskôr meniť ceny a informácie?</span><span data-lang="ua">Хто потім змінюватиме ціни й інформацію?</span></summary><p><span data-lang="sk">Môžem ja v rámci podpory za 15 € mesačne, prvý mesiac je zadarmo.</span><span data-lang="ua">Можу я в межах підтримки за 400 грн на місяць, перший місяць безкоштовно.</span></p></details>
+      <details><summary><span data-lang="sk">Ako začať?</span><span data-lang="ua">Як почати?</span></summary><p><span data-lang="sk">Napíšte mi e-mail alebo do Telegramu a v krátkosti mi povedzte o svojej firme. Odpoviem do 24 hodín.</span><span data-lang="ua">Напишіть мені на пошту або в Telegram і коротко розкажіть про свій бізнес. Відповім протягом доби.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="glow"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="big" id="big"><span data-lang="sk"><span class="ln"><span>Chcete ukážku</span></span><span class="ln"><span><em class="s">pre svoju firmu?</em></span></span></span><span data-lang="ua"><span class="ln"><span>Хочете приклад</span></span><span class="ln"><span><em class="s">для свого бізнесу?</em></span></span></span></h2>
+    <p><span data-lang="sk">Napíšte mi a odpoviem do 24 hodín. Ukážka je zadarmo a k ničomu vás nezaväzuje.</span><span data-lang="ua">Напишіть мені, і я відповім протягом доби. Приклад безкоштовний і ні до чого не зобов’язує.</span></p>
+    <div class="ways">
+      <a class="way" href="mailto:EMAIL_HERE"><div><small>E-mail</small><strong>EMAIL_HERE</strong></div><span class="arrow"><svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+      <a class="way" href="https://t.me/WhyIsta"><div><small>Telegram</small><strong>@WhyIsta</strong></div><span class="arrow"><svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <b>Max</b> · <span data-lang="sk">Ukážky obsahujú fiktívne údaje.</span><span data-lang="ua">У прикладах використано вигадані дані.</span>
-</footer>
+<footer><div class="wrap">
+  <span>© 2026 Max · <span data-lang="sk">Ukážky obsahujú fiktívne údaje.</span><span data-lang="ua">У прикладах використано вигадані дані.</span></span>
+  <a href="#top"><span data-lang="sk">Hore ↑</span><span data-lang="ua">Нагору ↑</span></a>
+</div></footer>
+
+<div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
 <script>
-var TITLE={sk:document.title,ua:'Таблиці Excel, сайти-візитки та чат-боти для малого бізнесу — портфоліо'};
-function setLang(l){
-  document.body.className=l;
-  document.title=TITLE[l];
-  document.getElementById('bsk').className=l==='sk'?'on':'';
-  document.getElementById('bua').className=l==='ua'?'on':'';
-  document.documentElement.lang=l==='ua'?'uk':'sk';
+(function(){
+var d=document.documentElement,b=document.body,RM=d.classList.contains('rm');
+var TITLE={sk:'Max — weby, chatboty a Excel tabuľky pre malé firmy',ua:'Макс — сайти, чат-боти й таблиці Excel для малого бізнесу'};
+var CUR={sk:{open:'Otvoriť',write:'Napísať',down:'Práce ↓'},ua:{open:'Відкрити',write:'Написати',down:'Роботи ↓'}};
+var lang='sk';
+function setLang(l,first){lang=l;b.className=l;document.title=TITLE[l];d.lang=l==='ua'?'uk':'sk';
+  document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});
   try{localStorage.setItem('lang',l)}catch(e){}
+  if(!first&&history.replaceState)history.replaceState(null,'',l==='ua'?'#ua':location.pathname+location.search);
+  if(!first){d.style.setProperty('--hd','0s');fit()}}
+document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){setLang(x.dataset.set)}});
+setLang(b.classList.contains('ua')?'ua':'sk',true);
+
+/* intro */
+var intro=document.querySelector('.intro');
+if(intro&&!d.classList.contains('seen')&&!RM){setTimeout(function(){intro.classList.add('out')},1050);setTimeout(function(){intro.remove()},2000)}
+else if(intro)intro.remove();
+
+/* nav: solid after scroll, hides on the way down */
+var nav=document.getElementById('nav'),lastY=0,menu=document.getElementById('menu'),burger=document.getElementById('burger');
+function onScroll(){var y=scrollY;nav.classList.toggle('solid',y>30);
+  nav.classList.toggle('hide',y>lastY+2&&y>500&&!menu.classList.contains('open'));if(y<lastY-2)nav.classList.remove('hide');lastY=y;}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+function toggleMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o));b.style.overflow=o?'hidden':''}
+burger.onclick=function(){toggleMenu(!menu.classList.contains('open'))};
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggleMenu(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape')toggleMenu(false)});
+
+var fine=matchMedia('(pointer:fine)').matches;
+/* hero: glow + preview stack follow the pointer */
+var hero=document.getElementById('top'),glow=document.getElementById('glow'),stack=document.getElementById('stack');
+if(!RM&&fine){hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  glow.style.setProperty('--gx',x*100+'%');glow.style.setProperty('--gy',y*100+'%');
+  stack.style.setProperty('--mx',(x-.5).toFixed(3));stack.style.setProperty('--my',(y-.5).toFixed(3));});}
+
+/* screenshot scroll distance on hover */
+function fit(){document.querySelectorAll('.browser .view').forEach(function(v){var img=v.querySelector('img');
+  img.style.setProperty('--shift',Math.min(0,v.clientHeight-img.offsetHeight)+'px')})}
+addEventListener('resize',fit);addEventListener('load',fit);
+document.querySelectorAll('.browser img').forEach(function(i){i.addEventListener('load',fit)});
+
+/* work cards stack on scroll (wide screens) */
+var works=[].slice.call(document.querySelectorAll('.work')),wide=matchMedia('(min-width:861px)'),ticking=false;
+function stackFx(){ticking=false;if(!wide.matches||RM){works.forEach(function(w){w.style.removeProperty('--p')});return}
+  for(var i=0;i<works.length-1;i++){var next=works[i+1].getBoundingClientRect().top,
+    end=parseFloat(getComputedStyle(works[i+1]).top),start=innerHeight;
+    var p=Math.min(1,Math.max(0,(start-next)/(start-end)));works[i].style.setProperty('--p',p.toFixed(3));}}
+
+/* process line fills as you read */
+var steps=document.getElementById('steps'),st=[].slice.call(steps.children);
+function stepFx(){var r=steps.getBoundingClientRect(),n=st.length-1;
+  var p=RM?1:Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.1)));
+  steps.style.setProperty('--sp',p.toFixed(3));
+  st.forEach(function(s,i){s.classList.toggle('on',p>=i/n*.96)});}
+function frame(){stackFx();stepFx()}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+
+/* counter + contact heading when they come into view */
+var big=document.getElementById('big');if(RM)big.classList.add('go');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target===big){big.classList.add('go');return}
+  if(RM)return;
+  e.target.querySelectorAll('.count').forEach(function(c){var to=+c.dataset.to,t0=null;
+    function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-k,4)));c.textContent=v>=1000?v.toLocaleString('uk-UA'):v;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})});},{threshold:.3});
+io.observe(big);io.observe(document.querySelector('.ba'));
+
+/* magnetic buttons + cursor (mouse only) */
+if(!RM&&fine){
+  document.querySelectorAll('.cta .btn,.nav .btn,.work .btn').forEach(function(btn){
+    btn.addEventListener('pointermove',function(e){var r=btn.getBoundingClientRect();
+      btn.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.15).toFixed(1)+'px');btn.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px')});
+    btn.addEventListener('pointerleave',function(){btn.style.setProperty('--bx','0px');btn.style.setProperty('--by','0px')});});
+  var cur=document.getElementById('cur'),lab=cur.firstChild,cx=-100,cy=-100,tx=-100,ty=-100;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;cur.classList.add('on')});
+  document.addEventListener('pointerleave',function(){cur.classList.remove('on')});
+  (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';requestAnimationFrame(loop)})();
+  document.querySelectorAll('[data-cursor]').forEach(function(el){
+    el.addEventListener('pointerenter',function(){lab.textContent=CUR[lang][el.dataset.cursor];cur.classList.add('big')});
+    el.addEventListener('pointerleave',function(){cur.classList.remove('big')});});
 }
-var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-if(location.hash==='#ua'||saved==='ua')setLang('ua');
-
-/* top bar turns solid on scroll */
-var nav=document.getElementById('nav');
-addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40)},{passive:true});
-
-/* reveal on scroll + number counter */
-function count(el){var to=+el.dataset.to,t0=null;el.textContent='0';
-  function step(t){t0=t0||t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
-  requestAnimationFrame(step)}
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
-    e.target.classList.add('in');e.target.querySelectorAll('.count').forEach(count);io.unobserve(e.target)})},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-  document.querySelectorAll('section h2, section .kicker').forEach(function(el){if(el.closest('.reveal'))return;el.classList.add('h-anim');io.observe(el)});
-  document.querySelectorAll('.steps').forEach(function(el){io.observe(el)});
-}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
-/* hero glow follows the mouse */
-var hero=document.getElementById('top'),glow=hero.querySelector('.glow');
-hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();glow.style.translate=((e.clientX-r.left)/r.width-.7)*30+'vw '+((e.clientY-r.top)/r.height-.3)*30+'vh'});
+})();
 </script>
 </body>
 </html>
