@@ -359,7 +359,7 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 void main(){
   float ra=R.x/R.y,ia=I.x/I.y;vec2 s=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);
-  vec2 uv=(vec2(v.x,1.-v.y)-.5)*s/Z+F+(M-.5)*.01*s;
+  vec2 hf=.5*s/Z+.006;vec2 uv=(vec2(v.x,1.-v.y)-.5)*s/Z+clamp(F+(M-.5)*.01*s,hf,1.-hf);
   // lanterns sway around the point they hang from
   for(int i=0;i<4;i++){vec4 w=S[i];if(w.z<=0.)continue;vec2 c=vec2(w.x,w.y),pv=vec2(w.x,w.w);
     vec2 d=(uv-c)*vec2(ia,1.);float k=smoothstep(w.z,w.z*.55,length(d));
@@ -453,7 +453,8 @@ function terrace() {
     // image-space mouse (approximation of the cover mapping)
     const ra = canvas.width / canvas.height, ia = PHOTO.w / PHOTO.h, sx = ra > ia ? 1 : ra / ia, sy = ra > ia ? ia / ra : 1;
     const z = RM ? 1.02 : 1.03 + 0.02 * Math.sin(t * 0.08);
-    const imx = (mx - .5) * sx / z + PHOTO.focus[0], imy = (my - .5) * sy / z + PHOTO.focus[1];
+    const hx = .5 * sx / z + .006, hy = .5 * sy / z + .006, fx = clamp(PHOTO.focus[0], hx, 1 - hx), fy = clamp(PHOTO.focus[1], hy, 1 - hy);
+    const imx = (mx - .5) * sx / z + fx, imy = (my - .5) * sy / z + fy;
     for (let i = 0; i < n; i++) {
       const L = PHOTO.lights[i];
       // bulbs switch on one by one from left to right, off all together

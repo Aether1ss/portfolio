@@ -37,19 +37,19 @@
 <main id="main">
 <!-- 1. Terrace: the photo turns into night with lights on when it is evening for the visitor -->
 <section class="terrace" id="top" data-gl>
-  <div class="photo" id="photo">
+  <div class="giant2" aria-hidden="true"><span>ZR</span><span>NO</span></div>
+  <div class="arch" id="photo">
     <canvas id="terrace-gl" aria-hidden="true"></canvas>
     <img class="still" id="terrace-img" src="img/terrace.jpg" alt="" width="782" height="1280">
-    <div class="tshade"></div>
   </div>
-  <div class="tcopy">
-    <p class="when" id="when"><i></i><span id="when-text"></span></p>
-    <h1><span class="ln"><span data-lang="sk">Káva pri mori</span><span data-lang="ua">Кава біля моря</span></span><span class="ln"><span><em data-lang="sk">do neskorého večera</em><em data-lang="ua">до пізнього вечора</em></span></span></h1>
-    <p class="tsub"><span data-lang="sk">Kaviareň ZRNO s terasou nad morom. Denne 8:00–23:00.</span><span data-lang="ua">Кав’ярня ZRNO з терасою над морем. Щодня 8:00–23:00.</span></p>
-    <div class="tcta">
-      <a class="btn main" href="#napoje"><span data-lang="sk">Vybrať si nápoj</span><span data-lang="ua">Обрати напій</span></a>
-      <button class="btn ghost" type="button" id="lights" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/></svg><span id="lights-text"></span></button>
-    </div>
+  <div class="tl">
+    <h1><span class="ln"><span data-lang="sk">Káva pri mori</span><span data-lang="ua">Кава біля моря</span></span><span class="ln"><span data-lang="sk">do neskorého večera</span><span data-lang="ua">до пізнього вечора</span></span></h1>
+    <p class="tsub"><span data-lang="sk">Terasa nad morom, lampióny a sviečky na stoloch. Denne 8:00–23:00.</span><span data-lang="ua">Тераса над морем, ліхтарі та свічки на столах. Щодня 8:00–23:00.</span></p>
+    <div class="tcta"><a class="btn main" href="#napoje"><span data-lang="sk">Vybrať si nápoj</span><span data-lang="ua">Обрати напій</span></a><a class="tlink" href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span> →</a></div>
+  </div>
+  <div class="tr">
+    <button class="sw" type="button" id="lights" aria-pressed="false"><span class="sr" id="lights-text"></span><span class="a" aria-hidden="true"><span data-lang="sk">Deň</span><span data-lang="ua">День</span></span><span class="k" aria-hidden="true"><i></i></span><span class="b" aria-hidden="true"><span data-lang="sk">Večer</span><span data-lang="ua">Вечір</span></span></button>
+    <p class="when" id="when"><span id="when-text"></span></p>
   </div>
 </section>
 
