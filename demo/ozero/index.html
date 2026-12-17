@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>OZERO — салон краси в Києві, демо-сайт</title>
+<meta name="description" content="Салон краси OZERO у Києві, вул. Юлії Здановської. Стрижка, фарбування, манікюр, педикюр, косметологія. Щодня 9:00–20:00. Онлайн-запис.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="OZERO — салон краси в Києві">
+<meta property="og:description" content="Стрижка, фарбування, манікюр, педикюр, косметологія. Щодня 9:00–20:00.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Cellipse cx='32' cy='32' rx='17' ry='17' fill='none' stroke='%23f2f2f0' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Фінальна чорно-біла версія демо-сайту салону краси OZERO у Києві. Заставка: тонка лінія через екран, ножиці розрізають її, і половинки екрана розходяться. Далі жива вода з кругами від дотику, маніфест, що підсвічується по словах, розкривний список послуг із записом, одне велике фото, три кроки запису, ціни, оцінка з Google, питання, блок зі світлом за рифленим склом, контакти й онлайн-запис. Під телефон: меню на весь екран і нижня панель Записатися / Подзвонити. Українською.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* OZERO · фінальна версія на основі варіанта B «Вода».
+   Чорно-білий, Cormorant + Onest. Дані салону: тільки Google Карти. Ціни, фото й відгуки: місця під матеріали салону. */
+:root{color-scheme:dark;--k:#050505;--k2:#0e0e0e;--w:#f2f2f0;--m:#a3a39f;--d:#7c7c78;--l:rgba(242,242,240,.12);--l2:rgba(242,242,240,.28);
+ --e:cubic-bezier(.2,.8,.2,1);--eo:cubic-bezier(.23,1,.32,1);--sf:"Cormorant",Georgia,serif;--ss:"Onest",system-ui,sans-serif;--demo:34px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font:400 16px/1.65 var(--ss);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--w);color:var(--k)}
+html{scrollbar-color:#2a2a29 var(--k)}
+a{color:inherit}
+a,button,[role="button"]{touch-action:manipulation}
+button,[role="button"],.btn{-webkit-user-select:none;user-select:none}
+h1,h2,h3{margin:0;font:400 1em/1 var(--sf);text-wrap:balance}
+h2 em,h3 em{font-style:italic;font-weight:300}
+.skip{position:fixed;left:12px;top:12px;z-index:120;background:var(--w);color:var(--k);padding:12px 18px;border-radius:999px;font-weight:500;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.demo{height:var(--demo);display:grid;place-items:center;font-size:13px;padding:0 16px;color:var(--m);border-bottom:1px solid var(--l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* шапка */
+header{position:fixed;left:0;right:0;top:0;z-index:30;transform:translateY(var(--demo));transition:transform .4s var(--eo),background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+header.s{transform:none;background:rgba(5,5,5,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--l)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;max-width:1300px;margin:auto}
+.logo{font:400 24px var(--sf);letter-spacing:.5em;margin-right:-.5em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav{display:flex;gap:30px;align-items:center}
+nav a:not(.btn){text-decoration:none;font-size:14px;color:var(--m);transition:color .25s;min-height:44px;display:inline-flex;align-items:center}
+.mbtn{display:none}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--w);background:var(--w);color:var(--k);font:500 15px var(--ss);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--e),transform .16s var(--eo)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--k);border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--e);z-index:-1}
+.btn:active{transform:scale(.97)}
+.btn.o{background:transparent;color:var(--w);border-color:var(--l2)}.btn.o::before{background:var(--w)}
+nav .btn{min-height:42px;padding:0 20px}
+
+/* hero: без змін з варіанта B */
+.hero{position:relative;height:calc(100svh - var(--demo));min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;padding:0 20px;pointer-events:none}
+.hin a{pointer-events:auto}
+.kick{font-size:13px;color:var(--m);letter-spacing:.3em;margin:0 0 26px}
+.hero h1{font-size:clamp(72px,17vw,230px);font-weight:300;letter-spacing:.12em;margin-right:-.12em}
+.hero h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(20px);animation:ch 1.6s var(--e) forwards}
+@keyframes ch{to{opacity:1;filter:none;transform:none}}
+.hero p.lead{font:italic 300 clamp(22px,3vw,32px)/1.3 var(--sf);color:#cfcfcc;margin:18px 0 40px;opacity:0;animation:fd 1.4s 1.1s var(--e) forwards}
+.hero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fd 1.4s 1.3s var(--e) forwards}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--m);letter-spacing:.2em;opacity:0;animation:fd 1s 2s forwards}
+@keyframes fd{to{opacity:1}}
+
+/* секції */
+section{max-width:1300px;margin:auto;padding:150px 28px}
+h2{font-size:clamp(46px,7vw,100px);line-height:.98;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:64px}
+.top p{color:var(--m);max-width:380px;margin:0;font-size:17px;text-wrap:pretty}
+
+/* маніфест: підсвічується по словах */
+.mani{max-width:1100px;padding-top:170px;padding-bottom:110px}
+.mani p{margin:0;font:400 clamp(34px,5.4vw,72px)/1.12 var(--sf);letter-spacing:-.01em}
+.mani p span{color:#2a2a29;transition:color .5s}
+.mani p span.on{color:var(--w)}
+.mani p i{font-style:italic;font-weight:300}
+
+/* розкривні списки: послуги та питання */
+.svc{border-top:1px solid var(--l)}
+.it{border-bottom:1px solid var(--l)}
+.it button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:30px 0;cursor:pointer;position:relative}
+.it button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.it.open button::after{transform:none}
+.it h3{font-size:clamp(40px,6vw,84px);line-height:1;transition:transform .45s var(--e),color .3s}
+.pl{width:52px;height:52px;border-radius:50%;border:1px solid var(--l2);position:relative;flex:none;transition:transform .45s var(--e),background-color .3s}
+.pl::before,.pl::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;background:var(--w);transform:translate(-50%,-50%);transition:transform .4s var(--e),background-color .3s}
+.pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.it.open .pl{background:var(--w);transform:rotate(180deg)}.it.open .pl::before,.it.open .pl::after{background:var(--k)}.it.open .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e)}
+.it.open .bd{grid-template-rows:1fr}
+.bd>div{overflow:hidden}
+.bd .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding:0 0 34px}
+.bd p{margin:0;color:var(--m);font-size:17px;max-width:480px}
+.svc.has-open .it:not(.open) h3{color:var(--d)}
+
+/* одне велике фото */
+.photo{padding:0 28px;max-width:1500px;margin:0 auto}
+.ph{position:relative;height:min(84vh,780px);border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#1c1c1c,#0a0a0a 70%);border:1px solid var(--l);transform:scale(var(--s,.86));cursor:pointer;will-change:transform}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.06);transition:filter 1.2s var(--e),transform 1.4s var(--e)}
+.ph img:not([src]){display:none}
+.ph .ring{position:absolute;left:50%;top:50%;width:180px;aspect-ratio:2.4;border:1px solid rgba(242,242,240,.4);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:rg 6s linear infinite}
+.ph .ring:nth-of-type(2){animation-delay:2s}.ph .ring:nth-of-type(3){animation-delay:4s}
+@keyframes rg{15%{opacity:.8}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+.ph .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:italic 300 clamp(28px,4vw,46px)/1.2 var(--sf)}
+.ph .tx small{display:block;font:400 14px/1.5 var(--ss);font-style:normal;color:var(--m);margin:14px auto 0;max-width:300px}
+.ph.has .ring,.ph.has .tx{display:none}
+.ph.lit img{filter:grayscale(0);transform:scale(1.02)}
+.badge{position:absolute;right:22px;top:22px;width:128px;height:128px;border-radius:50%;background:var(--w);color:var(--k);display:grid;place-items:center;text-decoration:none;z-index:2;transition:transform .45s var(--e)}
+.badge:active{transform:scale(.96)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.badge text{font:500 9.6px var(--ss);letter-spacing:.22em;fill:var(--k)}
+.badge b{font:400 30px/1 var(--sf)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* кроки запису */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st{border:1px solid var(--l);border-radius:26px;padding:30px 28px 34px;background:var(--k2);position:relative;overflow:hidden}
+.st b{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--l2);background:var(--k2);font:400 22px var(--sf);margin-bottom:60px}
+.st h3{font-size:34px;margin-bottom:10px}
+.st p{margin:0;color:var(--m)}
+.st::after{content:"";position:absolute;left:28px;right:28px;top:53px;height:1px;background:linear-gradient(90deg,var(--l2),transparent);}
+
+/* ціни */
+.prices{max-width:820px}
+.row{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid var(--l);font:400 clamp(26px,3vw,34px)/1.1 var(--sf)}
+.row::after{content:"";order:1;flex:1;border-bottom:1px dotted rgba(242,242,240,.2)}
+.row b{order:2;font:400 16px var(--ss);color:var(--m)}
+.note{color:var(--m);font-size:14px;margin-top:28px;display:inline-block;border:1px dashed var(--l2);border-radius:999px;padding:8px 16px}
+
+/* відгуки */
+.revs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+.score b{display:block;font:300 clamp(140px,18vw,240px)/.85 var(--sf)}
+.stars{display:flex;gap:6px;margin:18px 0 10px}
+.stars svg{width:22px;height:22px}
+.score p{color:var(--m);margin:0 0 28px;font-size:17px}
+.q{border:1px dashed var(--l2);border-radius:28px;padding:40px 34px;font:italic 300 clamp(26px,2.6vw,34px)/1.3 var(--sf);color:var(--m)}
+.q small{display:block;margin-top:16px;font:400 14px var(--ss);font-style:normal}
+
+.faq{max-width:980px}
+.faq .it h3{font-size:clamp(28px,3.6vw,44px)}
+.faq .pl{width:44px;height:44px}
+.faq .it button{padding:24px 0}
+
+/* світло за рифленим склом */
+.glow{position:relative;max-width:none;height:min(100svh,900px);min-height:560px;padding:0;overflow:hidden;background:#000;display:flex;align-items:flex-end;border-block:1px solid var(--l)}
+.glow canvas{display:block}
+.glow .grain{position:absolute;inset:-20px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.gin{position:relative;max-width:1300px;width:100%;margin:0 auto;padding:0 28px 90px;pointer-events:none}
+.gin a{pointer-events:auto}
+.gin h2{font-size:clamp(58px,9.5vw,150px);line-height:.92;color:#fff;mix-blend-mode:difference}
+.gin p{color:#fff;opacity:.85;max-width:400px;font-size:17px;margin:24px 0 30px;mix-blend-mode:difference}
+.gin .row2{display:flex;gap:12px;flex-wrap:wrap}
+
+/* контакти й форма */
+.now{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--m);border:1px solid var(--l);border-radius:999px;padding:8px 16px;margin-bottom:26px}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--d)}
+.now.open i{background:var(--w);box-shadow:0 0 0 0 rgba(242,242,240,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(242,242,240,0)}100%{box-shadow:0 0 0 0 rgba(242,242,240,0)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:start}
+dl{display:grid;gap:28px;margin:44px 0}
+dt{font:500 12px var(--ss);letter-spacing:.2em;text-transform:uppercase;color:var(--m)}dd{margin:6px 0 0;font:400 32px/1.15 var(--sf)}
+dd a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+dd,.score b,.row,.st b,.ph .tx{font-variant-numeric:lining-nums}
+.cbtn{display:flex;gap:10px;flex-wrap:wrap}
+form{display:grid;gap:16px;border:1px solid var(--l);border-radius:28px;padding:34px;background:var(--k2)}
+form h3{font-size:46px}
+form>p{margin:-6px 0 4px;color:var(--m);font-size:15px}
+.f{display:grid;gap:7px}
+.f label{font-size:13px;color:var(--m)}
+.f em{font-style:normal;font-size:13px;color:#e7a29a;display:none}
+.f.bad em{display:block}.f.bad input{border-color:#e7a29a}
+input,select,textarea{font:inherit;font-size:16px;color:var(--w);background:var(--k);border:1px solid var(--l);border-radius:14px;padding:14px 16px;transition:border-color .25s,box-shadow .25s;width:100%;caret-color:var(--w)}
+input::placeholder,textarea::placeholder{color:var(--d)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--w);box-shadow:0 0 0 3px rgba(242,242,240,.1)}
+form .btn{min-height:54px;margin-top:4px}
+.done{display:grid;gap:12px}.done p{margin:0;color:var(--m)}
+
+/* підвал */
+footer{border-top:1px solid var(--l);padding:70px 28px 40px;overflow:hidden}
+.fwrap{max-width:1300px;margin:auto}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;color:var(--m);font-size:15px}
+.fgrid b{display:block;font:500 12px var(--ss);letter-spacing:.2em;text-transform:uppercase;color:var(--w);margin-bottom:10px}
+.fgrid a{text-decoration:none}.fgrid a[href^=tel]{display:inline-flex;align-items:center;min-height:44px}
+.flinks{display:flex;flex-wrap:wrap;gap:0 22px}.flinks a{min-height:44px;display:inline-flex;align-items:center}
+.word{font:300 clamp(90px,24vw,330px)/.8 var(--sf);letter-spacing:.06em;text-align:center;margin:60px 0 26px;color:#151514;-webkit-user-select:none;user-select:none}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--d);font-size:13px}
+
+/* меню на весь екран (телефон) */
+.menu{position:fixed;inset:0;z-index:28;background:var(--k);display:flex;flex-direction:column;justify-content:center;padding:100px 24px calc(40px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .3s var(--eo),visibility 0s .3s}
+.menu.on{visibility:visible;opacity:1;transition:opacity .3s var(--eo)}
+.menu a:not(.btn){display:block;font:400 52px/1.15 var(--sf);text-decoration:none;padding:6px 0}
+.menu .btn{margin-top:34px}
+.menu small{display:block;color:var(--m);font-size:14px;margin-top:22px}
+
+.mbar{display:none}
+a:focus-visible,button:focus-visible,.it button:focus-visible,.mbtn:focus-visible,.ph:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+
+/* наведення: тільки для миші */
+@media(min-width:801px) and (min-height:640px){
+ main>section:not(.glow){min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:110px}
+ #reviews .revs{width:100%}
+}
+@media(hover:hover) and (pointer:fine){
+ nav a:not(.btn):hover{color:var(--w)}
+ .btn:hover{color:var(--w)}.btn:hover::before{transform:none}
+ .btn.o:hover{color:var(--k)}
+ .it button:hover::after{transform:none}
+ .it button:hover h3{transform:translateX(14px)}
+ .ph:hover img{filter:grayscale(0);transform:scale(1.02)}
+ .badge:hover{transform:scale(1.05)}
+ .fgrid a:hover{color:var(--w)}
+}
+
+@media(max-width:800px){
+ :root{--demo:30px}
+ .demo{font-size:12px}
+ nav{display:none}
+ .nav{padding:10px 12px 10px 18px}.logo{font-size:20px;letter-spacing:.4em;margin-right:0}
+ .mbtn{all:unset;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;font:500 14px var(--ss);cursor:pointer;border-radius:999px}
+ .mbtn i{position:relative;width:18px;height:8px}
+ .mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--w);transition:transform .3s var(--eo)}
+ .mbtn i::before{top:0}.mbtn i::after{bottom:0}
+ .mbtn[aria-expanded="true"] i::before{transform:translateY(3.5px) rotate(45deg)}.mbtn[aria-expanded="true"] i::after{transform:translateY(-3.5px) rotate(-45deg)}
+ header.m{transform:none;background:var(--k)}
+ .hero h1{font-size:19vw}
+ .hero .acts{flex-direction:column;align-items:stretch;max-width:320px;margin:auto}
+ section{padding:100px 20px}
+ .mani{padding-top:110px;padding-bottom:70px}
+ .top{margin-bottom:40px}
+ .it button{padding:24px 0}
+ .pl{width:44px;height:44px}
+ .bd .in{padding:0 0 28px}.bd .in .btn{width:100%}
+ .photo{padding:0 20px}.ph{height:72svh;border-radius:24px}
+ .badge{width:104px;height:104px;right:14px;top:14px}.badge b{font-size:24px}
+ .steps{grid-template-columns:minmax(0,1fr)}.st b{margin-bottom:34px}
+ .revs,.contact{grid-template-columns:minmax(0,1fr);gap:40px}
+ .score{text-align:center}.stars{justify-content:center}.score .btn{width:100%}
+ .q{padding:30px 24px}
+ dd{font-size:26px}
+ .cbtn{flex-direction:column}.cbtn .btn{width:100%}
+ form{padding:26px 18px;border-radius:24px}form h3{font-size:36px}
+ .glow{height:88svh;min-height:520px}.gin{padding:0 20px 56px}.gin .row2{flex-direction:column}.gin .row2 .btn{width:100%}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;padding:8px;border-radius:999px;background:rgba(15,15,15,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--l);transform:translateY(160%);transition:transform .5s var(--eo)}
+ .mbar.on{transform:none}
+ .mbar .btn{min-height:50px;padding:0 10px}
+ body{padding-bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color!important}
+ .hero h1 span,.hero p.lead,.hero .acts,.hint{opacity:1;filter:none;transform:none}
+ .mani p span{color:var(--w)}.ph{transform:none}
+ #ld{display:none}
+}
+
+/* заставка: лінія + ножиці */
+body.ld{overflow:hidden}
+body.ld *:not(#ld,#ld *){animation-play-state:paused!important}
+#ld{position:fixed;inset:0;z-index:100;cursor:pointer}
+#ld .lt,#ld .lb{position:absolute;left:0;right:0;height:50%;background:var(--k)}
+#ld .lt{top:0}#ld .lb{bottom:0}
+#ld .lt::after,#ld .lb::before{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(242,242,240,.45);opacity:0}
+#ld .lt::after{bottom:2px}#ld .lb::before{top:2px}
+#ld .ll{position:absolute;left:0;top:50%;width:100%;height:1px;margin-top:-.5px;background:rgba(242,242,240,.45);transform:scaleX(0);transform-origin:left}
+#ld .gap{position:absolute;left:0;top:50%;width:100%;height:5px;margin-top:-2.5px;background:var(--k);border-block:1px solid rgba(242,242,240,.45);transform:scaleX(0);transform-origin:left}
+#ld .scs{position:absolute;left:0;top:50%;width:clamp(120px,11vw,160px);aspect-ratio:2;height:auto;margin:0;translate:-94% -50%;overflow:visible;opacity:0}
+#ld .b1,#ld .b2{transform-box:view-box;transform-origin:70px 35px}
+#ld.snip .b1{animation:s1 .3s var(--e) infinite}#ld.snip .b2{animation:s2 .3s var(--e) infinite}
+@keyframes s1{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(2deg)}}
+@keyframes s2{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-2deg)}}
+#ld .cue{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;font:400 12px var(--ss);letter-spacing:.2em;color:var(--d);opacity:0;transition:opacity .6s .9s}
+#ld.go .cue{opacity:1}
+</style>
+</head>
+<body>
+<a class="skip" href="#mainc">Перейти до змісту</a>
+<div id="ld" aria-hidden="true">
+ <div class="lt"></div><div class="lb"></div><div class="ll"></div><div class="gap"></div>
+ <svg class="scs" viewBox="0 0 140 70" fill="none" stroke="#f2f2f0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="b1"><circle cx="24" cy="19" r="11"/><path d="M34 23 L70 35 L132 30"/></g><g class="b2"><circle cx="24" cy="51" r="11"/><path d="M34 47 L70 35 L132 40"/></g><circle cx="70" cy="35" r="2.2" fill="#f2f2f0" stroke="none"/></svg>
+ <div class="cue">САЛОН КРАСИ OZERO</div>
+</div>
+<div class="demo">Демо-сайт для салону OZERO</div>
+<header id="hd"><div class="nav"><a class="logo" href="#top" aria-label="OZERO, на початок">OZERO</a>
+ <nav aria-label="Головне меню"><a href="#services">Послуги</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#contact">Контакти</a><a class="btn" href="#book">Записатися</a></nav>
+ <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Меню <i aria-hidden="true"></i></button></div></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню">
+ <a href="#services">Послуги</a><a href="#prices">Ціни</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a><a href="#contact">Контакти</a>
+ <a class="btn" href="#book">Записатися онлайн</a>
+ <small>Щодня 9:00–20:00 · вул. Юлії Здановської, 60А</small>
+</div>
+<main id="top">
+<div class="hero">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hin">
+    <p class="kick">САЛОН КРАСИ · КИЇВ</p>
+    <h1 id="ttl" aria-label="OZERO">OZERO</h1>
+    <p class="lead">Спокій, як на тихому озері.<br><span style="white-space:nowrap">Щодня з 9:00 до 20:00</span></p>
+    <div class="acts"><a class="btn" href="#book">Записатися онлайн</a><a class="btn o" href="tel:+380681215111">+380 68 121 5111</a></div>
+  </div>
+  <div class="hint">ТОРКНІТЬСЯ ВОДИ</div>
+</div>
+<div id="mainc"></div>
+
+<section class="mani" aria-label="Про салон">
+  <p id="mani">Озеро — це про тишу. Про місце, де можна <i>видихнути,</i> на годину відкласти всі справи й просто побути з собою.</p>
+</section>
+
+<section id="services">
+  <div class="top"><h2>Послуги <em>салону</em></h2><p>Торкніться послуги, щоб дізнатися більше й одразу записатися.</p></div>
+  <div class="svc" id="svc"></div>
+</section>
+
+<div class="photo"><div class="ph" id="ph" role="button" tabindex="0" aria-label="Місце під фото салону: натисніть, щоб приміряти своє фото">
+  <img id="pimg" alt="Салон OZERO">
+  <i class="ring"></i><i class="ring"></i><i class="ring"></i>
+  <div class="tx"><div>Тут буде фото салону<small>Торкніться, щоб приміряти своє фото. Воно лишається на вашому телефоні.</small></div></div>
+  <a class="badge" href="#book" id="badge" aria-label="Записатися онлайн"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><path id="cp" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#cp">ЗАПИСАТИСЯ ОНЛАЙН · ЩОДНЯ 9–20 ·</textPath></text></svg><b aria-hidden="true">↗</b></a>
+  <input id="pf" type="file" accept="image/*" hidden>
+</div></div>
+
+<section id="how">
+  <div class="top"><h2>Запис <em>за хвилину</em></h2><p>Заповніть коротку заявку, а салон сам передзвонить і підбере зручний час.</p></div>
+  <div class="steps" id="steps">
+    <div class="st"><b>1</b><h3>Оберіть послугу</h3><p>Стрижка, фарбування, манікюр, педикюр або косметологія.</p></div>
+    <div class="st"><b>2</b><h3>Вкажіть день</h3><p>Салон працює щодня з 9:00 до 20:00, також у суботу й неділю.</p></div>
+    <div class="st"><b>3</b><h3>Відповідайте на дзвінок</h3><p>Адміністратор підтвердить час. Без очікування на лінії.</p></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="top"><h2>Ціни <em>на послуги</em></h2></div>
+  <div class="prices" id="pr"></div>
+  <span class="note">Тут буде ваш прайс: надішліть його, і ми вставимо ціни</span>
+</section>
+
+<section id="reviews">
+  <div class="revs">
+    <div class="score"><h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Оцінка в Google</h2><b>4,2</b>
+      <div class="stars" role="img" aria-label="4,2 з 5"></div>
+      <p>Середня оцінка з 20 відгуків у Google Картах</p>
+      <a class="btn o" href="https://maps.app.goo.gl/dv5eoZCqHaYv8kXH6" target="_blank" rel="noopener">Читати відгуки в Google ↗</a></div>
+    <div class="q">Тут будуть два-три свіжі відгуки ваших клієнтів з Google<small>Ім’я клієнта · дата</small></div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="top"><h2>Часті <em>питання</em></h2></div>
+  <div class="svc" id="fq"></div>
+</section>
+
+<section class="glow" id="glow" aria-labelledby="gh">
+  <canvas id="gc" aria-hidden="true"></canvas><div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="gin"><h2 id="gh">Знайдіть час<br><em>для себе</em></h2><p>Година тиші посеред тижня. Залиште заявку, а решту салон візьме на себе.</p><div class="row2"><a class="btn" href="#book">Записатися</a><a class="btn o" href="tel:+380681215111">Подзвонити</a></div></div>
+</section>
+
+<section id="contact" class="contact">
+  <div>
+    <span class="now" id="now"><i></i><span>Графік: щодня 9:00–20:00</span></span>
+    <h2>Як нас <em>знайти</em></h2>
+    <dl>
+      <div><dt>Адреса</dt><dd>вул. Юлії Здановської, 60А, Київ</dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:+380681215111">+380 68 121 5111</a></dd></div>
+      <div><dt>Графік</dt><dd>Щодня 9:00–20:00</dd></div>
+    </dl>
+    <div class="cbtn"><a class="btn o" href="https://maps.app.goo.gl/dv5eoZCqHaYv8kXH6" target="_blank" rel="noopener">Прокласти маршрут ↗</a><a class="btn o" href="tel:+380681215111">Подзвонити</a></div>
+  </div>
+  <form id="book" novalidate>
+    <h3>Онлайн-запис</h3>
+    <p>Залиште заявку, і салон передзвонить, щоб підтвердити час.</p>
+    <div class="f"><label for="nm">Ваше ім’я</label><input id="nm" required autocomplete="name" placeholder="Олена"><em>Напишіть, як до вас звертатися</em></div>
+    <div class="f"><label for="tel">Телефон</label><input id="tel" required type="tel" autocomplete="tel" inputmode="tel" placeholder="+380"><em>Потрібен номер, щоб салон міг передзвонити</em></div>
+    <div class="f"><label for="sv">Послуга</label><select id="sv"></select></div>
+    <div class="f"><label for="dt">Бажаний день</label><input id="dt" type="date"></div>
+    <div class="f"><label for="cm">Коментар (необов’язково)</label><textarea id="cm" rows="3"></textarea></div>
+    <button class="btn">Надіслати заявку</button>
+  </form>
+</section>
+</main>
+<div class="mbar" id="mb"><a class="btn" href="#book">Записатися</a><a class="btn o" href="tel:+380681215111">Подзвонити</a></div>
+<footer><div class="fwrap">
+  <div class="fgrid">
+    <div><b>Адреса</b>вул. Юлії Здановської, 60А<br>Київ</div>
+    <div><b>Контакти</b><a href="tel:+380681215111">+380 68 121 5111</a><br>Щодня 9:00–20:00</div>
+    <div><b>Меню</b><div class="flinks"><a href="#services">Послуги</a><a href="#prices">Ціни</a><a href="#faq">Питання</a><a href="#book">Запис</a></div></div>
+  </div>
+  <div class="word" aria-hidden="true">OZERO</div>
+  <div class="fine"><span>© Салон краси OZERO, Київ</span><span>Демо-сайт · вигляд і тексти можна змінити</span></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* послуги: з відгуку в Google Картах, уточнити в салону */
+const S=[
+ ["Стрижка","Свіжа форма, з якою легко щоранку й приємно в дзеркалі."],
+ ["Фарбування","Колір, який пасує саме вам: від легкого оновлення до сміливої зміни."],
+ ["Манікюр","Охайні руки, що тішать увесь тиждень."],
+ ["Педикюр","Доглянуті ноги й легкість у кожному кроці."],
+ ["Косметологія","Догляд за шкірою обличчя у спокійній атмосфері."]
+];
+const F=[
+ ["Ви працюєте у вихідні?","Так. Салон працює щодня, включно із суботою та неділею, з 9:00 до 20:00."],
+ ["Як записатися?","Залиште заявку на сайті або зателефонуйте за номером +380 68 121 5111."],
+ ["Де ви знаходитесь?","Київ, вул. Юлії Здановської, 60А. Кнопка «Прокласти маршрут» відкриє Google Карти."],
+ ["Скільки коштують послуги?","Дивіться розділ «Ціни» вище або уточнюйте вартість по телефону."]
+];
+const acc=(arr,cta,p)=>arr.map((s,i)=>`<div class="it"><button aria-expanded="false" aria-controls="${p}${i}"><h3>${s[0]}</h3><span class="pl" aria-hidden="true"></span></button><div class="bd" id="${p}${i}"><div><div class="in"><p>${s[1]}</p>${cta?`<a class="btn" href="#book" data-s="${i}">Записатися на ${s[0].toLowerCase()} →</a>`:''}</div></div></div></div>`).join('');
+$('svc').innerHTML=acc(S,1,'s');$('fq').innerHTML=acc(F,0,'q');
+document.querySelectorAll('.svc').forEach(box=>box.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const it=b.parentElement,o=!it.classList.contains('open');
+ box.querySelectorAll('.it').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+ if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}
+ box.classList.toggle('has-open',o)}));
+$('pr').innerHTML=S.map(s=>`<div class="row"><span>${s[0]}</span><b>від … грн</b></div>`).join('');
+$('sv').innerHTML=S.map(s=>`<option>${s[0]}</option>`).join('')+'<option>Інше</option>';
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(a)$('sv').selectedIndex=+a.dataset.s});
+const star=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.7l-5.6 3.1 1.3-6.2L3 9.3l6.3-.7z" fill="${f?'#f2f2f0':'none'}" stroke="#f2f2f0" stroke-opacity="${f?1:.35}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+$('reviews').querySelector('.stars').innerHTML=[1,1,1,1,0].map(star).join('');
+$('ttl').innerHTML=[...'OZERO'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${.2+i*.12}s">${c}</span>`).join('');
+
+/* форма: помилка під своїм полем */
+const bk=$('book');
+bk.addEventListener('input',e=>{const f=e.target.closest('.f');if(f)f.classList.remove('bad')});
+bk.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ [['nm',v=>v.trim().length>1],['tel',v=>v.replace(/\D/g,'').length>=9]].forEach(([id,t])=>{const el=$(id),good=t(el.value);el.closest('.f').classList.toggle('bad',!good);el.setAttribute('aria-invalid',!good);if(!good&&ok){el.focus();ok=false}});
+ if(!ok)return;
+ bk.innerHTML='<div class="done" role="status"><h3>Дякуємо!</h3><p>Це демо, тому заявка нікуди не пішла. На справжньому сайті вона одразу прийде салону в Telegram або на пошту, а адміністратор передзвонить.</p></div>'});
+
+/* маніфест по словах */
+const mp=$('mani');mp.innerHTML=mp.innerHTML.split(/(<i>.*?<\/i>|\s+)/).filter(w=>w&&w.trim()).map(w=>`<span>${w}</span>`).join(' ');
+const mw=[...mp.querySelectorAll('span')];
+const lightUp=()=>{const r=mp.getBoundingClientRect(),v=innerHeight,p=Math.min(Math.max((v*.85-r.top)/(r.height+v*.35),0),1),n=Math.round(p*mw.length);mw.forEach((w,i)=>w.classList.toggle('on',i<n))};
+
+/* відчинено зараз: київський час */
+const hr=+new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Kyiv',hour:'numeric',hourCycle:'h23'}).format(new Date());
+const nw=$('now'),op=hr>=9&&hr<20;nw.classList.toggle('open',op);nw.querySelector('span').textContent=op?'Зараз відчинено · до 20:00':'Зараз зачинено · відкриємось о 9:00';
+
+/* меню */
+const hd=$('hd'),mbtn=$('mbtn'),menu=$('menu');
+const setMenu=o=>{menu.classList.toggle('on',o);mbtn.setAttribute('aria-expanded',o);mbtn.firstChild.textContent=o?'Закрити ':'Меню ';hd.classList.toggle('m',o);document.body.style.overflow=o?'hidden':'';if(o)menu.querySelector('a').focus()};
+mbtn.addEventListener('click',()=>setMenu(!menu.classList.contains('on')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){setMenu(false);mbtn.focus()}});
+
+/* фото */
+const ph=$('ph'),pf=$('pf'),pi=$('pimg');
+$('badge').addEventListener('click',e=>e.stopPropagation());
+ph.addEventListener('click',()=>pf.click());ph.addEventListener('keydown',e=>{if(e.target===ph&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pf.click()}});
+pf.addEventListener('change',()=>{const f=pf.files[0];if(!f)return;pi.src=URL.createObjectURL(f);ph.classList.add('has')});
+
+const mb=$('mb');let bkIn=false,tick=0;
+const onScroll=()=>{tick=0;hd.classList.toggle('s',scrollY>30);
+ if(!calm){const r=ph.getBoundingClientRect(),v=innerHeight,p=Math.min(Math.max((v-r.top)/(v*.9),0),1);ph.style.setProperty('--s',(.86+.14*p).toFixed(3))}
+ mb.classList.toggle('on',scrollY>innerHeight*.7&&!bkIn);lightUp()};
+const req=()=>{if(!tick){tick=1;requestAnimationFrame(onScroll)}};
+new IntersectionObserver(es=>es.forEach(x=>{bkIn=x.isIntersecting;req()})).observe(bk);
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);onScroll();
+if(matchMedia('(hover: none)').matches){
+ new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('lit',x.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'}).observe(ph);
+}
+
+/* вода в hero: без змін */
+const cv=$('cv'),cx=cv.getContext('2d'),R=[];let W,H,last=0;
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+new ResizeObserver(size).observe(cv);size();
+const add=(x,y,s)=>{R.push({x,y,r:0,a:s,v:.6+Math.random()*.5});if(R.length>60)R.shift()};
+cv.parentElement.addEventListener('pointermove',e=>{const t=performance.now();if(t-last<90)return;last=t;const r=cv.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,.35)});
+cv.parentElement.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();add(e.clientX-r.left,e.clientY-r.top,.9)});
+let auto=0,heroOn=true;
+new IntersectionObserver(es=>es.forEach(x=>{const was=heroOn;heroOn=x.isIntersecting;if(heroOn&&!was&&!calm)requestAnimationFrame(draw)})).observe(cv);
+function draw(t){cx.clearRect(0,0,W,H);
+ if(t-auto>1400){auto=t;add(W*(.2+Math.random()*.6),H*(.25+Math.random()*.6),.5)}
+ for(let i=R.length-1;i>=0;i--){const p=R[i];p.r+=p.v;const al=p.a*(1-p.r/260);if(al<=0){R.splice(i,1);continue}
+  for(let k=0;k<3;k++){const rr=p.r-k*14;if(rr<=0)continue;cx.beginPath();cx.ellipse(p.x,p.y,rr,rr*.42,0,0,Math.PI*2);cx.strokeStyle=`rgba(242,242,240,${al*(1-k*.3)})`;cx.lineWidth=1;cx.stroke()}}
+ if(!calm&&heroOn)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+}
+</script>
+
+<script>
+/* заставка: лінія проходить через екран, ножиці розрізають її, половинки розходяться */
+{
+const L=document.getElementById('ld'),B=document.body;
+if(calm()||!L.animate){L.remove()}else{
+ B.classList.add('ld');
+ const q=s=>L.querySelector(s),line=q('.ll'),gap=q('.gap'),scs=q('.scs'),lt=q('.lt'),lb=q('.lb');
+ const io='cubic-bezier(.65,0,.35,1)',out='cubic-bezier(.7,0,.2,1)',A=[];let done=0;
+ const run=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o});A.push(a);return a};
+ const vw=()=>innerWidth;
+ // 1. лінія
+ run(line,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:950,easing:io});
+ // 2. ножиці їдуть по лінії й ріжуть: за ними лінія розходиться на дві
+ run(scs,[{opacity:0},{opacity:1}],{duration:300,delay:520,fill:'both'});
+ setTimeout(()=>!done&&L.classList.add('snip'),560);
+ run(scs,[{transform:'translateX(0)'},{transform:`translateX(${vw()/2+scs.getBoundingClientRect().width*.44}px)`}],{duration:1250,delay:560,easing:'cubic-bezier(.45,0,.25,1)'});
+ run(gap,[{transform:'scaleX(0)'},{transform:'scaleX(.5)'}],{duration:1250,delay:560,easing:'cubic-bezier(.45,0,.25,1)'});
+ // 3. останній розріз: шов добігає до краю, ножиці зникають
+ const T=setTimeout(()=>fin(false),1830);
+ function fin(skip){
+  if(done)return;done=1;clearTimeout(T);L.classList.remove('snip');
+  const d=skip?0:1;
+  run(scs,[{opacity:getComputedStyle(scs).opacity},{opacity:0,transform:getComputedStyle(scs).transform+' scale(.8)'}],{duration:220});
+  run(gap,[{transform:getComputedStyle(gap).transform},{transform:'scaleX(1)'}],{duration:skip?120:320,easing:'cubic-bezier(.23,1,.32,1)'});
+  setTimeout(()=>{
+   [lt,lb].forEach(p=>p.style.setProperty('--x','1'));
+   L.insertAdjacentHTML('beforeend','<style>#ld .lt::after,#ld .lb::before{opacity:1}</style>');
+   gap.style.visibility=line.style.visibility='hidden';
+   run(lt,[{transform:'none'},{transform:'translateY(-100%)'}],{duration:1100,easing:out});
+   run(lb,[{transform:'none'},{transform:'translateY(100%)'}],{duration:1100,easing:out});
+   q('.cue').style.opacity=0;
+   B.classList.remove('ld');
+   setTimeout(()=>{L.remove();A.length=0},1150);
+  },skip?130:340);
+ }
+ L.addEventListener('click',()=>fin(true));
+ addEventListener('keydown',()=>fin(true),{once:true});
+ requestAnimationFrame(()=>L.classList.add('go'));
+}
+function calm(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+}
+</script>
+
+<script>
+/* світло за рифленим склом: без змін з варіанта B */
+{
+const sec=document.getElementById('glow'),c=document.getElementById('gc'),gr=document.getElementById('grain');
+if(sec&&c.getContext){
+const g=c.getContext('2d'),off=document.createElement('canvas'),o=off.getContext('2d'),DS=5,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,rw=38,rib=null,run=false,tx=.68,ty=.42,x=.68,y=.42,auto=true,t0=performance.now(),fr=0,tm=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;if(!W||!H)return;c.width=Math.round(W*d);c.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);off.width=Math.ceil(W/DS);off.height=Math.ceil(H/DS);
+ rw=W<600?24:36;const p=document.createElement('canvas');p.width=rw;p.height=4;const px=p.getContext('2d'),lg=px.createLinearGradient(0,0,rw,0);
+ lg.addColorStop(0,'rgba(0,0,0,.5)');lg.addColorStop(.18,'rgba(0,0,0,.18)');lg.addColorStop(.5,'rgba(0,0,0,0)');lg.addColorStop(.78,'rgba(255,255,255,.05)');lg.addColorStop(.93,'rgba(0,0,0,.3)');lg.addColorStop(1,'rgba(0,0,0,.55)');
+ px.fillStyle=lg;px.fillRect(0,0,rw,4);rib=g.createPattern(p,'repeat');if(!run)frame(performance.now())};
+const n=document.createElement('canvas');n.width=n.height=160;const nx=n.getContext('2d'),im=nx.createImageData(160,160);
+for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+nx.putImageData(im,0,0);gr.style.backgroundImage='url('+n.toDataURL()+')';
+const aim=(cx,cy)=>{const r=sec.getBoundingClientRect();tx=(cx-r.left)/r.width;ty=(cy-r.top)/r.height;auto=false;clearTimeout(tm);tm=setTimeout(()=>{auto=true},2600)};
+sec.addEventListener('pointermove',e=>aim(e.clientX,e.clientY));
+sec.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)aim(t.clientX,t.clientY)},{passive:true});
+sec.addEventListener('pointerdown',e=>aim(e.clientX,e.clientY));
+function frame(t){
+ if(!W||!rib)return;
+ if(auto){const k=(t-t0)/1000;tx=.6+.24*Math.sin(k*.42);ty=.42+.16*Math.sin(k*.29+1.3)}
+ x+=(tx-x)*.055;y+=(ty-y)*.055;
+ const ow=off.width,oh=off.height,R=Math.max(ow,oh)*(W<600?.42:.3),lx=x*ow,ly=y*oh;
+ o.fillStyle='#000';o.fillRect(0,0,ow,oh);
+ const rg=o.createRadialGradient(lx,ly,0,lx,ly,R);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.25,'rgba(236,236,232,.8)');rg.addColorStop(.55,'rgba(150,150,146,.28)');rg.addColorStop(1,'rgba(0,0,0,0)');
+ o.fillStyle=rg;o.fillRect(0,0,ow,oh);
+ const rg2=o.createRadialGradient(lx,ly+R*.2,0,lx,ly+R*.2,R*1.9);rg2.addColorStop(0,'rgba(200,200,196,.22)');rg2.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=rg2;o.fillRect(0,0,ow,oh);
+ g.fillStyle='#000';g.fillRect(0,0,W,H);
+ const sw=rw*2.6/DS;
+ for(let X=0,i=0;X<W;X+=rw,i++){const cx=X+rw/2,dx=(cx-x*W)/W,wob=Math.sin(i*1.7)*.6;
+  let sx=cx/DS-sw/2+dx*ow*.22+wob;sx=Math.max(0,Math.min(ow-sw,sx));
+  const sy=oh*(.1+.03*Math.sin(i*.9)),sh=oh*.8;
+  g.drawImage(off,sx,sy,sw,sh,X,0,rw+.5,H)}
+ g.fillStyle=rib;g.fillRect(0,0,W,H);
+ if(++fr%3===0)gr.style.backgroundPosition=(Math.random()*160|0)+'px '+(Math.random()*160|0)+'px';
+ if(run&&!calm)requestAnimationFrame(frame)}
+new ResizeObserver(size).observe(c);size();
+new IntersectionObserver(es=>es.forEach(e=>{const was=run;run=e.isIntersecting;if(run&&!was&&!calm)requestAnimationFrame(frame)}),{rootMargin:'100px 0px'}).observe(sec);
+}
+}
+</script>
+</body>
+</html>
