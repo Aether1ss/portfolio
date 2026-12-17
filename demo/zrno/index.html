@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZRNO — kaviareň s terasou pri mori (ukážka)</title>
+<meta name="claude:search" content="Demo website of a fictional seaside cafe called ZRNO. The terrace photo turns into a candle-lit night scene when it is evening for the visitor, a 3D cappuccino tilts on scroll, and a drink picker swaps 3D models of six drinks. Dark warm coffee colours, Slovak and Ukrainian.">
+<meta name="description" content="Ukážkový web fiktívnej kaviarne ZRNO: terasa pri mori, ktorá sa večer rozsvieti, a 3D výber nápojov.">
+<meta name="theme-color" content="#17100b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317100b'/%3E%3Cellipse cx='32' cy='32' rx='13' ry='18' fill='%23d08a4c'/%3E%3Cpath d='M32 15c-5 8 5 26 0 34' stroke='%2317100b' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/terrace.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sk">
+<script>(function(){var l=null;try{l=localStorage.getItem('zrno-lang')||localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}try{if(sessionStorage.getItem('zrno-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen');sessionStorage.setItem('zrno-seen',1)}catch(e){}})()</script>
+<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">До змісту</span></a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="word"><span class="o">ZRNO</span><span class="f" id="fill">ZRNO</span></div>
+  <div class="lrow"><span><span data-lang="sk">varíme kávu</span><span data-lang="ua">варимо каву</span><i>_</i></span><b id="pct">0</b></div>
+</div>
+
+<div class="demo"><span data-lang="sk">Ukážka: fiktívna kaviareň.</span><span data-lang="ua">Приклад: вигадана кав’ярня.</span> <a href="../../#work"><span data-lang="sk">Web vytvoril Max</span><span data-lang="ua">Сайт зробив Макс</span> →</a></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">ZRNO</a>
+  <nav class="links" aria-label="Menu">
+    <a href="#napoje"><span data-lang="sk">Nápoje</span><span data-lang="ua">Напої</span></a>
+    <a href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span></a>
+    <a href="#kde"><span data-lang="sk">Kde sme</span><span data-lang="ua">Де ми</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
+</header>
+
+<main id="main">
+<!-- 1. Terrace: the photo turns into night with lights on when it is evening for the visitor -->
+<section class="terrace" id="top" data-gl>
+  <div class="photo" id="photo">
+    <canvas id="terrace-gl" aria-hidden="true"></canvas>
+    <img class="still" id="terrace-img" src="img/terrace.jpg" alt="" width="782" height="1280">
+    <div class="tshade"></div>
+  </div>
+  <div class="tcopy">
+    <p class="when" id="when"><i></i><span id="when-text"></span></p>
+    <h1><span class="ln"><span data-lang="sk">Káva pri mori</span><span data-lang="ua">Кава біля моря</span></span><span class="ln"><span><em data-lang="sk">do neskorého večera</em><em data-lang="ua">до пізнього вечора</em></span></span></h1>
+    <p class="tsub"><span data-lang="sk">Kaviareň ZRNO s terasou nad morom. Denne 8:00–23:00.</span><span data-lang="ua">Кав’ярня ZRNO з терасою над морем. Щодня 8:00–23:00.</span></p>
+    <div class="tcta">
+      <a class="btn main" href="#napoje"><span data-lang="sk">Vybrať si nápoj</span><span data-lang="ua">Обрати напій</span></a>
+      <button class="btn ghost" type="button" id="lights" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/></svg><span id="lights-text"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The cup: pinned while it tilts toward you -->
+<section class="cupsec" id="salka" data-gl>
+  <div class="pin">
+    <div class="giant" aria-hidden="true"><span>ZR</span><span>NO</span></div>
+    <canvas id="hero-gl" aria-hidden="true"></canvas>
+    <div class="cupcopy c1"><p><span data-lang="sk">Každé cappuccino</span><span data-lang="ua">Кожне капучино</span></p></div>
+    <div class="cupcopy c2"><p><span data-lang="sk">so srdiečkom<br>z mliečnej peny</span><span data-lang="ua">з серцем<br>з молочної піни</span></p></div>
+    <h2 class="sr"><span data-lang="sk">Naše cappuccino</span><span data-lang="ua">Наше капучино</span></h2>
+  </div>
+</section>
+
+<!-- 3. Drink picker -->
+<section class="picker" id="napoje" data-gl tabindex="-1">
+  <div id="picker" class="pk" style="--tint:#5a3420">
+    <div class="pk-bg"></div>
+    <div class="stage"><canvas id="pick-gl" aria-hidden="true"></canvas></div>
+    <div class="pk-ui">
+      <h2><span data-lang="sk">Vyberte si nápoj</span><span data-lang="ua">Оберіть напій</span></h2>
+      <div class="cards" aria-live="polite">
+        <article class="card"><h3>Espresso</h3><p data-lang="sk">Krátke a husté, s orieškovou cremou. Na rýchly štart dňa.</p><p data-lang="ua">Коротке й густе, з горіховою кремою. Для швидкого старту дня.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>30 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>1,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:5"></dd></div></dl></article>
+        <article class="card"><h3>Cappuccino</h3><p data-lang="sk">Espresso, teplé mlieko a hustá pena so srdiečkom.</p><p data-lang="ua">Еспресо, гаряче молоко й густа піна із сердечком.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>180 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>2,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:3"></dd></div></dl></article>
+        <article class="card"><h3>Flat white</h3><p data-lang="sk">Dvojité espresso a hodvábne mlieko. Viac kávy, menej peny.</p><p data-lang="ua">Подвійне еспресо й шовковисте молоко. Більше кави, менше піни.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>160 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,20 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:4"></dd></div></dl></article>
+        <article class="card"><h3>Latte</h3><p data-lang="sk">Jemné a mliečne, vo vysokom pohári s rozetou na pene.</p><p data-lang="ua">Ніжне й молочне, у високій склянці з розеткою на піні.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>300 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,40 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
+        <article class="card"><h3><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span></h3><p data-lang="sk">Espresso cez ľad a studené mlieko. Na teplé popoludnia na terase.</p><p data-lang="ua">Еспресо з льодом і холодним молоком. Для теплих днів на терасі.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>350 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,60 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
+        <article class="card"><h3><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span></h3><p data-lang="sk">Hustá čokoláda s marshmallow. Bez kávy, pre pomalé večery.</p><p data-lang="ua">Густий шоколад із маршмелоу. Без кави, для неспішних вечорів.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>250 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,30 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:0"></dd></div></dl></article>
+      </div>
+      <a class="btn main order" href="#menu"><span data-lang="sk">Celé menu</span><span data-lang="ua">Усе меню</span></a>
+    </div>
+    <ul class="list" aria-label="Nápoje / Напої">
+      <li><button type="button" data-drink="espresso" data-tint="#4a2a17">Espresso</button></li>
+      <li><button type="button" data-drink="cappuccino" data-tint="#6a3a20">Cappuccino</button></li>
+      <li><button type="button" data-drink="flatwhite" data-tint="#3d2a1f">Flat white</button></li>
+      <li><button type="button" data-drink="latte" data-tint="#7a5536">Latte</button></li>
+      <li><button type="button" data-drink="iced" data-tint="#80552f"><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span></button></li>
+      <li><button type="button" data-drink="cocoa" data-tint="#43190e"><span data-lang="sk">Čokoláda</span><span data-lang="ua">Шоколад</span></button></li>
+    </ul>
+    <div class="pk-nav">
+      <button class="arrow prev" type="button" aria-label="Predchádzajúci / Попередній"><svg viewBox="0 0 24 24" class="ico"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="bar"><i></i></div>
+      <span class="count"><b>01</b> / 06</span>
+      <button class="arrow next" type="button" aria-label="Ďalší / Наступний"><svg viewBox="0 0 24 24" class="ico"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Menu -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span></h2>
+    <div class="cols">
+      <div><h3><span data-lang="sk">Káva</span><span data-lang="ua">Кава</span></h3><ul>
+        <li><span>Espresso</span><i></i><b>1,90 €</b></li><li><span>Doppio</span><i></i><b>2,60 €</b></li><li><span>Cappuccino</span><i></i><b>2,90 €</b></li><li><span>Flat white</span><i></i><b>3,20 €</b></li><li><span>Latte</span><i></i><b>3,40 €</b></li><li><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span><i></i><b>3,60 €</b></li></ul></div>
+      <div><h3><span data-lang="sk">Nielen káva</span><span data-lang="ua">Не тільки кава</span></h3><ul>
+        <li><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span><i></i><b>3,30 €</b></li><li><span data-lang="sk">Čaj z lístkov</span><span data-lang="ua">Листовий чай</span><i></i><b>2,50 €</b></li><li><span data-lang="sk">Domáca limonáda</span><span data-lang="ua">Домашній лимонад</span><i></i><b>3,20 €</b></li><li><span data-lang="sk">Fresh pomaranč</span><span data-lang="ua">Апельсиновий фреш</span><i></i><b>3,90 €</b></li></ul></div>
+      <div><h3><span data-lang="sk">Ku káve</span><span data-lang="ua">До кави</span></h3><ul>
+        <li><span data-lang="sk">Croissant s maslom</span><span data-lang="ua">Круасан з маслом</span><i></i><b>2,20 €</b></li><li><span data-lang="sk">Mrkvový koláč</span><span data-lang="ua">Морквяний пиріг</span><i></i><b>3,50 €</b></li><li><span data-lang="sk">Cheesecake</span><span data-lang="ua">Чизкейк</span><i></i><b>3,80 €</b></li><li><span data-lang="sk">Toast so syrom</span><span data-lang="ua">Тост із сиром</span><i></i><b>4,20 €</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Visit -->
+<section class="visit" id="kde">
+  <div class="wrap">
+    <h2><span data-lang="sk">Príďte na terasu</span><span data-lang="ua">Приходьте на терасу</span></h2>
+    <div class="vgrid">
+      <div><small><span data-lang="sk">Kde</span><span data-lang="ua">Де</span></small><p><span data-lang="sk">Terasa priamo nad morom.<br>Dole schody na pláž.</span><span data-lang="ua">Тераса просто над морем.<br>Униз сходи на пляж.</span></p></div>
+      <div><small><span data-lang="sk">Kedy</span><span data-lang="ua">Коли</span></small><p><span data-lang="sk">Denne 8:00–23:00.<br>Najkrajšie je pri západe slnka.</span><span data-lang="ua">Щодня 8:00–23:00.<br>Найгарніше на заході сонця.</span></p></div>
+      <div><small><span data-lang="sk">Večer</span><span data-lang="ua">Увечері</span></small><p><span data-lang="sk">Po západe slnka zapálime lampióny a sviečky. Na webe tiež.</span><span data-lang="ua">Після заходу сонця запалюємо ліхтарі й свічки. На сайті теж.</span></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbig"><span data-lang="sk">Chcete taký web<br>pre svoju kaviareň?</span><span data-lang="ua">Хочете такий сайт<br>для своєї кав’ярні?</span></p>
+    <a class="btn main" href="../../#contact"><span data-lang="sk">Napísať Maxovi</span><span data-lang="ua">Написати Максу</span></a>
+    <p class="fine"><span data-lang="sk">ZRNO je fiktívna kaviareň, ceny a údaje sú ukážkové.</span><span data-lang="ua">ZRNO — вигадана кав’ярня, ціни й дані умовні.</span></p>
+  </div>
+</footer>
+
+<script>
+/* language switch, shared with the portfolio */
+(function(){var b=document.body,d=document.documentElement;
+function set(l){b.className=l;d.lang=l==='ua'?'uk':'sk';document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('zrno-lang',l)}catch(e){}document.dispatchEvent(new CustomEvent('zrno:lang'))}
+document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){set(x.dataset.set)}});set(b.classList.contains('ua')?'ua':'sk');})();
+</script>
+<script type="module" src="app.min.js"></script>
+</body>
+</html>
