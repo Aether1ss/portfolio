@@ -145,6 +145,10 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
 .rv.seen{opacity:1;transform:none}
 .works .rv:nth-child(2){transition-delay:.12s}
 
+.pick{position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:999px;background:rgba(20,12,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;color:var(--soft);text-shadow:none}
+.c3d-on .pick{display:flex}
+.pick button{padding:7px 12px;border-radius:999px;font-size:13px;color:var(--soft)}
+.pick button[aria-pressed=true]{background:var(--ink);color:#2a1d16}
 /* ---------- phone ---------- */
 @media (max-width:760px){
   :root{--cw:44px;--gap:12px}
@@ -163,6 +167,7 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   .list s{grid-column:1;align-self:center}
   .list .v{grid-column:2;min-width:0}
   footer{justify-content:center;text-align:center}
+  .pick .lbl{display:none}.pick{padding:5px;white-space:nowrap}.pick button{padding:7px 9px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -354,6 +359,14 @@ addEventListener('resize',function(){[].forEach.call(document.querySelectorAll('
 setLang(doc.dataset.l);spy();
 requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('on')})});
 })();
+</script>
+<div class="pick" role="group" aria-label="Колонны"><span class="lbl">Колонны (выбор, потом уберу):</span>
+  <button type="button" data-tex="a">Белый мрамор</button><button type="button" data-tex="b">Старый мрамор</button><button type="button" data-tex="c">Травертин</button>
+</div>
+<script>
+(function(){var k='b';try{k=localStorage.getItem('colTex')||k}catch(e){}
+var bs=document.querySelectorAll('.pick button');function mark(){[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',String(b.dataset.tex===k))})}mark();
+[].forEach.call(bs,function(b){b.addEventListener('click',function(){k=b.dataset.tex;try{localStorage.setItem('colTex',k)}catch(e){}mark();if(window.__colTex)window.__colTex(k)})});})();
 </script>
 <script type="module" src="assets/rome3d.min.js"></script>
 </body>

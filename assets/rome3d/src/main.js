@@ -4,7 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, MeshStandardMaterial,
   CylinderGeometry, LatheGeometry, BoxGeometry, TorusGeometry, SphereGeometry, TubeGeometry,
   CatmullRomCurve3, Vector2, Vector3, Color, HemisphereLight, DirectionalLight,
-  CanvasTexture, RepeatWrapping, SRGBColorSpace, ACESFilmicToneMapping, MathUtils
+  CanvasTexture, RepeatWrapping, MirroredRepeatWrapping, SRGBColorSpace, ACESFilmicToneMapping, MathUtils, TextureLoader
 } from 'three';
 
 const doc = document.documentElement;
@@ -92,7 +92,22 @@ main: {
     return g;
   }
   function lathe(pts, seg = 64) { return new LatheGeometry(pts.map(v => new Vector2(v[0], v[1])), seg) }
-  function torus(r, t, y) { const m = new Mesh(new TorusGeometry(r, t, 14, 72), stone); m.rotation.x = Math.PI / 2; m.position.y = y; return m }
+  function n3(x, y, z) { return vnoise(x + z * 1.7, y - z * 2.3) }
+  // old stone: push every vertex in or out a little, so edges look chipped and worn
+  function worn(g, amp, f = 3.2) {
+    const p = g.attributes.position, v = new Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      const n = n3(v.x * f + 11, v.y * f, v.z * f) * .7 + n3(v.x * f * 4, v.y * f * 4 + 5, v.z * f * 4) * .3;
+      const chip = n > .72 ? (n - .72) * 3 : 0;                // deeper bites here and there
+      const d = (n - .5) * amp - chip * amp * 2.2;
+      const len = Math.hypot(v.x, v.y * .35, v.z) || 1;
+      v.x += v.x / len * d; v.z += v.z / len * d; v.y += Math.sign(v.y) * d * .25;
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+    g.computeVertexNormals(); return g;
+  }
+  function torus(r, t, y) { const m = new Mesh(worn(new TorusGeometry(r, t, 18, 96), .05), stone); m.rotation.x = Math.PI / 2; m.position.y = y; return m }
 
   function spiralTube(dir) {
     const pts = [], T = 2.3 * Math.PI * 2;
@@ -104,9 +119,9 @@ main: {
     const col = new Group();
     // base (Attic): plinth, torus, scotia, torus
     const base = new Group();
-    const plinth = new Mesh(new BoxGeometry(2.75, .42, 2.75), stone); plinth.position.y = -.86; base.add(plinth);
+    const plinth = new Mesh(worn(new BoxGeometry(2.75, .42, 2.75, 22, 4, 22), .09), stone); plinth.position.y = -.86; base.add(plinth);
     base.add(torus(1.2, .15, -.5));
-    base.add(new Mesh(lathe([[1.16, -.4], [1.02, -.36], [.98, -.3], [1.02, -.24], [1.08, -.21]]), stone));
+    base.add(new Mesh(worn(lathe([[1.16, -.4], [1.02, -.36], [.98, -.3], [1.02, -.24], [1.08, -.21]], 96), .04), stone));
     base.add(torus(1.04, .1, -.11));
     col.add(base);
 
@@ -114,27 +129,48 @@ main: {
 
     const cap = new Group();
     cap.add(torus(.92, .075, .02));                                                   // astragal
-    cap.add(new Mesh(lathe([[.9, .06], [1.02, .1], [1.14, .2], [1.2, .32], [1.18, .4], [0, .4]]), stone)); // echinus
+    cap.add(new Mesh(worn(lathe([[.9, .06], [1.02, .1], [1.14, .2], [1.2, .32], [1.18, .4], [0, .4]], 96), .05), stone)); // echinus
     // egg-and-dart
     const egg = new SphereGeometry(.1, 12, 10);
     for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, m = new Mesh(egg, stone); m.scale.set(1, 1.25, .6); m.position.set(Math.cos(a) * 1.16, .27, Math.sin(a) * 1.16); m.rotation.y = -a + Math.PI / 2; cap.add(m) }
     // canalis (band between the volutes)
-    const band = new Mesh(new BoxGeometry(2.62, .36, 2.1), stone); band.position.y = .56; cap.add(band);
+    const band = new Mesh(worn(new BoxGeometry(2.62, .36, 2.1, 20, 4, 16), .07), stone); band.position.y = .56; cap.add(band);
     // volutes: two bolsters with a spiral on each face
     [-1, 1].forEach(s => {
-      const pul = new Mesh(new CylinderGeometry(.5, .5, 2.12, 40), stone); pul.rotation.x = Math.PI / 2; pul.position.set(s * 1.31, .34, 0); cap.add(pul);
+      const pul = new Mesh(worn(new CylinderGeometry(.5, .5, 2.12, 48, 12), .06), stone); pul.rotation.x = Math.PI / 2; pul.position.set(s * 1.31, .34, 0); cap.add(pul);
       const waist = new Mesh(new CylinderGeometry(.41, .41, .5, 40), stone); waist.rotation.x = Math.PI / 2; waist.position.set(s * 1.31, .34, 0); cap.add(waist);
       [-1, 1].forEach(f => {
         const sp = new Mesh(spiralTube(s * f), stone); sp.position.set(s * 1.31, .34, f * 1.07); if (f < 0) sp.rotation.y = Math.PI; cap.add(sp);
         const eye = new Mesh(new SphereGeometry(.08, 12, 10), stone); eye.position.set(s * 1.31, .34, f * 1.07); cap.add(eye);
       });
     });
-    const aba = new Mesh(new BoxGeometry(2.7, .16, 2.3), stone); aba.position.y = .82; cap.add(aba);
+    const aba = new Mesh(worn(new BoxGeometry(2.7, .16, 2.3, 22, 2, 18), .1), stone); aba.position.y = .82; cap.add(aba);
     const aba2 = new Mesh(new BoxGeometry(2.56, .06, 2.16), stone); aba2.position.y = .72; cap.add(aba2);
     col.add(cap);
     col.userData = { shaft, cap, base };
     return col;
   }
+
+  /* ---------- real stone photos (3 variants to choose from) ---------- */
+  const VAR = { a: { r: .55, n: .9 }, b: { r: .85, n: 1.4 }, c: { r: .93, n: 1.8 } };
+  const TBASE = import.meta.url;
+  const TL = new TextureLoader(), cache = {};
+  let shaftRep = 2;
+  function setTex(k) {
+    if (!VAR[k]) k = 'b';
+    const load = u => new Promise(res => TL.load(new URL(u, TBASE).href, res, undefined, () => res(null)));
+    (cache[k] || (cache[k] = Promise.all([load('rome3d/tex/' + k + '-map.webp'), load('rome3d/tex/' + k + '-nrm.webp')]))).then(([m, n]) => {
+      if (!m || !n) return;
+      m.colorSpace = SRGBColorSpace;
+      [m, n].forEach(t => { t.wrapS = t.wrapT = MirroredRepeatWrapping; t.anisotropy = R.capabilities.getMaxAnisotropy ? Math.min(8, R.capabilities.getMaxAnisotropy()) : 4 });
+      const ms = m.clone(), ns = n.clone(); ms.repeat.set(2, shaftRep); ns.repeat.copy(ms.repeat); ms.needsUpdate = ns.needsUpdate = true;
+      [[stone, m, n], [shaftMat, ms, ns]].forEach(([mat, a, b]) => {
+        mat.map = a; mat.normalMap = b; mat.bumpMap = null; mat.normalScale.set(VAR[k].n, VAR[k].n); mat.roughness = VAR[k].r; mat.needsUpdate = true;
+      });
+      need = true;
+    });
+  }
+  window.__colTex = setTex;
 
   const scene = new Scene();
   const cam = new PerspectiveCamera(20, 1, 1, 200);
@@ -168,7 +204,7 @@ main: {
       const sh = (top - bot) / rad;                                       // shaft length in column units
       c.userData.shaft.scale.y = sh; c.userData.cap.position.y = sh; c.userData.top = top; c.userData.bot = bot;
       c.userData.y0 = bot;
-      shaftMat.map.repeat.set(1, sh / 6.3); shaftMat.bumpMap.repeat.copy(shaftMat.map.repeat);
+      shaftRep = sh / Math.PI; shaftMat.map.repeat.set(shaftMat.normalMap ? 2 : 1, shaftMat.normalMap ? shaftRep : sh / 6.3); if (shaftMat.normalMap) shaftMat.normalMap.repeat.copy(shaftMat.map.repeat); if (shaftMat.bumpMap) shaftMat.bumpMap.repeat.copy(shaftMat.map.repeat);
     });
     need = true;
   }
@@ -202,6 +238,8 @@ main: {
     R.render(scene, cam);
   }
   fit();
+  let k0 = 'b'; try { k0 = localStorage.getItem('colTex') || 'b' } catch (e) { }
+  setTex(k0);
   doc.classList.add('c3d-on');
   requestAnimationFrame(frame);
 }
