@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Forum&family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/rome/gold.webp">
+<link rel="icon" href="data:,">
 <style>
 :root{
   --cw:clamp(64px,8.4vw,140px);   /* column width */
@@ -59,6 +60,8 @@ html[data-l="sk"] [data-lang="ua"],html[data-l="ua"] [data-lang="sk"]{display:no
 .col.r{right:0}
 .on .col{transform:none}
 .on .col.r{transition-delay:.12s}
+.c3d{position:fixed;inset:0;z-index:2;pointer-events:none}
+.c3d-on .col{visibility:hidden}
 .col svg{display:block;width:100%;height:auto;overflow:visible}
 .col .shaft{width:62.5%;flex:1;height:auto;min-height:0}
 .col .cap{margin-top:max(-4px,env(safe-area-inset-top))}
@@ -350,5 +353,6 @@ setLang(doc.dataset.l);spy();
 requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('on')})});
 })();
 </script>
+<script type="module" src="assets/rome3d.min.js"></script>
 </body>
 </html>
