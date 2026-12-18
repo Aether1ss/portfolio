@@ -32,7 +32,7 @@ p{margin:0;text-wrap:pretty}
 .skip{position:fixed;left:12px;top:12px;z-index:130;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;text-decoration:none;transform:translateY(-200%)}
 .skip:focus{transform:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.demo{height:var(--demo);display:grid;place-items:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 16px;white-space:nowrap;overflow:hidden}
+.demo{position:relative;height:var(--demo);display:grid;place-items:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 16px;white-space:nowrap;overflow:hidden}
 
 /* кнопки: чорна пігулка, заливка знизу на наведенні */
 .btn{--b:var(--ink);--f:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;border:1px solid var(--b);background:var(--b);color:var(--f);font:600 16px var(--sans);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--eo),transform .16s var(--eo)}
@@ -309,6 +309,9 @@ body.ld *:not(#ld,#ld *){animation-play-state:paused!important}
 @keyframes s2{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-2deg)}}
 #ld .cue{position:absolute;left:0;right:0;top:calc(50% + 34px);text-align:center;font:400 15px var(--serif);letter-spacing:.5em;margin-right:-.5em;color:rgba(246,246,243,.6);opacity:0;transition:opacity .8s}
 #ld.on .cue{opacity:1}
+.demo .back{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;color:var(--ink,#111);text-decoration:underline;text-underline-offset:3px}
+.demo .back[hidden]{display:none}
+@media (max-width:560px){.demo.has-back{place-items:center end}}
 </style>
 </head>
 <body class="pre">
@@ -318,7 +321,8 @@ body.ld *:not(#ld,#ld *){animation-play-state:paused!important}
  <div class="cue">OZERO</div>
 </div>
 <a class="skip" href="#why">Перейти до змісту</a>
-<div class="demo">Демо-сайт для салону OZERO</div>
+<div class="demo"><a class="back" href="../../" hidden>← Портфоліо</a><span>Демо-сайт для салону OZERO</span></div>
+<script>if(/[?&]from=portfolio/.test(location.search)){var b=document.querySelector('.demo .back');b.hidden=false;document.querySelector('.demo').classList.add('has-back')}</script>
 <header id="hd"><div class="wrap nav">
  <a class="logo" href="#top" aria-label="OZERO, на початок">OZERO</a>
  <nav class="links" aria-label="Головне меню"><a href="#services">Послуги</a><a href="#how">Запис</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
