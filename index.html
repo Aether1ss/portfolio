@@ -63,7 +63,7 @@ body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .l>span{display:block;white-space:nowrap}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem 4rem;margin-top:2.2rem}
-.lead p{margin:0;max-width:34rem;color:var(--muted);font-size:1.1rem;line-height:1.55}
+.lead p{margin:0;max-width:34rem;color:rgba(239,231,218,.8);font-size:1.1rem;line-height:1.55}
 .lead p b{color:var(--ink);font-weight:400}
 .acts{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
 .acts .ul{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
@@ -87,6 +87,27 @@ body.sk .stage.nogl .fb[data-lang=sk],body.ua .stage.nogl .fb[data-lang=ua]{disp
 .stage:not(.live) .dots i{animation:none!important}
 @keyframes fill{to{width:36px}}
 @keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sky behind the hero: a bright sunset over clouds drifts slowly, white flowers turn; the works sit on red with clouds at the edges */
+.hero>.wrap{position:relative;z-index:1}
+.sky{position:absolute;inset:0;z-index:0;overflow:hidden;background:#47506a}
+.sky picture,.sky img{position:absolute;inset:0;width:100%;height:100%}
+.sky img{object-fit:cover;object-position:50% 40%;transform:scale(1.06)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 22% 26%,rgba(24,30,46,.42),rgba(24,30,46,0) 72%),linear-gradient(180deg,rgba(20,30,48,.3) 0%,rgba(20,30,48,0) 38%,rgba(0,0,0,0) 70%,rgba(176,38,22,.55) 90%,#b3261a 100%)}
+@media (max-width:700px){.sky::after{background:linear-gradient(180deg,rgba(20,30,48,.45) 0%,rgba(20,30,48,.38) 48%,rgba(0,0,0,0) 72%,rgba(176,38,22,.55) 90%,#b3261a 100%)}}
+.top:not(.solid) .menu{color:rgba(255,255,255,.88)}.top:not(.solid) .lang button{color:rgba(255,255,255,.6)}.top:not(.solid) .lang button[aria-pressed=true]{color:#fff}
+.hero h1,.lead p,.acts .ul,.cap{color:#fff;text-shadow:0 2px 26px rgba(30,20,14,.55),0 1px 3px rgba(30,20,14,.45)}
+.hero .lead p b,.cap b{color:#fff}.cap,.cap .w{color:rgba(255,255,255,.85)}
+.stars{position:absolute;inset:0;z-index:1}
+.stars svg{position:absolute;width:var(--z);height:var(--z);color:#fff;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
+@media (max-width:700px){.stars svg{width:calc(var(--z)*.7);height:calc(var(--z)*.7)}}
+@media (prefers-reduced-motion:no-preference){
+  .sky img{animation:drift 40s ease-in-out infinite alternate}
+  .stars svg{animation:twirl var(--d) linear infinite,tw calc(var(--d)/4) ease-in-out infinite alternate}
+}
+@keyframes drift{from{transform:scale(1.06) translate3d(-1.5%,0,0)}to{transform:scale(1.14) translate3d(1.5%,-1%,0)}}
+@keyframes twirl{to{rotate:360deg}}
+@keyframes tw{from{opacity:.5;scale:.75}to{opacity:1;scale:1}}
 
 /* entrance: once, on load */
 @media (prefers-reduced-motion:no-preference){
@@ -127,6 +148,18 @@ section{position:relative}
 .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
 .pv img.on{opacity:1}
 @media (hover:none),(max-width:900px){.pv{display:none}}
+
+.red{background:#b3261a;overflow:hidden;isolation:isolate}
+.red::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sky/red-clouds.webp) center/cover no-repeat;
+  -webkit-mask:radial-gradient(70% 62% at 55% 50%,transparent 30%,#000 82%);mask:radial-gradient(70% 62% at 55% 50%,transparent 30%,#000 82%)}
+.red::after{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:-1;background:linear-gradient(180deg,rgba(13,12,10,0),#0d0c0a)}
+.red .head,.red .works li{border-color:rgba(255,236,220,.28)}
+.red .head p,.red .row .d,.red .row .y{color:rgba(255,240,228,.78)}
+.red .row .ar{color:rgba(255,240,228,.7)}
+.red .works:hover .row,.red .works:hover .row .d b{color:rgba(255,240,228,.45)}
+.red .works .row:hover,.red .works .row:hover .d b{color:#fff}
+.red .row:hover .ar,.red .row.slot:hover .n{color:#ffd9a8}
+.red .row.slot .n{color:rgba(255,240,228,.6)}
 
 /* 3. about */
 .about .grid{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:2rem 4rem;padding-top:2.6rem}
@@ -218,6 +251,10 @@ footer a:hover{color:var(--ink)}
 
 <!-- 1. Hero: what Max does, then a 3D laptop that shows the work (assets/hero3d/src/main.js) -->
 <section class="hero">
+  <div class="sky" aria-hidden="true">
+    <picture><source media="(max-width:700px)" srcset="assets/sky/sunset-m.webp"><img src="assets/sky/sunset.webp" alt="" width="2000" height="1563" fetchpriority="high"></picture>
+    <div class="stars" id="stars"></div>
+  </div>
   <div class="wrap" style="display:flex;flex-direction:column;flex:1">
     <h1>
       <span data-lang="sk"><span class="l"><span style="--i:0">Robím weby, chatboty</span></span><span class="l"><span style="--i:1">a tabuľky pre malé firmy</span></span></span>
@@ -247,7 +284,7 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <!-- 2. Works: an index. To add a work: copy one <li>, change texts, link, data-pv and the images in assets/works/ -->
-<section class="sec" id="prace">
+<section class="sec red" id="prace">
   <div class="wrap">
     <div class="head">
       <h2><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></h2>
@@ -372,6 +409,12 @@ footer a:hover{color:var(--ink)}
   document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){setLang(x.dataset.set)}});
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(location.hash==='#ua'?'ua':(saved==='ua'?'ua':'sk'),true);
+
+  // stars over the sky
+  (function(){var box=document.getElementById('stars');if(!box)return;var P=[[4,40,20],[12,78,14],[30,58,12],[46,88,18],[55,50,26],[70,6,16],[85,49,32],[88,64,16],[94,14,14],[96,84,22],[40,80,12],[62,95,11]];
+    P.forEach(function(p,i){var n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','-12 -12 24 24');
+      n.innerHTML='<g fill="currentColor"><ellipse rx="3.6" ry="6.4" cy="-5.2"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(60)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(120)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(180)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(240)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(300)"/></g>';
+      n.style.left=p[0]+'%';n.style.top=p[1]+'%';n.style.setProperty('--z',p[2]+'px');n.style.setProperty('--d',(18+i*3)+'s');n.style.animationDelay=(-i*2.3)+'s,'+(-i*.9)+'s';box.appendChild(n)})})();
 
   // hero enters once
   requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in');setTimeout(function(){d.classList.add('done')},2200)})});
