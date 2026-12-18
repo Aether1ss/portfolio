@@ -108,11 +108,13 @@ main{position:relative;z-index:3}
 .work{text-decoration:none;display:block}
 .arch{position:relative;margin-inline:auto;width:min(100%,380px);aspect-ratio:3/4.6;border-radius:999px 999px 6px 6px;overflow:hidden;
   border:1px solid rgba(255,248,236,.55);box-shadow:0 0 0 8px rgba(255,248,236,.06),0 0 0 9px rgba(255,248,236,.28),0 40px 80px rgba(60,10,5,.35);background:#1a120d}
+.arch .scr{position:absolute;left:7%;right:7%;top:17%;bottom:4.5%;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(255,248,236,.16)}
+.arch .dome{position:absolute;left:0;right:0;top:6.5%;text-align:center;font:400 clamp(20px,2vw,26px)/1 var(--cap);letter-spacing:.3em;margin-left:.3em;color:var(--gold)}
 .arch img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translate3d(0,0,0);transition:transform 6s cubic-bezier(.45,0,.55,1)}
 .work:hover .arch img,.work:focus-visible .arch img{transform:translate3d(0,var(--scroll),0)}
 .arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -80px 80px -40px rgba(20,8,4,.35);pointer-events:none}
 .num{display:block;margin-top:34px;font:400 18px/1 var(--cap);letter-spacing:.3em;color:var(--gold)}
-.work h3{margin-top:12px;font:400 clamp(34px,3.4vw,48px)/1 var(--cap);letter-spacing:.14em}
+.work h3{margin-top:34px;font:400 clamp(34px,3.4vw,48px)/1 var(--cap);letter-spacing:.14em}
 .work .t{margin-top:8px;font:italic 400 22px/1.2 var(--serif);color:var(--soft)}
 .work p{margin:14px auto 0;max-width:24em;color:var(--soft);font-size:15px}
 .go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:500;padding-bottom:4px;border-bottom:1px solid rgba(255,248,236,.5);transition:gap .3s var(--ease),border-color .3s}
@@ -215,16 +217,14 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
     <p class="sub rv"><span data-lang="sk">Ukážkové weby. Kaviareň aj salón sú vymyslené, aby ste videli, čo viem urobiť pre vašu firmu.</span><span data-lang="ua">Приклади сайтів. Кав'ярня й салон вигадані, щоб ви побачили, що я можу зробити для вашої фірми.</span></p>
     <div class="works">
       <a class="work rv" href="demo/zrno/">
-        <div class="arch"><img data-src="zrno" alt="" width="600" height="2000" loading="lazy" decoding="async"></div>
-        <span class="num">I</span>
+        <div class="arch"><span class="dome">I</span><div class="scr"><img data-src="zrno" alt="" width="600" height="2000" loading="lazy" decoding="async"></div></div>
         <h3>ZRNO</h3>
         <p class="t"><span data-lang="sk">kaviareň pri mori</span><span data-lang="ua">кав'ярня біля моря</span></p>
         <p><span data-lang="sk">3D šálky, výber nápoja a režim deň a večer podľa času návštevníka.</span><span data-lang="ua">3D-чашки, вибір напою та режим «день і вечір» за часом відвідувача.</span></p>
         <span class="go"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</span>
       </a>
       <a class="work rv" href="demo/ambra/">
-        <div class="arch"><img data-src="ambra" alt="" width="600" height="2692" loading="lazy" decoding="async"></div>
-        <span class="num">II</span>
+        <div class="arch"><span class="dome">II</span><div class="scr"><img data-src="ambra" alt="" width="600" height="2692" loading="lazy" decoding="async"></div></div>
         <h3>AMBRA</h3>
         <p class="t"><span data-lang="sk">salón krásy</span><span data-lang="ua">салон краси</span></p>
         <p><span data-lang="sk">Skúška účesu, farby a nechtov priamo na fotke a rezervácia termínu.</span><span data-lang="ua">Примірка зачіски, кольору й нігтів просто на фото та запис на час.</span></p>
