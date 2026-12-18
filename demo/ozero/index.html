@@ -310,7 +310,6 @@ body.ld *:not(#ld,#ld *){animation-play-state:paused!important}
 #ld .cue{position:absolute;left:0;right:0;top:calc(50% + 34px);text-align:center;font:400 15px var(--serif);letter-spacing:.5em;margin-right:-.5em;color:rgba(246,246,243,.6);opacity:0;transition:opacity .8s}
 #ld.on .cue{opacity:1}
 .demo .back{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center;color:var(--ink,#111);text-decoration:underline;text-underline-offset:3px}
-.demo .back[hidden]{display:none}
 @media (max-width:560px){.demo.has-back{place-items:center end}}
 </style>
 </head>
@@ -321,8 +320,7 @@ body.ld *:not(#ld,#ld *){animation-play-state:paused!important}
  <div class="cue">OZERO</div>
 </div>
 <a class="skip" href="#why">Перейти до змісту</a>
-<div class="demo"><a class="back" href="../../" hidden>← Портфоліо</a><span>Демо-сайт для салону OZERO</span></div>
-<script>if(/[?&]from=portfolio/.test(location.search)){var b=document.querySelector('.demo .back');b.hidden=false;document.querySelector('.demo').classList.add('has-back')}</script>
+<div class="demo has-back"><a class="back" href="../../index.html#prace">← Портфоліо</a><span>Демо-сайт для салону OZERO</span></div>
 <header id="hd"><div class="wrap nav">
  <a class="logo" href="#top" aria-label="OZERO, на початок">OZERO</a>
  <nav class="links" aria-label="Головне меню"><a href="#services">Послуги</a><a href="#how">Запис</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
