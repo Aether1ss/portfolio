@@ -163,8 +163,8 @@ main: {
     [L, Rr].forEach((c, i) => {
       const s = i ? 1 : -1;
       c.scale.setScalar(rad);
-      c.position.x = s * (halfW - capHalf * (mob ? .72 : 1));
-      const top = Hw / 2 - 1.2 * rad, bot = -Hw / 2 + 1.07 * rad;
+      c.position.x = s * (halfW - rad * (mob ? .55 : .9));   // shaft touches the screen edge
+      const top = Hw / 2 - .95 * rad, bot = -Hw / 2 + 1.07 * rad;
       const sh = (top - bot) / rad;                                       // shaft length in column units
       c.userData.shaft.scale.y = sh; c.userData.cap.position.y = sh; c.userData.top = top; c.userData.bot = bot;
       c.userData.y0 = bot;
