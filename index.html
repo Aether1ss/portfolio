@@ -63,7 +63,7 @@ body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .l>span{display:block;white-space:nowrap}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem 4rem;margin-top:2.2rem}
-.lead p{margin:0;max-width:34rem;color:rgba(239,231,218,.8);font-size:1.1rem;line-height:1.55}
+.lead p{margin:0;max-width:34rem;color:var(--muted);font-size:1.1rem;line-height:1.55}
 .lead p b{color:var(--ink);font-weight:400}
 .acts{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
 .acts .ul{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
@@ -87,24 +87,6 @@ body.sk .stage.nogl .fb[data-lang=sk],body.ua .stage.nogl .fb[data-lang=ua]{disp
 .stage:not(.live) .dots i{animation:none!important}
 @keyframes fill{to{width:36px}}
 @keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* sky behind the hero: golden clouds on a blue sky drift slowly, small white stars turn */
-.hero>.wrap{position:relative;z-index:1}
-.sky{position:absolute;inset:0;z-index:0;overflow:hidden;background:#47506a}
-.sky picture,.sky img{position:absolute;inset:0;width:100%;height:100%}
-.sky img{object-fit:cover;object-position:50% 30%;transform:scale(1.06)}
-.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.28) 0%,rgba(13,12,10,0) 30%,rgba(13,12,10,0) 72%,rgba(13,12,10,.6) 92%,#0d0c0a 100%)}
-.hero h1,.lead p,.acts .ul,.cap{text-shadow:0 1px 24px rgba(10,8,6,.45),0 0 2px rgba(10,8,6,.25)}
-.stars{position:absolute;inset:0;z-index:1}
-.stars svg{position:absolute;width:var(--z);height:var(--z);color:#fff;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
-@media (max-width:700px){.stars svg{width:calc(var(--z)*.7);height:calc(var(--z)*.7)}}
-@media (prefers-reduced-motion:no-preference){
-  .sky img{animation:drift 40s ease-in-out infinite alternate}
-  .stars svg{animation:twirl var(--d) linear infinite,tw calc(var(--d)/4) ease-in-out infinite alternate}
-}
-@keyframes drift{from{transform:scale(1.06) translate3d(-1.5%,0,0)}to{transform:scale(1.14) translate3d(1.5%,-1%,0)}}
-@keyframes twirl{to{rotate:360deg}}
-@keyframes tw{from{opacity:.5;scale:.75}to{opacity:1;scale:1}}
 
 /* entrance: once, on load */
 @media (prefers-reduced-motion:no-preference){
@@ -236,10 +218,6 @@ footer a:hover{color:var(--ink)}
 
 <!-- 1. Hero: what Max does, then a 3D laptop that shows the work (assets/hero3d/src/main.js) -->
 <section class="hero">
-  <div class="sky" aria-hidden="true">
-    <picture><source media="(max-width:700px)" srcset="assets/sky/clouds-m.webp"><img src="assets/sky/clouds.webp" alt="" width="2000" height="1333" fetchpriority="high"></picture>
-    <div class="stars" id="stars"></div>
-  </div>
   <div class="wrap" style="display:flex;flex-direction:column;flex:1">
     <h1>
       <span data-lang="sk"><span class="l"><span style="--i:0">Robím weby, chatboty</span></span><span class="l"><span style="--i:1">a tabuľky pre malé firmy</span></span></span>
@@ -394,12 +372,6 @@ footer a:hover{color:var(--ink)}
   document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){setLang(x.dataset.set)}});
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(location.hash==='#ua'?'ua':(saved==='ua'?'ua':'sk'),true);
-
-  // stars over the sky
-  (function(){var box=document.getElementById('stars');if(!box)return;var P=[[4,40,20],[12,78,14],[30,58,12],[46,88,18],[55,50,26],[70,6,16],[85,49,32],[88,64,16],[94,14,14],[96,84,22],[40,80,12],[62,95,11]];
-    P.forEach(function(p,i){var n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','-12 -12 24 24');
-      n.innerHTML='<path d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
-      n.style.left=p[0]+'%';n.style.top=p[1]+'%';n.style.setProperty('--z',p[2]+'px');n.style.setProperty('--d',(18+i*3)+'s');n.style.animationDelay=(-i*2.3)+'s,'+(-i*.9)+'s';box.appendChild(n)})})();
 
   // hero enters once
   requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in');setTimeout(function(){d.classList.add('done')},2200)})});
