@@ -5,231 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Max — weby, chatboty a tabuľky pre malé firmy</title>
 <meta name="description" content="Robím weby, chatboty na rezervácie a Excel tabuľky pre salóny, kaviarne a remeselníkov. Prvým 5 klientom polovičná cena, ukážka zadarmo.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#2b3a55">
 <meta property="og:title" content="Max — weby, chatboty a tabuľky pre malé firmy">
 <meta property="og:description" content="Práce, cenník a kontakt. Ukážku pre vašu firmu urobím zadarmo.">
 <meta property="og:image" content="assets/works/zrno-cover.webp">
-<meta name="claude:search" content="Portfolio of Max, a freelancer who builds small business websites, booking chatbots and Excel sheets for salons, cafes and tradespeople in Slovakia and Ukraine. Dark editorial page: a dark laptop built in 3D whose screen cycles through his demo sites, an index of works with a preview that follows the cursor, a typeset price list with first-client discount, plain questions and answers, and Telegram contact. Slovak and Ukrainian.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c0a'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='%23efe7da'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Portfolio of Max, a freelancer who builds small business websites, booking chatbots and Excel sheets for salons, cafes and tradespeople in Slovakia and Ukraine. Dreamy sunset-sky opening with white flowers and a big italic name, a red works archive with clouds at its edges and a 3D laptop showing the demos, a cream price list and questions, and a sky-lit contact. Slovak and Ukrainian.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23b3261a'%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2'/%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2' transform='rotate(60)'/%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2' transform='rotate(120)'/%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2' transform='rotate(180)'/%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2' transform='rotate(240)'/%3E%3Cellipse rx='3.6' ry='6.4' cy='-5.2' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* Max — portfolio. One dark world, one face (Geologica), one warm accent.
-   No cards, no badges, no glow: the work screenshots carry the page. */
+/* Max — portfolio, "sky" edition.
+   Sky at sunset → red archive with clouds at its edges → warm cream paper → sky again at the end.
+   Two faces: an italic serif (Cormorant) for names and titles, a bold grotesk (Onest) for everything else. */
 :root{
-  --bg:#0d0c0a;--ink:#efe7da;--muted:#9d9387;--dim:#6b635a;--line:#2b2723;--accent:#e2793f;
-  --f:"Geologica",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --out:cubic-bezier(.16,1,.3,1);--pad:clamp(1.25rem,4vw,3.5rem);--max:1360px;
+  --sky:#2b3a55;--red:#b3261a;--red2:#8f1b12;--cream:#f5ece0;--paper:#efe3d3;--ink:#1d1512;--mute:#6f6258;--line:rgba(29,21,18,.14);
+  --white:#fff;--soft:rgba(255,255,255,.82);
+  --serif:"Cormorant Garamond","Times New Roman",serif;--sans:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);--pad:clamp(1.25rem,4vw,3.5rem);--max:1320px;
 }
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem;color-scheme:dark}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
-::selection{background:var(--accent);color:#160a03}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--red);color:#fff}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
 body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.skip{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--bg);padding:.7rem 1rem;font-weight:500}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:100;background:#fff;color:var(--ink);padding:.7rem 1rem;border-radius:999px;font-weight:500}
 .skip:focus{top:1rem}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
 
-/* links: underline draws from the left */
-.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--out),color .3s;padding-bottom:2px}
-.ul:hover{background-size:100% 1px}
-.btn{display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:0 1.5rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:1rem;transition:transform .2s var(--out),background .3s}
-.btn svg{width:18px;height:18px;transition:transform .4s var(--out)}
-.btn:hover{background:#fff}.btn:hover svg{transform:translateX(3px)}
-.btn:active{transform:scale(.97)}
+/* pill buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.6rem;border-radius:999px;font-weight:500;font-size:1rem;transition:transform .25s var(--out),background-color .3s,color .3s,border-color .3s}
+.pill svg{width:18px;height:18px;transition:transform .4s var(--out)}
+.pill:hover svg{transform:translateX(3px)}
+.pill:active{transform:scale(.97)}
+.pill.w{background:#fff;color:var(--ink)}
+.pill.w:hover{background:var(--cream)}
+.pill.g{color:#fff;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pill.g:hover{background:rgba(255,255,255,.2)}
+.pill.r{background:var(--red);color:#fff}
+.pill.r:hover{background:var(--red2)}
 
-/* header */
-.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-.top.solid{background:rgba(13,12,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:1.5rem}
-.logo{font-weight:500;font-size:1.15rem;letter-spacing:-.02em;min-height:44px;display:flex;align-items:center}
-.menu{display:flex;align-items:center;gap:2.2rem;font-size:.95rem;color:var(--muted)}
-.menu a{min-height:44px;display:flex;align-items:center}
-.menu a:hover{color:var(--ink)}
-.lang{display:flex;gap:.2rem;font-size:.85rem}
-.lang button{border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;color:var(--dim);transition:color .3s}
-.lang button[aria-pressed=true]{color:var(--ink)}
-.lang button:hover{color:var(--ink)}
+/* flower */
+.fl{position:absolute;width:var(--z,18px);height:var(--z,18px);color:#fff;pointer-events:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.45))}
 
-/* 1. hero: a laptop built in code, its screen shows the works */
-.hero{position:relative;min-height:100svh;padding-top:clamp(7rem,15vh,10rem);overflow:hidden;display:flex;flex-direction:column}
-.hero h1{margin:0;font-weight:400;font-size:clamp(2.5rem,5.6vw,5.6rem);line-height:1.02;letter-spacing:-.04em}
-.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-.hero h1 .l>span{display:block;white-space:nowrap}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2rem 4rem;margin-top:2.2rem}
-.lead p{margin:0;max-width:34rem;color:rgba(239,231,218,.8);font-size:1.1rem;line-height:1.55}
-.lead p b{color:var(--ink);font-weight:400}
-.acts{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
-.acts .ul{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
-.stage{position:relative;flex:1;min-height:clamp(340px,56vh,720px);margin-top:clamp(1rem,3vh,2rem)}
+/* header: logo, a glass pill in the middle, language */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .4s,box-shadow .4s}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:4.6rem;gap:1rem}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.05rem;color:#fff;min-height:44px;justify-self:start}
+.logo svg{width:18px;height:18px}
+.nav{display:flex;gap:.2rem;padding:.3rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.nav a{padding:.55rem 1.1rem;border-radius:999px;font-size:.92rem;font-weight:500;color:#fff;transition:background-color .3s}
+.nav a:hover{background:rgba(255,255,255,.2)}
+.lang{display:flex;justify-self:end;font-size:.85rem;font-weight:500}
+.lang button{min-width:44px;min-height:44px;color:rgba(255,255,255,.6);transition:color .3s}
+.lang button[aria-pressed=true],.lang button:hover{color:#fff}
+.top.light{background:rgba(245,236,224,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top.light .logo,.top.light .lang button[aria-pressed=true],.top.light .lang button:hover{color:var(--ink)}
+.top.light .lang button{color:var(--mute)}
+.top.light .logo svg{color:var(--red)}
+.top.light .nav{background:rgba(29,21,18,.05);border-color:var(--line)}
+.top.light .nav a{color:var(--ink)}
+.top.light .nav a:hover{background:rgba(29,21,18,.07)}
+
+/* 1. hero: sky, flowers, a big italic name */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:#fff;isolation:isolate;padding:6rem 0 5rem}
+.bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--sky)}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(52% 40% at 50% 46%,rgba(30,26,40,.32),rgba(30,26,40,0) 75%),linear-gradient(180deg,rgba(25,35,55,.35),rgba(25,35,55,0) 30%,rgba(0,0,0,0) 72%,rgba(179,38,26,.7) 96%,var(--red))}
+.flowers{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.mark{text-align:center;position:relative}
+.mark h1{margin:0;line-height:.8;font-weight:400}
+.mark .a{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(5.5rem,17vw,15rem);letter-spacing:-.02em;text-shadow:0 4px 40px rgba(40,20,10,.35)}
+.mark .b{display:block;margin-top:-.1em;font-weight:800;font-size:clamp(3rem,10.4vw,9.4rem);letter-spacing:-.055em;line-height:.9;text-shadow:0 4px 40px rgba(40,20,10,.3)}
+.mark p{margin:1.8rem auto 0;max-width:31rem;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.5;color:var(--soft);text-shadow:0 1px 18px rgba(40,20,10,.5)}
+.mark p b{color:#fff;font-weight:500}
+.acts{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.ctl{position:absolute;right:var(--pad);bottom:1.6rem;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ctl svg{width:14px;height:14px}
+.ctl .pl{display:none}
+.paused .ctl .pa{display:none}.paused .ctl .pl{display:block}
+.cue{position:absolute;left:50%;bottom:1.8rem;translate:-50% 0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* 2. archive: red, clouds at the edges, a laptop that shows the work */
+.arch{position:relative;background:var(--red);color:#fff;overflow:hidden;isolation:isolate;padding:clamp(5rem,12vh,8rem) 0 clamp(5rem,12vh,8rem)}
+.arch .bg{background:var(--red)}
+.arch .bg img{-webkit-mask:radial-gradient(72% 58% at 50% 46%,transparent 34%,#000 86%);mask:radial-gradient(72% 58% at 50% 46%,transparent 34%,#000 86%);transform:none}
+.ttl{text-align:center}
+.ttl h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(3.4rem,8vw,7rem);line-height:.95;letter-spacing:-.015em}
+.ttl p{margin:1rem auto 0;max-width:30rem;color:rgba(255,255,255,.8);font-size:1.05rem}
+.stage{position:relative;height:clamp(340px,62vh,640px);margin-top:clamp(1rem,3vh,2rem)}
 .stage canvas{position:absolute;inset:0 calc(var(--pad)*-1);width:calc(100% + var(--pad)*2);height:100%;display:block;touch-action:pan-y}
 .stage .fb{display:none}
-.stage.nogl .fb{position:absolute;left:50%;top:46%;translate:-50% -50%;width:min(78%,760px);border-radius:14px;border:1px solid #3a342e}
+.stage.nogl .fb{position:absolute;left:50%;top:48%;translate:-50% -50%;width:min(80%,760px);border-radius:16px}
 body.sk .stage.nogl .fb[data-lang=sk],body.ua .stage.nogl .fb[data-lang=ua]{display:block}
-.bar{position:absolute;left:0;right:0;bottom:clamp(.8rem,3vh,2rem);display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;pointer-events:none}
-.cap{pointer-events:auto;display:flex;align-items:center;gap:.8rem;min-height:44px;font-size:1rem;color:var(--muted)}
-.cap .w{display:none;gap:.8rem;align-items:baseline}
-.cap .w.on{display:inline-flex;animation:capin .7s var(--out) both}
-.cap b{font-weight:400;color:var(--ink);font-size:1.15rem;letter-spacing:-.02em}
-.cap svg{width:20px;height:20px;color:var(--dim);transition:transform .4s var(--out),color .3s}
-.cap:hover svg{color:var(--accent);transform:translate(3px,-3px)}
-.dots{pointer-events:auto;display:flex;gap:.5rem}
-.dots button{position:relative;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0}
-.dots button::before,.dots i{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:var(--line)}
-.dots i{right:auto;width:0;background:var(--ink)}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:1.2rem;flex-wrap:wrap;pointer-events:none}
+.cap{pointer-events:auto;display:flex;align-items:center;gap:.7rem;min-height:44px;padding:0 1.2rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.95rem;color:rgba(255,255,255,.85)}
+.cap .w{display:none;gap:.6rem;align-items:baseline}
+.cap .w.on{display:inline-flex;animation:capin .6s var(--out) both}
+.cap b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;color:#fff}
+.cap svg{width:18px;height:18px;transition:transform .4s var(--out)}
+.cap:hover svg{transform:translate(3px,-3px)}
+.dots{pointer-events:auto;display:flex}
+.dots button{position:relative;width:40px;height:44px}
+.dots button::before,.dots i{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(255,255,255,.3)}
+.dots i{right:auto;width:0;background:#fff}
 .dots button.on i{animation:fill 4.8s linear forwards}
 .stage:not(.live) .dots i{animation:none!important}
-@keyframes fill{to{width:36px}}
-@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:32px}}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* sky behind the hero: a bright sunset over clouds drifts slowly, white flowers turn; the works sit on red with clouds at the edges */
-.hero>.wrap{position:relative;z-index:1}
-.sky{position:absolute;inset:0;z-index:0;overflow:hidden;background:#47506a}
-.sky picture,.sky img{position:absolute;inset:0;width:100%;height:100%}
-.sky img{object-fit:cover;object-position:50% 40%;transform:scale(1.06)}
-.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 22% 26%,rgba(24,30,46,.42),rgba(24,30,46,0) 72%),linear-gradient(180deg,rgba(20,30,48,.3) 0%,rgba(20,30,48,0) 38%,rgba(0,0,0,0) 70%,rgba(176,38,22,.55) 90%,#b3261a 100%)}
-@media (max-width:700px){.sky::after{background:linear-gradient(180deg,rgba(20,30,48,.45) 0%,rgba(20,30,48,.38) 48%,rgba(0,0,0,0) 72%,rgba(176,38,22,.55) 90%,#b3261a 100%)}}
-.top:not(.solid) .menu{color:rgba(255,255,255,.88)}.top:not(.solid) .lang button{color:rgba(255,255,255,.6)}.top:not(.solid) .lang button[aria-pressed=true]{color:#fff}
-.hero h1,.lead p,.acts .ul,.cap{color:#fff;text-shadow:0 2px 26px rgba(30,20,14,.55),0 1px 3px rgba(30,20,14,.45)}
-.hero .lead p b,.cap b{color:#fff}.cap,.cap .w{color:rgba(255,255,255,.85)}
-.stars{position:absolute;inset:0;z-index:1}
-.stars svg{position:absolute;width:var(--z);height:var(--z);color:#fff;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
-@media (max-width:700px){.stars svg{width:calc(var(--z)*.7);height:calc(var(--z)*.7)}}
-@media (prefers-reduced-motion:no-preference){
-  .sky img{animation:drift 40s ease-in-out infinite alternate}
-  .stars svg{animation:twirl var(--d) linear infinite,tw calc(var(--d)/4) ease-in-out infinite alternate}
-}
-@keyframes drift{from{transform:scale(1.06) translate3d(-1.5%,0,0)}to{transform:scale(1.14) translate3d(1.5%,-1%,0)}}
-@keyframes twirl{to{rotate:360deg}}
-@keyframes tw{from{opacity:.5;scale:.75}to{opacity:1;scale:1}}
+/* work cards, pinned a little crooked like photos on a board */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2vw,1.8rem);margin-top:clamp(3rem,7vh,5rem);list-style:none;padding:0}
+.card{display:block;rotate:var(--r);transition:rotate .5s var(--out),translate .5s var(--out)}
+.card:hover{rotate:0deg;translate:0 -6px}
+.card .im{aspect-ratio:16/11;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.2);box-shadow:0 24px 50px -20px rgba(60,8,4,.65)}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--out)}
+.card:hover .im img{transform:scale(1.04)}
+.card h3{margin:1rem 0 .15rem;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.9rem;line-height:1}
+.card p{margin:0;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.45}
+.card.slot .im{display:grid;place-items:center;background:rgba(255,255,255,.1);border:1.5px dashed rgba(255,255,255,.5);box-shadow:none}
+.card.slot .im svg{width:46px;height:46px;color:#fff;transition:rotate .8s var(--out)}
+.card.slot:hover .im svg{rotate:60deg}
 
-/* entrance: once, on load */
-@media (prefers-reduced-motion:no-preference){
-  .js .hero h1 .l>span{transform:translateY(105%)}
-  .js .lead,.js .stage{opacity:0;transform:translateY(32px)}
-  .in .hero h1 .l>span{transform:none;transition:transform 1.1s var(--out) calc(var(--i)*90ms)}
-  .in .lead{opacity:1;transform:none;transition:opacity .9s .35s,transform 1.1s .35s var(--out)}
-  .in .stage{opacity:1;transform:none;transition:opacity 1.2s .3s,transform 1.4s .3s var(--out)}
-}
+/* 3. how + prices + questions on warm paper */
+.paper{position:relative;padding:clamp(5rem,12vh,8rem) 0}
+.paper::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(180deg,rgba(179,38,26,.12),rgba(179,38,26,0));pointer-events:none}
+.h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;letter-spacing:-.015em}
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:end}
+.how .say{margin:0;font-size:clamp(1.25rem,2vw,1.7rem);line-height:1.35;letter-spacing:-.015em;font-weight:500}
+.how .say em{font-style:normal;color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:clamp(2.5rem,6vh,4rem) 0 0;padding:0;list-style:none}
+.facts li{background:#fff;border-radius:20px;padding:1.4rem 1.4rem 1.5rem;color:var(--mute);font-size:.98rem;line-height:1.5}
+.facts b{display:block;margin-bottom:.35rem;font-family:var(--serif);font-style:italic;font-weight:600;font-size:2rem;line-height:1;color:var(--ink)}
 
-/* shared section head */
-section{position:relative}
-.sec{padding:clamp(6rem,14vh,9rem) 0}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;border-bottom:1px solid var(--line);padding-bottom:1.4rem;margin-bottom:0}
-.head h2{margin:0;font-weight:400;font-size:clamp(2rem,3.6vw,3.2rem);letter-spacing:-.035em;line-height:1.05}
-.head p{margin:0;color:var(--muted);font-size:1rem;text-align:right;max-width:28rem}
-
-/* 2. works: an index, the preview follows the pointer */
-.works{list-style:none;margin:0;padding:0}
-.works li{border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem) 2rem;align-items:center;gap:1.5rem;padding:clamp(1.4rem,3vh,2.1rem) 0;transition:color .3s}
-.row .n{font-size:clamp(2.2rem,5vw,4.6rem);line-height:1;letter-spacing:-.045em;font-weight:400;transition:transform .6s var(--out)}
-.row .d{color:var(--muted);font-size:1.02rem;line-height:1.45}
-.row .d b{display:block;color:var(--ink);font-weight:400}
-.row .y{color:var(--dim);font-size:.95rem;text-align:right}
-.row .ar{width:28px;height:28px;justify-self:end;color:var(--dim);transition:transform .5s var(--out),color .3s}
-.row .th{display:none}
-.works:hover .row{color:var(--dim)}
-.works:hover .row .d b{color:var(--dim)}
-.works .row:hover{color:var(--ink)}
-.works .row:hover .d b{color:var(--ink)}
-.row:hover .n{transform:translateX(.6rem)}
-.row:hover .ar{color:var(--accent);transform:translate(3px,-3px)}
-.row.slot .n{color:var(--dim)}
-.row.slot:hover .n{color:var(--accent)}
-.pv{position:fixed;left:0;top:0;z-index:40;width:min(34vw,500px);aspect-ratio:16/10;pointer-events:none;border-radius:14px;overflow:hidden;border:1px solid #3a342e;background:#1a1714;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);opacity:0;scale:.9;clip-path:inset(12% 12% 12% 12% round 14px);transition:opacity .3s,scale .5s var(--out),clip-path .5s var(--out)}
-.pv.on{opacity:1;scale:1;clip-path:inset(0 0 0 0 round 14px)}
-.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .35s}
-.pv img.on{opacity:1}
-@media (hover:none),(max-width:900px){.pv{display:none}}
-
-.red{background:#b3261a;overflow:hidden;isolation:isolate}
-.red::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/sky/red-clouds.webp) center/cover no-repeat;
-  -webkit-mask:radial-gradient(70% 62% at 55% 50%,transparent 30%,#000 82%);mask:radial-gradient(70% 62% at 55% 50%,transparent 30%,#000 82%)}
-.red::after{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:-1;background:linear-gradient(180deg,rgba(13,12,10,0),#0d0c0a)}
-.red .head,.red .works li{border-color:rgba(255,236,220,.28)}
-.red .head p,.red .row .d,.red .row .y{color:rgba(255,240,228,.78)}
-.red .row .ar{color:rgba(255,240,228,.7)}
-.red .works:hover .row,.red .works:hover .row .d b{color:rgba(255,240,228,.45)}
-.red .works .row:hover,.red .works .row:hover .d b{color:#fff}
-.red .row:hover .ar,.red .row.slot:hover .n{color:#ffd9a8}
-.red .row.slot .n{color:rgba(255,240,228,.6)}
-
-/* 3. about */
-.about .grid{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:2rem 4rem;padding-top:2.6rem}
-.about .say{margin:0;font-size:clamp(1.5rem,2.6vw,2.35rem);line-height:1.3;letter-spacing:-.025em;font-weight:300;text-wrap:pretty}
-.about .say em{font-style:normal;color:var(--accent)}
-.facts{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:1.2rem 0 0;padding:0;list-style:none}
-.facts li{border-top:1px solid var(--line);padding-top:1.1rem;color:var(--muted);font-size:1rem;line-height:1.5}
-.facts b{display:block;color:var(--ink);font-weight:400;font-size:1.15rem;margin-bottom:.3rem}
-.me{grid-row:1/3;color:var(--muted);font-size:1rem;line-height:1.6}
-.me strong{display:block;color:var(--ink);font-weight:400;font-size:1.1rem}
-
-/* 4. prices: set like a menu */
+.prices-h{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-top:clamp(5rem,12vh,8rem);padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.tag{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;background:var(--red);color:#fff;font-weight:500;font-size:.92rem}
+.tag svg{width:14px;height:14px}
 .prices{margin:0;padding:0;list-style:none}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 13rem;gap:1rem 3rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line)}
-.pr h3{margin:0;font-weight:400;font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:-.02em;line-height:1.2}
-.pr p{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 12.5rem;gap:.6rem 3rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.pr h3{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.05}
+.pr p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.5}
 .pr .p{text-align:right;white-space:nowrap}
-.pr .p s{color:var(--dim);font-size:.95rem;margin-right:.7rem}
-.pr .p strong{font-weight:400;font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:-.02em}
-.note{margin:1.6rem 0 0;color:var(--muted);font-size:1rem;max-width:44rem}
-.note b{color:var(--accent);font-weight:400}
+.pr .p s{color:var(--mute);font-size:.92rem;margin-right:.6rem}
+.pr .p strong{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.note{margin:1.4rem 0 0;color:var(--mute);max-width:42rem}
+.note b{color:var(--ink);font-weight:500}
 
-/* 5. questions */
-.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4rem;margin:0}
-.qa div{border-bottom:1px solid var(--line);padding:1.6rem 0}
-.qa dt{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.5rem}
-.qa dd{margin:0;color:var(--muted);font-size:1rem;line-height:1.55;max-width:36rem}
+.qa-h{margin-top:clamp(5rem,12vh,8rem)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:2rem 0 0}
+.qa div{background:#fff;border-radius:20px;padding:1.5rem 1.6rem}
+.qa dt{font-weight:500;font-size:1.08rem;margin-bottom:.45rem}
+.qa dd{margin:0;color:var(--mute);font-size:.98rem;line-height:1.55}
 
-/* 6. contact */
-.contact{min-height:85svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(6rem,14vh,9rem) 0 2rem}
-.contact h2{margin:0;font-weight:400;font-size:clamp(3.2rem,11vw,11rem);letter-spacing:-.05em;line-height:.95}
-.contact .sub{margin:1.6rem 0 0;color:var(--muted);font-size:1.15rem;max-width:32rem}
-.ways{display:flex;flex-wrap:wrap;gap:1rem 4rem;margin-top:3rem}
-.way{display:flex;align-items:baseline;gap:1rem;font-size:clamp(1.5rem,3.2vw,2.8rem);letter-spacing:-.03em;min-height:44px}
-.way small{font-size:.95rem;color:var(--dim);letter-spacing:0}
-.way .ul{background-size:0 2px;padding-bottom:4px}
-.way:hover .ul{background-size:100% 2px;color:var(--accent)}
-footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.4rem;margin-top:5rem;color:var(--dim);font-size:.9rem}
+/* 4. contact: the sky comes back */
+.contact{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;isolation:isolate;padding:clamp(6rem,14vh,9rem) 0 1.6rem}
+.contact .bg img{object-position:50% 70%;transform:scaleX(-1) scale(1.05)}
+.contact .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--cream),rgba(245,236,224,0) 22%,rgba(0,0,0,0) 60%,rgba(40,24,18,.45))}
+.contact .in{text-align:center}
+.contact h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(4rem,12vw,10.5rem);line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(40,20,10,.35)}
+.contact .sub{margin:1.2rem auto 0;max-width:30rem;color:var(--soft);font-size:1.1rem;text-shadow:0 1px 18px rgba(40,20,10,.5)}
+.contact .acts{margin-top:2rem}
+footer{display:flex;justify-content:space-between;gap:.6rem 2rem;flex-wrap:wrap;font-size:.88rem;color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(40,20,10,.5)}
 footer a{min-height:44px;display:inline-flex;align-items:center}
-footer a:hover{color:var(--ink)}
+footer a:hover{color:#fff}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .bg img{animation:drift 44s ease-in-out infinite alternate}
+  .contact .bg img{animation:none}
+  .fl{animation:twirl var(--d,24s) linear infinite,bob calc(var(--d,24s)/3) ease-in-out infinite alternate}
+  .paused .bg img,.paused .fl{animation-play-state:paused}
+  .js .mark .a,.js .mark .b,.js .mark p,.js .mark .acts,.js .top{opacity:0}
+  .js .mark .a{filter:blur(18px);transform:scale(1.06)}
+  .js .mark .b{transform:translateY(40%)}
+  .js .mark p,.js .mark .acts{transform:translateY(16px)}
+  .in .mark .a{opacity:1;filter:none;transform:none;transition:opacity 1.4s .2s,filter 1.6s .2s var(--out),transform 1.8s .2s var(--out)}
+  .in .mark .b{opacity:1;transform:none;transition:opacity 1s .65s,transform 1.4s .65s var(--out)}
+  .in .mark p{opacity:1;transform:none;transition:opacity 1s 1s,transform 1.2s 1s var(--out)}
+  .in .mark .acts{opacity:1;transform:none;transition:opacity 1s 1.15s,transform 1.2s 1.15s var(--out)}
+  .in .top{opacity:1;transition:opacity 1s 1.3s,background-color .4s,box-shadow .4s}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1.2s var(--out)}
+  .rv.on{opacity:1;transform:none}
+  .cards .rv:nth-child(2){transition-delay:.08s}.cards .rv:nth-child(3){transition-delay:.16s}.cards .rv:nth-child(4){transition-delay:.24s}
+}
+@keyframes drift{from{transform:scale(1.08) translate3d(-1.2%,0,0)}to{transform:scale(1.15) translate3d(1.2%,-1.2%,0)}}
+@keyframes twirl{to{rotate:360deg}}
+@keyframes bob{from{translate:0 -8px}to{translate:0 8px}}
 
 /* phone */
 @media (max-width:900px){
-  .menu{display:none}
-  .lead{grid-template-columns:1fr}
-  .stage{flex:none;height:clamp(300px,52vh,460px);min-height:0}
-  .cap .w span{display:none}
-  .head{flex-direction:column;align-items:flex-start;gap:.6rem}
-  .head p{text-align:left}
-  .row{grid-template-columns:76px minmax(0,1fr) 1.6rem;gap:.4rem 1rem}
-  .row .th{display:block;grid-row:1/3;width:76px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#1a1714}
-  .row .th img{width:100%;height:100%;object-fit:cover;object-position:top}
-  .row.slot .th{display:grid;place-items:center;color:var(--dim);font-size:1.4rem}
-  .row .n{grid-column:2;font-size:1.9rem}
-  .row .d{grid-column:2;grid-row:2;font-size:.95rem}
-  .row .y{display:none}
-  .row .ar{grid-column:3;grid-row:1/3;width:22px}
-  .works:hover .row,.works:hover .row .d b{color:inherit}
-  .about .grid{grid-template-columns:1fr}
-  .me{grid-row:auto}
-  .facts{grid-column:1;grid-template-columns:1fr;gap:0}
-  .facts li{padding:1rem 0}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
   .pr{grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem}
-  .hero h1 .l>span{white-space:normal}
-  .hero h1{font-size:clamp(2.1rem,9.6vw,3rem)}
   .pr p{grid-column:1/-1;grid-row:2}
   .qa{grid-template-columns:1fr}
-  .acts .btn{width:100%;justify-content:center}
+  .stage{height:clamp(280px,46vh,420px)}
+  .cap .w span{display:none}
 }
-@media (max-width:380px){.pr .p s{display:block;margin:0}}
+@media (max-width:620px){
+  .top .wrap{grid-template-columns:auto 1fr auto}
+  .nav{justify-self:center}
+  .nav a{padding:.5rem .7rem;font-size:.82rem}
+  .logo span{display:none}
+  .cards{grid-template-columns:1fr;gap:2.2rem}
+  .acts .pill{width:100%}
+  .cue{display:none}
+  .pr .p s{display:block;margin:0}
+}
 </style>
 </head>
 <body class="sk">
@@ -237,157 +225,133 @@ footer a:hover{color:var(--ink)}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#main" aria-label="Max">Max</a>
-    <nav class="menu" aria-label="Menu">
-      <a class="ul" href="#prace"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></a>
-      <a class="ul" href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a>
-      <a class="ul" href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span></a>
+    <a class="logo" href="#main" aria-label="Max"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#flower"/></svg><span>Max</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#prace"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></a>
+      <a href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a>
+      <a href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="flower" fill="currentColor"><ellipse rx="3.6" ry="6.4" cy="-5.2"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(60)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(120)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(180)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(240)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(300)"/></g></defs></svg>
+
 <main id="main">
 
-<!-- 1. Hero: what Max does, then a 3D laptop that shows the work (assets/hero3d/src/main.js) -->
-<section class="hero">
-  <div class="sky" aria-hidden="true">
-    <picture><source media="(max-width:700px)" srcset="assets/sky/sunset-m.webp"><img src="assets/sky/sunset.webp" alt="" width="2000" height="1563" fetchpriority="high"></picture>
-    <div class="stars" id="stars"></div>
-  </div>
-  <div class="wrap" style="display:flex;flex-direction:column;flex:1">
+<!-- 1. Sky -->
+<section class="hero" id="hero">
+  <div class="bg" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="assets/sky/sunset-m.webp"><img src="assets/sky/sunset.webp" alt="" width="2000" height="1563" fetchpriority="high"></picture></div>
+  <div class="flowers" data-flowers="hero" aria-hidden="true"></div>
+  <div class="wrap mark">
     <h1>
-      <span data-lang="sk"><span class="l"><span style="--i:0">Robím weby, chatboty</span></span><span class="l"><span style="--i:1">a tabuľky pre malé firmy</span></span></span>
-      <span data-lang="ua"><span class="l"><span style="--i:0">Роблю сайти, чат-боти</span></span><span class="l"><span style="--i:1">й таблиці для малого бізнесу</span></span></span>
+      <span class="a">Max</span>
+      <span class="b"><span data-lang="sk">weby &amp; boty</span><span data-lang="ua">сайти й боти</span></span>
     </h1>
-    <div class="lead">
-      <p><span data-lang="sk">Pre kaderníctva, kaviarne a remeselníkov na Slovensku a na Ukrajine. <b>Prvým piatim klientom za polovičnú cenu.</b></span><span data-lang="ua">Для перукарень, кав’ярень і майстрів у Словаччині та Україні. <b>Першим п’ятьом клієнтам за пів ціни.</b></span></p>
-      <div class="acts">
-        <a class="btn" href="https://t.me/WhyIsta"><span data-lang="sk">Napísať do Telegramu</span><span data-lang="ua">Написати в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="ul" href="#prace"><span data-lang="sk">Pozrieť práce</span><span data-lang="ua">Подивитися роботи</span></a>
-      </div>
+    <p><span data-lang="sk">Weby, chatboty a tabuľky pre kaderníctva, kaviarne a remeselníkov. <b>Prvým piatim klientom za polovicu.</b></span><span data-lang="ua">Сайти, чат-боти й таблиці для перукарень, кав’ярень і майстрів. <b>Першим п’ятьом клієнтам за пів ціни.</b></span></p>
+    <div class="acts">
+      <a class="pill w" href="https://t.me/WhyIsta"><span data-lang="sk">Napísať do Telegramu</span><span data-lang="ua">Написати в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="pill g" href="#prace"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span></a>
+    </div>
+  </div>
+  <button class="ctl" type="button" id="ctl" aria-label="Pauza / Пауза"><svg class="pa" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12" rx="1"/><rect x="8.6" y="1" width="3.4" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg></button>
+</section>
+
+<!-- 2. Archive of work. To add a work: copy one card, change texts, link and the images in assets/works/ -->
+<section class="arch" id="prace">
+  <div class="bg" aria-hidden="true"><img src="assets/sky/red-clouds.webp" alt="" width="2000" height="1500" loading="lazy"></div>
+  <div class="flowers" data-flowers="arch" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="ttl rv">
+      <h2><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span></h2>
+      <p><span data-lang="sk">Weby, chatbot a tabuľka. Každú si otvoríte a vyskúšate ako zákazník.</span><span data-lang="ua">Сайти, чат-бот і таблиця. Кожну можна відкрити й спробувати як клієнт.</span></p>
     </div>
     <div class="stage" id="stage">
       <canvas aria-hidden="true"></canvas>
-      <img class="fb" data-lang="sk" src="assets/works/zrno-cover.webp" width="1200" height="750" alt="ZRNO — web kaviarne pri mori"><img class="fb" data-lang="ua" src="assets/works/zrno-cover-ua.webp" width="1200" height="750" alt="ZRNO — сайт кав’ярні біля моря">
+      <img class="fb" data-lang="sk" src="assets/works/zrno-cover.webp" width="1200" height="750" alt="ZRNO — web kaviarne pri mori" loading="lazy"><img class="fb" data-lang="ua" src="assets/works/zrno-cover-ua.webp" width="1200" height="750" alt="ZRNO — сайт кав’ярні біля моря" loading="lazy">
       <div class="bar">
         <a class="cap" id="cap" href="demo/zrno/">
-          <span class="w on" data-w="0"><b>ZRNO</b><span data-lang="sk">Web kaviarne pri mori</span><span data-lang="ua">Сайт кав’ярні біля моря</span></span>
-          <span class="w" data-w="1"><b>AMBRA</b><span data-lang="sk">Web salónu krásy</span><span data-lang="ua">Сайт салону краси</span></span>
-          <span class="w" data-w="2"><b>Excel</b><span data-lang="sk">Evidencia salónu</span><span data-lang="ua">Облік салону</span></span>
+          <span class="w on" data-w="0"><b>ZRNO</b><span data-lang="sk">web kaviarne</span><span data-lang="ua">сайт кав’ярні</span></span>
+          <span class="w" data-w="1"><b>AMBRA</b><span data-lang="sk">web salónu</span><span data-lang="ua">сайт салону</span></span>
+          <span class="w" data-w="2"><b>Excel</b><span data-lang="sk">evidencia salónu</span><span data-lang="ua">облік салону</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <div class="dots" role="group" aria-label="Práce / Роботи"><button type="button" aria-label="ZRNO"><i></i></button><button type="button" aria-label="AMBRA"><i></i></button><button type="button" aria-label="Excel"><i></i></button></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 2. Works: an index. To add a work: copy one <li>, change texts, link, data-pv and the images in assets/works/ -->
-<section class="sec red" id="prace">
-  <div class="wrap">
-    <div class="head">
-      <h2><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></h2>
-      <p><span data-lang="sk">Vzorové weby a tabuľka. Každú si môžete otvoriť a vyskúšať ako zákazník.</span><span data-lang="ua">Зразкові сайти й таблиця. Кожну можна відкрити й спробувати як клієнт.</span></p>
-    </div>
-    <ul class="works" id="works">
-      <li><a class="row" data-ua href="demo/zrno/" data-pv="0">
-        <span class="th"><img data-lang="sk" src="assets/works/zrno-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/zrno-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></span>
-        <span class="n">ZRNO</span>
-        <span class="d"><b><span data-lang="sk">Web kaviarne pri mori</span><span data-lang="ua">Сайт кав’ярні біля моря</span></b><span data-lang="sk">Terasa sa večer rozsvieti, nápoje v 3D</span><span data-lang="ua">Тераса ввечері світиться, напої в 3D</span></span>
-        <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    <ul class="cards">
+      <li class="rv"><a class="card" data-ua href="demo/zrno/" style="--r:-2deg">
+        <div class="im"><img data-lang="sk" src="assets/works/zrno-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/zrno-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></div>
+        <h3>ZRNO</h3><p><span data-lang="sk">Kaviareň pri mori. Večer sa terasa rozsvieti, nápoje v 3D.</span><span data-lang="ua">Кав’ярня біля моря. Ввечері тераса світиться, напої в 3D.</span></p>
       </a></li>
-      <li><a class="row" data-ua href="demo/ambra/" data-pv="1">
-        <span class="th"><img data-lang="sk" src="assets/works/ambra-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/ambra-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></span>
-        <span class="n">AMBRA</span>
-        <span class="d"><b><span data-lang="sk">Web salónu krásy</span><span data-lang="ua">Сайт салону краси</span></b><span data-lang="sk">Farbu vlasov si vyskúšate priamo na fotke</span><span data-lang="ua">Колір волосся можна приміряти прямо на фото</span></span>
-        <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <li class="rv"><a class="card" data-ua href="demo/ambra/" style="--r:1.5deg">
+        <div class="im"><img data-lang="sk" src="assets/works/ambra-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/ambra-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></div>
+        <h3>AMBRA</h3><p><span data-lang="sk">Salón krásy. Účes, farbu aj lak si vyskúšate na fotke.</span><span data-lang="ua">Салон краси. Зачіску, колір і лак можна приміряти на фото.</span></p>
       </a></li>
-      <li><a class="row" href="excel/ukazka.html#po" data-pv="2">
-        <span class="th"><img data-lang="sk" src="assets/works/excel-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/excel-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></span>
-        <span class="n">Excel</span>
-        <span class="d"><b><span data-lang="sk">Evidencia salónu, pred a po</span><span data-lang="ua">Облік салону, до і після</span></b><span data-lang="sk">Tržby, klienti a grafy počíta tabuľka sama</span><span data-lang="ua">Виручку, клієнтів і графіки таблиця рахує сама</span></span>
-        <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <li class="rv"><a class="card" href="excel/ukazka.html#po" style="--r:-1deg">
+        <div class="im"><img data-lang="sk" src="assets/works/excel-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/excel-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></div>
+        <h3>Excel</h3><p><span data-lang="sk">Evidencia salónu. Tržby, klienti a grafy sa počítajú samy.</span><span data-lang="ua">Облік салону. Виручка, клієнти й графіки рахуються самі.</span></p>
       </a></li>
-      <li><a class="row slot" href="#kontakt">
-        <span class="th" aria-hidden="true">+</span>
-        <span class="n"><span data-lang="sk">Vaša firma</span><span data-lang="ua">Ваш бізнес</span></span>
-        <span class="d"><b><span data-lang="sk">Ďalšie miesto je voľné</span><span data-lang="ua">Наступне місце вільне</span></b><span data-lang="sk">Ukážku pre vás urobím zadarmo</span><span data-lang="ua">Приклад для вас зроблю безкоштовно</span></span>
-        <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <li class="rv"><a class="card slot" href="#kontakt" style="--r:2deg">
+        <div class="im"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#flower"/></svg></div>
+        <h3><span data-lang="sk">Vaša firma</span><span data-lang="ua">Ваш бізнес</span></h3><p><span data-lang="sk">Ďalšie miesto je voľné. Ukážku urobím zadarmo.</span><span data-lang="ua">Наступне місце вільне. Приклад зроблю безкоштовно.</span></p>
       </a></li>
     </ul>
   </div>
-  <div class="pv" id="pv" aria-hidden="true">
-    <img data-i="0" data-lang="sk" src="assets/works/zrno-cover.webp" alt="" width="1200" height="750" loading="lazy">
-    <img data-i="0" data-lang="ua" src="assets/works/zrno-cover-ua.webp" alt="" width="1200" height="750" loading="lazy">
-    <img data-i="1" data-lang="sk" src="assets/works/ambra-cover.webp" alt="" width="1200" height="750" loading="lazy">
-    <img data-i="1" data-lang="ua" src="assets/works/ambra-cover-ua.webp" alt="" width="1200" height="750" loading="lazy">
-    <img data-i="2" data-lang="sk" src="assets/works/excel-cover.webp" alt="" width="1200" height="750" loading="lazy">
-    <img data-i="2" data-lang="ua" src="assets/works/excel-cover-ua.webp" alt="" width="1200" height="750" loading="lazy">
-  </div>
 </section>
 
-<!-- 3. Who and how -->
-<section class="sec about" id="ako">
+<!-- 3. How, prices, questions -->
+<section class="paper" id="ako">
   <div class="wrap">
-    <div class="head"><h2><span data-lang="sk">Ako pracujem</span><span data-lang="ua">Як я працюю</span></h2></div>
-    <div class="grid">
-      <p class="me"><strong>Max</strong><span data-lang="sk">Weby, chatboty a tabuľky. Píšem po slovensky aj po ukrajinsky.</span><span data-lang="ua">Сайти, чат-боти й таблиці. Пишу словацькою та українською.</span></p>
-      <p class="say"><span data-lang="sk">Najprv urobím <em>zadarmo ukážku</em> pre vašu firmu, aby ste videli výsledok skôr, než zaplatíte. Ak sa vám páči, dokončím ju. Píšete priamo mne, nie manažérovi.</span><span data-lang="ua">Спочатку я <em>безкоштовно роблю приклад</em> для вашого бізнесу, щоб ви побачили результат ще до оплати. Якщо сподобається, доводжу до кінця. Ви пишете напряму мені, а не менеджеру.</span></p>
-      <ul class="facts">
-        <li><b><span data-lang="sk">1–7 dní</span><span data-lang="ua">1–7 днів</span></b><span data-lang="sk">Tabuľka 1–3 dni, web a chatbot 3–7 dní.</span><span data-lang="ua">Таблиця 1–3 дні, сайт і чат-бот 3–7 днів.</span></li>
-        <li><b><span data-lang="sk">Záloha 30–50 %</span><span data-lang="ua">Аванс 30–50 %</span></b><span data-lang="sk">Zvyšok platíte až po odovzdaní.</span><span data-lang="ua">Решту ви платите лише після здачі.</span></li>
-        <li><b><span data-lang="sk">2 kolá úprav</span><span data-lang="ua">2 раунди правок</span></b><span data-lang="sk">Sú v cene, bez príplatku.</span><span data-lang="ua">Входять у ціну, без доплати.</span></li>
-      </ul>
+    <div class="how rv">
+      <h2 class="h2"><span data-lang="sk">Ako pracujem</span><span data-lang="ua">Як я працюю</span></h2>
+      <p class="say"><span data-lang="sk">Najprv urobím <em>ukážku zadarmo</em>, aby ste videli výsledok skôr, než zaplatíte. Píšete priamo mne, po slovensky aj po ukrajinsky.</span><span data-lang="ua">Спочатку роблю <em>приклад безкоштовно</em>, щоб ви побачили результат ще до оплати. Пишете напряму мені, словацькою чи українською.</span></p>
     </div>
-  </div>
-</section>
+    <ul class="facts">
+      <li class="rv"><b><span data-lang="sk">1–7 dní</span><span data-lang="ua">1–7 днів</span></b><span data-lang="sk">Tabuľka 1–3 dni, web a chatbot 3–7 dní.</span><span data-lang="ua">Таблиця 1–3 дні, сайт і чат-бот 3–7 днів.</span></li>
+      <li class="rv"><b><span data-lang="sk">Záloha 30–50 %</span><span data-lang="ua">Аванс 30–50 %</span></b><span data-lang="sk">Zvyšok platíte až po odovzdaní.</span><span data-lang="ua">Решту платите лише після здачі.</span></li>
+      <li class="rv"><b><span data-lang="sk">2 kolá úprav</span><span data-lang="ua">2 раунди правок</span></b><span data-lang="sk">Sú v cene, bez príplatku.</span><span data-lang="ua">Входять у ціну, без доплати.</span></li>
+    </ul>
 
-<!-- 4. Prices -->
-<section class="sec" id="cennik">
-  <div class="wrap">
-    <div class="head">
-      <h2><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></h2>
-      <p><span data-lang="sk">Prvých 5 klientov platí polovicu</span><span data-lang="ua">Перші 5 клієнтів платять половину</span></p>
+    <div class="prices-h rv" id="cennik">
+      <h2 class="h2"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></h2>
+      <span class="tag"><svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#flower"/></svg><span data-lang="sk">Prvých 5 klientov platí polovicu</span><span data-lang="ua">Перші 5 клієнтів платять половину</span></span>
     </div>
     <ul class="prices">
-      <li class="pr"><h3><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span></h3><p><span data-lang="sk">Jedna stránka so službami, cenníkom, kontaktom, mapou a rezerváciou. Dobre funguje na mobile.</span><span data-lang="ua">Одна сторінка з послугами, цінами, контактами, мапою й записом. Зручна з телефона.</span></p><div class="p"><span data-lang="sk"><s>350 €</s><strong>od 175 €</strong></span><span data-lang="ua"><s>6 000 грн</s><strong>від 3 000 грн</strong></span></div></li>
-      <li class="pr"><h3><span data-lang="sk">Chatbot na rezervácie</span><span data-lang="ua">Чат-бот для запису</span></h3><p><span data-lang="sk">V Telegrame alebo na webe. Prijíma rezervácie aj v noci a odpovedá na ceny, adresu a otváracie hodiny.</span><span data-lang="ua">У Telegram або на сайті. Приймає записи навіть уночі й відповідає про ціни, адресу та години роботи.</span></p><div class="p"><span data-lang="sk"><s>300 €</s><strong>od 150 €</strong></span><span data-lang="ua"><s>5 000 грн</s><strong>від 2 500 грн</strong></span></div></li>
-      <li class="pr"><h3><span data-lang="sk">Excel alebo Google tabuľka</span><span data-lang="ua">Таблиця Excel або Google</span></h3><p><span data-lang="sk">Klienti, rezervácie, sklad a tržby na jednom mieste. Súčty a grafy sa počítajú samy.</span><span data-lang="ua">Клієнти, записи, склад і виручка в одному місці. Суми й графіки рахуються самі.</span></p><div class="p"><span data-lang="sk"><s>120 €</s><strong>od 60 €</strong></span><span data-lang="ua"><s>2 000 грн</s><strong>від 1 000 грн</strong></span></div></li>
-      <li class="pr"><h3><span data-lang="sk">Poriadok vo vašej tabuľke</span><span data-lang="ua">Порядок у вашій таблиці</span></h3><p><span data-lang="sk">Z chaotického súboru urobím prehľadnú evidenciu.</span><span data-lang="ua">З безладного файлу зроблю зручний облік.</span></p><div class="p"><span data-lang="sk"><s>60 €</s><strong>od 30 €</strong></span><span data-lang="ua"><s>1 000 грн</s><strong>від 500 грн</strong></span></div></li>
-      <li class="pr"><h3><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span></h3><p><span data-lang="sk">Zmeny cien a textov, hosting webu. Prvý mesiac zadarmo.</span><span data-lang="ua">Зміна цін і текстів, хостинг сайту. Перший місяць безкоштовно.</span></p><div class="p"><span data-lang="sk"><strong>15 € / mes.</strong></span><span data-lang="ua"><strong>400 грн / міс.</strong></span></div></li>
+      <li class="pr rv"><h3><span data-lang="sk">Webová vizitka</span><span data-lang="ua">Сайт-візитка</span></h3><p><span data-lang="sk">Služby, cenník, kontakt, mapa a rezervácia. Dobre funguje na mobile.</span><span data-lang="ua">Послуги, ціни, контакти, мапа й запис. Зручний з телефона.</span></p><div class="p"><span data-lang="sk"><s>350 €</s><strong>od 175 €</strong></span><span data-lang="ua"><s>6 000 грн</s><strong>від 3 000 грн</strong></span></div></li>
+      <li class="pr rv"><h3><span data-lang="sk">Chatbot na rezervácie</span><span data-lang="ua">Чат-бот для запису</span></h3><p><span data-lang="sk">V Telegrame alebo na webe. Prijíma rezervácie aj v noci.</span><span data-lang="ua">У Telegram або на сайті. Приймає записи навіть уночі.</span></p><div class="p"><span data-lang="sk"><s>300 €</s><strong>od 150 €</strong></span><span data-lang="ua"><s>5 000 грн</s><strong>від 2 500 грн</strong></span></div></li>
+      <li class="pr rv"><h3><span data-lang="sk">Excel alebo Google tabuľka</span><span data-lang="ua">Таблиця Excel або Google</span></h3><p><span data-lang="sk">Klienti, rezervácie, sklad a tržby na jednom mieste.</span><span data-lang="ua">Клієнти, записи, склад і виручка в одному місці.</span></p><div class="p"><span data-lang="sk"><s>120 €</s><strong>od 60 €</strong></span><span data-lang="ua"><s>2 000 грн</s><strong>від 1 000 грн</strong></span></div></li>
+      <li class="pr rv"><h3><span data-lang="sk">Poriadok v tabuľke</span><span data-lang="ua">Порядок у таблиці</span></h3><p><span data-lang="sk">Z chaotického súboru urobím prehľadnú evidenciu.</span><span data-lang="ua">З безладного файлу зроблю зручний облік.</span></p><div class="p"><span data-lang="sk"><s>60 €</s><strong>od 30 €</strong></span><span data-lang="ua"><s>1 000 грн</s><strong>від 500 грн</strong></span></div></li>
+      <li class="pr rv"><h3><span data-lang="sk">Podpora</span><span data-lang="ua">Підтримка</span></h3><p><span data-lang="sk">Zmeny cien a textov, hosting webu. Prvý mesiac zadarmo.</span><span data-lang="ua">Зміна цін і текстів, хостинг сайту. Перший місяць безкоштовно.</span></p><div class="p"><span data-lang="sk"><strong>15 € / mes.</strong></span><span data-lang="ua"><strong>400 грн / міс.</strong></span></div></li>
     </ul>
-    <p class="note"><span data-lang="sk">Presnú cenu poviem po krátkom rozhovore. <b>Ukážka pre vašu firmu je zadarmo</b> a k ničomu vás nezaväzuje.</span><span data-lang="ua">Точну ціну назву після короткої розмови. <b>Приклад для вашого бізнесу безкоштовний</b> і ні до чого не зобов’язує.</span></p>
-  </div>
-</section>
+    <p class="note rv"><span data-lang="sk">Presnú cenu poviem po krátkom rozhovore. <b>Ukážka pre vašu firmu je zadarmo</b> a k ničomu nezaväzuje.</span><span data-lang="ua">Точну ціну назву після короткої розмови. <b>Приклад для вашого бізнесу безкоштовний</b> і ні до чого не зобов’язує.</span></p>
 
-<!-- 5. Questions -->
-<section class="sec" id="otazky">
-  <div class="wrap">
-    <div class="head"><h2><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></h2></div>
+    <h2 class="h2 qa-h rv" id="otazky"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></h2>
     <dl class="qa">
-      <div><dt><span data-lang="sk">Musím sa vyznať v technike?</span><span data-lang="ua">Мені треба розумітися на техніці?</span></dt><dd><span data-lang="sk">Nie. Všetko nastavím a ukážem vám, ako to používať. Stačí vám mobil alebo počítač.</span><span data-lang="ua">Ні. Я все налаштую й покажу, як цим користуватися. Вам потрібен лише телефон або комп’ютер.</span></dd></div>
-      <div><dt><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">А якщо результат не сподобається?</span></dt><dd><span data-lang="sk">Ukážku vidíte skôr, než zaplatíte. Dve kolá úprav sú v cene a doplatok platíte až po odovzdaní.</span><span data-lang="ua">Приклад ви бачите ще до оплати. Два раунди правок входять у ціну, а решту ви оплачуєте лише після здачі.</span></dd></div>
-      <div><dt><span data-lang="sk">Kto bude neskôr meniť ceny a texty?</span><span data-lang="ua">Хто потім змінюватиме ціни й тексти?</span></dt><dd><span data-lang="sk">Môžem ja v rámci podpory za 15 € mesačne, prvý mesiac je zadarmo.</span><span data-lang="ua">Можу я в межах підтримки за 400 грн на місяць, перший місяць безкоштовно.</span></dd></div>
-      <div><dt><span data-lang="sk">Ako začať?</span><span data-lang="ua">Як почати?</span></dt><dd><span data-lang="sk">Napíšte mi do Telegramu a v krátkosti mi povedzte o svojej firme. Odpoviem do 24 hodín.</span><span data-lang="ua">Напишіть мені в Telegram і коротко розкажіть про свій бізнес. Відповім протягом доби.</span></dd></div>
+      <div class="rv"><dt><span data-lang="sk">Musím sa vyznať v technike?</span><span data-lang="ua">Мені треба розумітися на техніці?</span></dt><dd><span data-lang="sk">Nie. Všetko nastavím a ukážem, ako to používať.</span><span data-lang="ua">Ні. Я все налаштую й покажу, як цим користуватися.</span></dd></div>
+      <div class="rv"><dt><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">А якщо результат не сподобається?</span></dt><dd><span data-lang="sk">Ukážku vidíte skôr, než zaplatíte. Dve kolá úprav sú v cene.</span><span data-lang="ua">Приклад ви бачите ще до оплати. Два раунди правок входять у ціну.</span></dd></div>
+      <div class="rv"><dt><span data-lang="sk">Kto bude meniť ceny a texty?</span><span data-lang="ua">Хто змінюватиме ціни й тексти?</span></dt><dd><span data-lang="sk">Ja, v rámci podpory za 15 € mesačne. Prvý mesiac zadarmo.</span><span data-lang="ua">Я, у межах підтримки за 400 грн на місяць. Перший місяць безкоштовно.</span></dd></div>
+      <div class="rv"><dt><span data-lang="sk">Ako začať?</span><span data-lang="ua">Як почати?</span></dt><dd><span data-lang="sk">Napíšte mi do Telegramu pár slov o firme. Odpoviem do 24 hodín.</span><span data-lang="ua">Напишіть мені в Telegram кілька слів про бізнес. Відповім протягом доби.</span></dd></div>
     </dl>
   </div>
 </section>
 
-<!-- 6. Contact -->
+<!-- 4. Contact -->
 <section class="contact" id="kontakt">
-  <div class="wrap">
+  <div class="bg" aria-hidden="true"><img src="assets/sky/sunset.webp" alt="" width="2000" height="1563" loading="lazy"></div>
+  <div class="flowers" data-flowers="end" aria-hidden="true"></div>
+  <div class="wrap in rv">
     <h2><span data-lang="sk">Napíšte mi</span><span data-lang="ua">Напишіть мені</span></h2>
-    <p class="sub"><span data-lang="sk">Povedzte mi, čo robí vaša firma, a do 24 hodín sa ozvem s návrhom.</span><span data-lang="ua">Розкажіть, чим займається ваш бізнес, і протягом доби я відповім з пропозицією.</span></p>
-    <div class="ways">
-      <a class="way" href="https://t.me/WhyIsta"><small>Telegram</small><span class="ul">@WhyIsta</span></a>
-      <!-- E-mail: <a class="way" href="mailto:EMAIL_HERE"><small>E-mail</small><span class="ul">EMAIL_HERE</span></a> -->
+    <p class="sub"><span data-lang="sk">Povedzte, čo robí vaša firma. Do 24 hodín sa ozvem s návrhom.</span><span data-lang="ua">Розкажіть, чим займається ваш бізнес. Протягом доби відповім з пропозицією.</span></p>
+    <div class="acts">
+      <a class="pill w" href="https://t.me/WhyIsta">Telegram · @WhyIsta<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <!-- E-mail: <a class="pill g" href="mailto:EMAIL_HERE">EMAIL_HERE</a> -->
     </div>
   </div>
   <div class="wrap">
     <footer>
-      <span>© 2026 Max · <span data-lang="sk">Ukážky sú vzorové weby, údaje v nich sú vymyslené.</span><span data-lang="ua">Роботи є зразками, дані в них вигадані.</span></span>
-      <a class="ul" href="#main"><span data-lang="sk">Hore</span><span data-lang="ua">Нагору</span></a>
+      <span>© 2026 Max · <span data-lang="sk">Ukážky sú vzorové weby, údaje v nich sú vymyslené. Fotografie oblohy: Unsplash.</span><span data-lang="ua">Роботи є зразками, дані в них вигадані. Фото неба: Unsplash.</span></span>
+      <a href="#main"><span data-lang="sk">Hore ↑</span><span data-lang="ua">Нагору ↑</span></a>
     </footer>
   </div>
 </section>
@@ -395,7 +359,7 @@ footer a:hover{color:var(--ink)}
 
 <script>
 (function(){
-  var d=document.documentElement,b=document.body;
+  var d=document.documentElement,b=document.body,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   d.classList.add('js');
   var TITLE={sk:'Max — weby, chatboty a tabuľky pre malé firmy',ua:'Макс — сайти, чат-боти й таблиці для малого бізнесу'};
   function setLang(l,first){
@@ -410,37 +374,32 @@ footer a:hover{color:var(--ink)}
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(location.hash==='#ua'?'ua':(saved==='ua'?'ua':'sk'),true);
 
-  // stars over the sky
-  (function(){var box=document.getElementById('stars');if(!box)return;var P=[[4,40,20],[12,78,14],[30,58,12],[46,88,18],[55,50,26],[70,6,16],[85,49,32],[88,64,16],[94,14,14],[96,84,22],[40,80,12],[62,95,11]];
-    P.forEach(function(p,i){var n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','-12 -12 24 24');
-      n.innerHTML='<g fill="currentColor"><ellipse rx="3.6" ry="6.4" cy="-5.2"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(60)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(120)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(180)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(240)"/><ellipse rx="3.6" ry="6.4" cy="-5.2" transform="rotate(300)"/></g>';
-      n.style.left=p[0]+'%';n.style.top=p[1]+'%';n.style.setProperty('--z',p[2]+'px');n.style.setProperty('--d',(18+i*3)+'s');n.style.animationDelay=(-i*2.3)+'s,'+(-i*.9)+'s';box.appendChild(n)})})();
+  // white flowers: [left %, top %, size px]
+  var SETS={
+    hero:[[8,18,22],[16,64,14],[24,30,10],[31,84,26],[44,12,12],[62,16,18],[70,74,12],[78,30,34],[87,58,16],[92,16,12],[95,82,22],[6,88,12],[54,90,10]],
+    arch:[[5,8,18],[93,12,24],[4,52,12],[96,48,14],[10,92,20],[90,90,12]],
+    end:[[10,30,20],[22,70,12],[78,26,28],[88,66,14],[50,14,12],[64,82,18]]
+  };
+  document.querySelectorAll('[data-flowers]').forEach(function(box){(SETS[box.dataset.flowers]||[]).forEach(function(p,i){
+    var n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','-12 -12 24 24');n.setAttribute('class','fl');
+    n.innerHTML='<use href="#flower"/>';n.style.left=p[0]+'%';n.style.top=p[1]+'%';n.style.setProperty('--z',p[2]+'px');n.style.setProperty('--d',(20+i*3)+'s');n.style.animationDelay=(-i*2.7)+'s,'+(-i*1.1)+'s';box.appendChild(n)})});
 
-  // hero enters once
-  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in');setTimeout(function(){d.classList.add('done')},2200)})});
+  // pause button for all motion in the sky
+  var ctl=document.getElementById('ctl');ctl.addEventListener('click',function(){var p=d.classList.toggle('paused');ctl.setAttribute('aria-pressed',String(p))});
+  if(RM)ctl.hidden=true;
 
-  // header gets a ground once the page moves
-  var top=document.getElementById('top');
-  function onScroll(){top.classList.toggle('solid',scrollY>40)}
+  // the name comes out of the clouds once
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in')})});
+
+  // header: glass over the sky, paper over the cream part
+  var top=document.getElementById('top'),paper=document.getElementById('ako');
+  function onScroll(){var r=paper.getBoundingClientRect();top.classList.toggle('light',r.top<70&&r.bottom>70)}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // works: the preview follows the pointer with a little lag
-  var pv=document.getElementById('pv'),imgs=pv.querySelectorAll('img'),list=document.getElementById('works');
-  if(!matchMedia('(hover:hover) and (min-width:901px)').matches)return;
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var x=0,y=0,tx=0,ty=0,raf=0,on=false;
-  function loop(){x+=(tx-x)*(RM?1:.16);y+=(ty-y)*(RM?1:.16);var lim=list.querySelector('.d').getBoundingClientRect().left-pv.offsetWidth-24;pv.style.transform='translate('+Math.min(x+28,lim)+'px,'+(y-pv.offsetHeight/2)+'px)';if(on||Math.abs(tx-x)>.5)raf=requestAnimationFrame(loop);else raf=0}
-  list.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
-  list.querySelectorAll('.row').forEach(function(r){
-    r.addEventListener('pointerenter',function(e){
-      var i=r.dataset.pv;
-      if(i==null){pv.classList.remove('on');on=false;return}
-      if(!on){x=tx=e.clientX;y=ty=e.clientY}
-      imgs.forEach(function(im){im.classList.toggle('on',im.dataset.i===i)});
-      pv.classList.add('on');on=true;if(!raf)raf=requestAnimationFrame(loop);
-    });
-  });
-  list.addEventListener('pointerleave',function(){pv.classList.remove('on');on=false});
+  // reveal on scroll
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});rv.forEach(function(x){io.observe(x)})}
+  else rv.forEach(function(x){x.classList.add('on')});
 })();
 </script>
 <script type="module" src="assets/hero3d.min.js"></script>
