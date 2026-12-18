@@ -218,9 +218,9 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
     <div class="phones">
-      <a class="ph" href="demo/zrno/" style="--i:0"><img src="assets/works/zrno-phone.webp" width="540" height="1169" alt="ZRNO — web kaviarne pri mori, mobil" fetchpriority="high"></a>
-      <a class="ph" href="demo/ozero/" style="--i:1"><img src="assets/works/ozero-phone.webp" width="540" height="1169" alt="OZERO — web salónu krásy, mobil"></a>
-      <a class="ph" href="excel/ukazka.html#po" style="--i:2"><img src="assets/works/excel-phone.webp" width="540" height="1169" alt="Excel — prehľad tržieb salónu, mobil"></a>
+      <a class="ph" data-ua href="demo/zrno/" style="--i:0"><img data-lang="sk" src="assets/works/zrno-phone.webp" width="540" height="1169" alt="ZRNO — web kaviarne pri mori, mobil" fetchpriority="high"><img data-lang="ua" src="assets/works/zrno-phone-ua.webp" width="540" height="1169" alt="ZRNO — сайт кав’ярні біля моря, телефон"></a>
+      <a class="ph" href="demo/ozero/" style="--i:1"><img src="assets/works/ozero-phone.webp" width="540" height="1169" alt="OZERO — web salónu krásy / сайт салону краси"></a>
+      <a class="ph" href="excel/ukazka.html#po" style="--i:2"><img data-lang="sk" src="assets/works/excel-phone.webp" width="540" height="1169" alt="Excel — prehľad tržieb salónu, mobil"><img data-lang="ua" src="assets/works/excel-phone-ua.webp" width="540" height="1169" alt="Excel — огляд виручки салону, телефон"></a>
     </div>
   </div>
 </section>
@@ -233,8 +233,8 @@ footer a:hover{color:var(--ink)}
       <p><span data-lang="sk">Vzorové weby a tabuľka. Každú si môžete otvoriť a vyskúšať ako zákazník.</span><span data-lang="ua">Зразкові сайти й таблиця. Кожну можна відкрити й спробувати як клієнт.</span></p>
     </div>
     <ul class="works" id="works">
-      <li><a class="row" href="demo/zrno/" data-pv="0">
-        <span class="th"><img src="assets/works/zrno-cover.webp" width="1200" height="750" alt="" loading="lazy"></span>
+      <li><a class="row" data-ua href="demo/zrno/" data-pv="0">
+        <span class="th"><img data-lang="sk" src="assets/works/zrno-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/zrno-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></span>
         <span class="n">ZRNO</span>
         <span class="d"><b><span data-lang="sk">Web kaviarne pri mori</span><span data-lang="ua">Сайт кав’ярні біля моря</span></b><span data-lang="sk">Terasa sa večer rozsvieti, nápoje v 3D</span><span data-lang="ua">Тераса ввечері світиться, напої в 3D</span></span>
         <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -246,7 +246,7 @@ footer a:hover{color:var(--ink)}
         <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a></li>
       <li><a class="row" href="excel/ukazka.html#po" data-pv="2">
-        <span class="th"><img src="assets/works/excel-cover.webp" width="1200" height="750" alt="" loading="lazy"></span>
+        <span class="th"><img data-lang="sk" src="assets/works/excel-cover.webp" width="1200" height="750" alt="" loading="lazy"><img data-lang="ua" src="assets/works/excel-cover-ua.webp" width="1200" height="750" alt="" loading="lazy"></span>
         <span class="n">Excel</span>
         <span class="d"><b><span data-lang="sk">Evidencia salónu, pred a po</span><span data-lang="ua">Облік салону, до і після</span></b><span data-lang="sk">Tržby, klienti a grafy počíta tabuľka sama</span><span data-lang="ua">Виручку, клієнтів і графіки таблиця рахує сама</span></span>
         <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -260,9 +260,11 @@ footer a:hover{color:var(--ink)}
     </ul>
   </div>
   <div class="pv" id="pv" aria-hidden="true">
-    <img src="assets/works/zrno-cover.webp" alt="" width="1200" height="750" loading="lazy">
-    <img src="assets/works/ozero-cover.webp" alt="" width="1200" height="750" loading="lazy">
-    <img src="assets/works/excel-cover.webp" alt="" width="1200" height="750" loading="lazy">
+    <img data-i="0" data-lang="sk" src="assets/works/zrno-cover.webp" alt="" width="1200" height="750" loading="lazy">
+    <img data-i="0" data-lang="ua" src="assets/works/zrno-cover-ua.webp" alt="" width="1200" height="750" loading="lazy">
+    <img data-i="1" src="assets/works/ozero-cover.webp" alt="" width="1200" height="750" loading="lazy">
+    <img data-i="2" data-lang="sk" src="assets/works/excel-cover.webp" alt="" width="1200" height="750" loading="lazy">
+    <img data-i="2" data-lang="ua" src="assets/works/excel-cover-ua.webp" alt="" width="1200" height="750" loading="lazy">
   </div>
 </section>
 
@@ -341,7 +343,8 @@ footer a:hover{color:var(--ink)}
     b.className=l;document.title=TITLE[l];d.lang=l==='ua'?'uk':'sk';
     document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});
     try{localStorage.setItem('lang',l)}catch(e){}
-    if(!first&&history.replaceState)history.replaceState(null,'',l==='ua'?'#ua':location.pathname+location.search);
+    document.querySelectorAll('[data-ua]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/#ua$/,'')+(l==='ua'?'#ua':''))});
+    if(!first&&history.replaceState)try{history.replaceState(null,'',l==='ua'?'#ua':location.pathname+location.search)}catch(e){}
   }
   document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){setLang(x.dataset.set)}});
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
@@ -367,7 +370,7 @@ footer a:hover{color:var(--ink)}
       var i=r.dataset.pv;
       if(i==null){pv.classList.remove('on');on=false;return}
       if(!on){x=tx=e.clientX;y=ty=e.clientY}
-      imgs.forEach(function(im,k){im.classList.toggle('on',String(k)===i)});
+      imgs.forEach(function(im){im.classList.toggle('on',im.dataset.i===i)});
       pv.classList.add('on');on=true;if(!raf)raf=requestAnimationFrame(loop);
     });
   });
