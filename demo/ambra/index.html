@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMBRA — salón krásy (ukážka)</title>
+<meta name="description" content="AMBRA: vlasy, farbenie, nechty a starostlivosť. Vyskúšajte si odtieň priamo na stránke. Ukážkový web, salón je vymyslený.">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316120e'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' font-style='italic' text-anchor='middle' fill='%23e3b47c'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{
+  --bg:#f3eee6;--paper:#ebe4d9;--ink:#16120e;--mute:#6c6257;--line:rgba(22,18,14,.14);
+  --amber:#a8652e;--night:#15110e;--cream:#f3eee6;
+  --serif:"Playfair Display",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif;
+  --pad:clamp(20px,4vw,56px);--max:1360px;--demo:34px;--nav:72px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* demo bar */
+.demo{height:var(--demo);display:flex;align-items:center;justify-content:center;gap:.5em;background:var(--ink);color:#cfc5b8;font-size:13px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.demo a{color:#f3eee6;text-underline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 var(--pad);background:rgba(243,238,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.stuck{border-bottom-color:var(--line)}
+.logo{font:500 22px/1 var(--serif);letter-spacing:.28em;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:28px}
+.links a{text-decoration:none;font-size:15px;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;font-size:13px}
+.lang button{padding:6px 8px;color:var(--mute);border-radius:4px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:500;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#2b241d}
+.btn:active{transform:scale(.97)}
+.btn.sm{height:40px;padding:0 18px;font-size:14px}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.lnk{font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"copy photo" "pick photo";column-gap:clamp(32px,6vw,96px);align-items:end;padding-top:clamp(28px,5vh,56px);padding-bottom:clamp(40px,7vh,80px)}
+.copy{grid-area:copy;align-self:center;padding-bottom:24px}
+.eyebrow{font-size:14px;color:var(--mute);letter-spacing:.02em;margin-bottom:28px}
+h1{font:400 clamp(46px,6.4vw,104px)/.98 var(--serif);letter-spacing:-.02em}
+h1 i{font-style:italic;color:var(--amber)}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:block}
+.lead{max-width:30em;font-size:18px;color:var(--mute);margin-top:28px}
+.ctas{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
+.photo{grid-area:photo;position:relative;width:min(40vw,calc((100svh - var(--demo) - var(--nav) - 70px)*.6667),600px);aspect-ratio:2/3;overflow:hidden;background:#d9cfc2;border-radius:2px}
+.photo img,.photo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo canvas{opacity:0;transition:opacity .5s}
+.photo.gl canvas{opacity:1}
+.photo .tag{position:absolute;left:16px;bottom:16px;background:rgba(243,238,230,.92);border-radius:999px;padding:8px 14px;font-size:13px;display:flex;gap:8px;align-items:center;transition:opacity .3s}
+.photo .tag b{font-weight:600}
+.pick{grid-area:pick;border-top:1px solid var(--line);padding-top:22px}
+.pick h2{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.sw{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;position:relative;transition:transform .2s var(--ease)}
+.sw button::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw button::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink);opacity:0;transform:scale(.85);transition:opacity .25s,transform .3s var(--ease)}
+.sw button[aria-pressed=true]::after{opacity:1;transform:none}
+.sw button:hover{transform:translateY(-2px)}
+.sw button:active{transform:scale(.94)}
+.shade{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;min-height:56px}
+.shade .nm{font:italic 400 26px/1.1 var(--serif)}
+.shade .ds{color:var(--mute);font-size:15px}
+.shade .go{margin-left:auto;font-size:15px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+.js h1 .ln>span{transform:translateY(105%);transition:transform 1s var(--ease)}
+.js .in h1 .ln>span{transform:none}
+.js h1 .ln:nth-child(2)>span{transition-delay:.08s}
+.js .hero .photo{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease) .15s}
+.js .in .photo{clip-path:inset(0 0 0 0)}
+.js .hero .eyebrow,.js .hero .lead,.js .hero .ctas,.js .hero .pick{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .in .eyebrow{opacity:1;transform:none}
+.js .in .lead{opacity:1;transform:none;transition-delay:.25s}
+.js .in .ctas{opacity:1;transform:none;transition-delay:.35s}
+.js .in .pick{opacity:1;transform:none;transition-delay:.5s}
+
+/* section heads */
+section{scroll-margin-top:calc(var(--nav) + 8px)}
+.sec{padding:clamp(72px,11vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
+h2.big{font:400 clamp(38px,5vw,72px)/1.02 var(--serif);letter-spacing:-.015em}
+h2.big i{font-style:italic}
+.head p{max-width:26em;color:var(--mute)}
+
+/* services */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;padding:12px 18px 14px;font-size:16px;color:var(--mute);transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs button[aria-selected=true]::after{transform:none}
+.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pics{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper);border-radius:2px}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.pics img.on{opacity:1;transform:none}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{padding-top:4px}
+.list .n{font-size:19px;font-weight:500}
+.list .d{grid-column:1;color:var(--mute);font-size:15px}
+.list .t{color:var(--mute);font-size:15px;white-space:nowrap;grid-row:1;grid-column:2}
+.list .p{font:400 22px/1 var(--serif);white-space:nowrap;grid-row:1;grid-column:3;font-variant-numeric:lining-nums tabular-nums;text-align:right;min-width:4.5em}
+.list.swap li{animation:rowin .5s var(--ease) both}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
+.note{margin-top:22px;color:var(--mute);font-size:14px}
+
+/* ritual */
+.ritual{position:relative;background:var(--night);color:var(--cream);overflow:hidden}
+.ritual .bg{position:absolute;inset:0}
+.ritual .bg img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.ritual .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,14,.92) 0%,rgba(21,17,14,.7) 38%,rgba(21,17,14,.08) 72%)}
+.ritual .wrap{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:clamp(56px,8vw,110px)}
+.ritual h2{max-width:11em}
+.ritual h2 i{color:#e3b47c}
+.rlist{list-style:none;max-width:30em;margin-top:40px}
+.rlist li{padding:16px 0;border-top:1px solid rgba(243,238,230,.18);color:#d6ccbf;font-size:17px}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px)}
+.book .side p{color:var(--mute);margin-top:20px;max-width:22em}
+.step{padding:26px 0;border-top:1px solid var(--line)}
+.step h3{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through;border-color:var(--line)}
+.chip small{display:block;font-size:12px;opacity:.7;line-height:1.2}
+.days .chip{min-width:64px;text-align:center;line-height:1.25}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.field input{width:100%;height:50px;border:1px solid var(--line);background:#fbf8f3;border-radius:6px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .2s}
+.field input:focus{outline:none;border-color:var(--ink)}
+.field .err{color:#9b3a1e;font-size:13px;margin-top:6px;min-height:1.2em}
+.field.bad input{border-color:#9b3a1e}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line)}
+.sum p{color:var(--mute);font-size:15px}
+.sum p b{color:var(--ink);font-weight:500}
+.done{display:none;padding:32px;border-radius:4px;background:var(--paper)}
+.done h3{font:italic 400 32px/1.1 var(--serif);margin-bottom:12px}
+.done p{color:var(--mute)}
+.booked .form{display:none}
+.booked .done{display:block;animation:rowin .6s var(--ease) both}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);border-top:1px solid var(--line);padding-top:36px}
+.visit h3{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:14px}
+.visit p,.visit dd{font-size:17px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+.hours dt{color:var(--mute)}
+.now{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.now::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9ad9f}
+.now.open::before{background:#5e8a4f}
+
+footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
+.word{font:400 clamp(72px,24.5vw,360px)/.8 var(--serif);letter-spacing:.06em;color:var(--ink);margin-bottom:40px;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:960px){
+  .links{display:none}
+  .hero{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "pick";padding-top:24px}
+  .copy{padding-bottom:28px}
+  .photo{width:100%;aspect-ratio:4/5}
+  .pick{border-top:0;padding-top:22px}
+  .svc,.book{grid-template-columns:1fr}
+  .pics{aspect-ratio:3/2}
+  .visit{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  :root{--nav:60px}
+  .nav{gap:14px}
+  .nav .btn{display:none}
+  .lead{font-size:17px}
+  .eyebrow{margin-bottom:20px}
+  .ctas{gap:20px}
+  .shade{min-height:84px}
+  .shade .go{margin-left:0;flex-basis:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 calc(var(--pad) - 12px)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{white-space:nowrap;padding:12px 12px 14px}
+  .tabs button::after{left:12px;right:12px}
+  .list li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+  .list .t{grid-row:2;grid-column:1}
+  .list .d{grid-row:3}
+  .list .p{grid-column:2;grid-row:1}
+  .ritual .bg::after{background:linear-gradient(0deg,rgba(21,17,14,.95) 0%,rgba(21,17,14,.75) 55%,rgba(21,17,14,.15) 100%)}
+  .ritual .bg img{object-position:62% 50%}
+  .fields{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .btn{width:100%;justify-content:center;height:52px;box-shadow:0 10px 30px rgba(22,18,14,.25)}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="sk">
+<script>(function(){var l=null;try{l=localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}document.documentElement.classList.add('js')})()</script>
+
+<div class="demo"><span data-lang="sk">Ukážka: fiktívny salón.</span><span data-lang="ua">Приклад: вигаданий салон.</span> <a href="../../#prace"><span data-lang="sk">Web vytvoril Max</span><span data-lang="ua">Сайт зробив Макс</span> →</a></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="AMBRA">AMBRA</a>
+  <nav class="links" aria-label="Menu">
+    <a href="#sluzby"><span data-lang="sk">Služby a ceny</span><span data-lang="ua">Послуги й ціни</span></a>
+    <a href="#ritual"><span data-lang="sk">U nás</span><span data-lang="ua">У нас</span></a>
+    <a href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jazyk / Мова"><button data-set="sk" aria-pressed="true">SK</button><button data-set="ua" aria-pressed="false">UA</button></div>
+  <a class="btn sm" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span></a>
+</header>
+
+<main id="top">
+  <section class="wrap hero" id="hero" aria-labelledby="h1">
+    <div class="copy">
+      <p class="eyebrow"><span data-lang="sk">Salón krásy v Bratislave · vlasy, farbenie, nechty</span><span data-lang="ua">Салон краси в Братиславі · волосся, фарбування, нігті</span></p>
+      <h1 id="h1"><span data-lang="sk"><span class="ln"><span>Farba, ktorá je</span></span><span class="ln"><span><i>naozaj vaša</i></span></span></span><span data-lang="ua"><span class="ln"><span>Колір, який</span></span><span class="ln"><span><i>справді ваш</i></span></span></span></h1>
+      <p class="lead"><span data-lang="sk">Najprv si odtieň vyskúšajte tu na fotke. Potom príďte, prediskutujeme ho pri káve a urobíme ho poriadne.</span><span data-lang="ua">Спершу приміряйте відтінок тут, на фото. Потім приходьте: обговоримо його за кавою й зробимо як слід.</span></p>
+      <div class="ctas">
+        <a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a>
+        <a class="lnk" href="#sluzby"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a>
+      </div>
+    </div>
+
+    <div class="photo" id="photo">
+      <img src="img/hero.webp" width="1200" height="1800" alt="Dlhé vlnité vlasy, pohľad zozadu / Довге хвилясте волосся, вигляд ззаду" fetchpriority="high">
+      <canvas id="gl" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="pick" id="pick">
+      <h2><span data-lang="sk">Vyskúšajte odtieň</span><span data-lang="ua">Приміряйте відтінок</span></h2>
+      <div class="sw" role="group" aria-label="Odtiene / Відтінки" id="sw"></div>
+      <div class="shade" aria-live="polite"><span class="nm" id="snm"></span><span class="ds" id="sds"></span><a class="go lnk" id="sgo" href="#rezervacia"><span data-lang="sk">Chcem tento odtieň</span><span data-lang="ua">Хочу цей відтінок</span> →</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sluzby" aria-labelledby="h-svc">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 class="big" id="h-svc"><span data-lang="sk">Služby <i>a ceny</i></span><span data-lang="ua">Послуги <i>й ціни</i></span></h2>
+        <p><span data-lang="sk">Cena je za prácu aj materiál. Pri dlhých vlasoch vám ju povieme vopred, nie pri pokladni.</span><span data-lang="ua">Ціна за роботу й матеріали. Якщо волосся довге, скажемо ціну заздалегідь, а не біля каси.</span></p>
+      </div>
+      <div class="tabs rv" role="tablist" id="tabs"></div>
+      <div class="svc">
+        <div class="pics rv" id="pics"></div>
+        <div class="rv">
+          <ul class="list" id="list" role="tabpanel" aria-labelledby="tab-0"></ul>
+          <p class="note"><span data-lang="sk">Všetky ceny a služby sú vymyslené, toto je ukážkový web.</span><span data-lang="ua">Усі ціни й послуги вигадані, це приклад сайту.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual" aria-labelledby="h-rit">
+    <div class="bg"><img src="img/wash.webp" srcset="img/wash-s.webp 1000w, img/wash.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Umývanie vlasov v salóne / Миття волосся в салоні" loading="lazy"></div>
+    <div class="wrap">
+      <h2 class="big rv" id="h-rit"><span data-lang="sk">Oddych sa začína <i>pri umývadle</i></span><span data-lang="ua">Відпочинок починається <i>біля мийки</i></span></h2>
+      <ul class="rlist rv">
+        <li><span data-lang="sk">Pri každom strihu umývanie s masážou hlavy.</span><span data-lang="ua">До кожної стрижки миття з масажем голови.</span></li>
+        <li><span data-lang="sk">Kávu alebo čaj vám prinesieme, netreba si pýtať.</span><span data-lang="ua">Каву чи чай принесемо самі, просити не треба.</span></li>
+        <li><span data-lang="sk">Medzi klientkami máme 15 minút. Nikto sa nenáhli.</span><span data-lang="ua">Між клієнтками маємо 15 хвилин. Ніхто не поспішає.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="rezervacia" aria-labelledby="h-book">
+    <div class="wrap book">
+      <div class="side rv">
+        <h2 class="big" id="h-book"><span data-lang="sk">Rezer&shy;vácia</span><span data-lang="ua">Запис</span></h2>
+        <p><span data-lang="sk">Vyberte službu, deň a čas. Termín potvrdíme SMS-kou do hodiny.</span><span data-lang="ua">Оберіть послугу, день і час. Підтвердимо запис SMS протягом години.</span></p>
+      </div>
+      <div class="rv" id="bookbox">
+        <form class="form" id="form" novalidate>
+          <div class="step"><h3><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></h3><div class="chips" id="c-svc"></div></div>
+          <div class="step"><h3><span data-lang="sk">Deň</span><span data-lang="ua">День</span></h3><div class="chips days" id="c-day"></div></div>
+          <div class="step"><h3><span data-lang="sk">Čas</span><span data-lang="ua">Час</span></h3><div class="chips" id="c-time"></div></div>
+          <div class="step fields">
+            <div class="field" id="f-name"><label for="i-name"><span data-lang="sk">Meno</span><span data-lang="ua">Ім’я</span></label><input id="i-name" name="name" autocomplete="given-name" enterkeyhint="next"><div class="err" aria-live="polite"></div></div>
+            <div class="field" id="f-tel"><label for="i-tel"><span data-lang="sk">Telefón</span><span data-lang="ua">Телефон</span></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"><div class="err" aria-live="polite"></div></div>
+          </div>
+          <div class="sum"><p id="sum"></p><button class="btn" type="submit"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></button></div>
+        </form>
+        <div class="done" id="done" tabindex="-1"><h3 id="d-h"></h3><p id="d-p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakt" aria-labelledby="h-vis" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="big rv" id="h-vis" style="margin-bottom:40px"><span data-lang="sk">Kde nás <i>nájdete</i></span><span data-lang="ua">Де нас <i>знайти</i></span></h2>
+      <div class="visit rv">
+        <div><h3><span data-lang="sk">Adresa</span><span data-lang="ua">Адреса</span></h3><p><span data-lang="sk">Bratislava, Staré Mesto.<br>Presnú adresu má len skutočný salón.</span><span data-lang="ua">Братислава, Старе Місто.<br>Точна адреса є лише в справжнього салону.</span></p></div>
+        <div><h3><span data-lang="sk">Otváracie hodiny</span><span data-lang="ua">Години роботи</span></h3>
+          <dl class="hours"><dt><span data-lang="sk">Po – Pi</span><span data-lang="ua">Пн – Пт</span></dt><dd>9:00 – 20:00</dd><dt><span data-lang="sk">Sobota</span><span data-lang="ua">Субота</span></dt><dd>9:00 – 15:00</dd><dt><span data-lang="sk">Nedeľa</span><span data-lang="ua">Неділя</span></dt><dd><span data-lang="sk">zatvorené</span><span data-lang="ua">зачинено</span></dd></dl>
+          <span class="now" id="now"></span></div>
+        <div><h3><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></h3><p><span data-lang="sk">Najrýchlejšie online, zaberie to minútu.</span><span data-lang="ua">Найшвидше онлайн, це займе хвилину.</span></p><p style="margin-top:16px"><a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> →</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="word" aria-hidden="true">AMBRA</div>
+    <div class="foot"><span><span data-lang="sk">Vymyslený salón, ukážkový web od Maxa.</span><span data-lang="ua">Вигаданий салон, приклад сайту від Макса.</span></span><span><span data-lang="sk">Fotografie: Unsplash</span><span data-lang="ua">Фото: Unsplash</span></span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a></div>
+
+<script>
+(function(){
+var b=document.body,d=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function L(){return b.classList.contains('ua')?'ua':'sk'}
+function T(o){return o[L()]}
+
+/* ---------- data (vymyslené) ---------- */
+var SHADES=[
+ {id:'orig',c:'linear-gradient(135deg,#d8bd94,#8f6c48)',sk:'Váš odtieň',ua:'Ваш колір',dsk:'Fotka bez úprav',dua:'Фото без змін',g:null},
+ {id:'kar',c:'linear-gradient(135deg,#e2b67a,#8a5a2b)',sk:'Karamel',ua:'Карамель',dsk:'Balayage · 3–4 h · od 120 €',dua:'Балаяж · 3–4 год · від 120 €',g:['#22120a','#7a4a26','#d8a66a'],svc:2},
+ {id:'cho',c:'linear-gradient(135deg,#8a5a3e,#2a170e)',sk:'Čokoláda',ua:'Шоколад',dsk:'Farbenie v jednom tóne · 2 h · od 65 €',dua:'Фарбування в один тон · 2 год · від 65 €',g:['#110805','#3a2116','#80553b'],svc:1},
+ {id:'med',c:'linear-gradient(135deg,#e08a4a,#7a2e12)',sk:'Medená',ua:'Мідний',dsk:'Farbenie v jednom tóne · 2 h · od 65 €',dua:'Фарбування в один тон · 2 год · від 65 €',g:['#260d05','#87391a','#dc8a4e'],svc:1},
+ {id:'pop',c:'linear-gradient(135deg,#e6dfd2,#7d756a)',sk:'Popolavý blond',ua:'Попелястий блонд',dsk:'Zosvetlenie a tónovanie · 3–4 h · od 110 €',dua:'Освітлення й тонування · 3–4 год · від 110 €',g:['#2b2723','#8a8276','#ebe4d8'],svc:3},
+ {id:'cie',c:'linear-gradient(135deg,#4a4b51,#08080a)',sk:'Čierna',ua:'Чорний',dsk:'Farbenie v jednom tóne · 2 h · od 65 €',dua:'Фарбування в один тон · 2 год · від 65 €',g:['#060607','#18191c','#4a4b51'],svc:1}
+];
+var CATS=[
+ {sk:'Vlasy',ua:'Волосся',img:'style',items:[
+  ['Dámsky strih','Жіноча стрижка','umytie, masáž hlavy, fúkaná','миття, масаж голови, укладка','60 min','60 хв','38 €'],
+  ['Pánsky strih','Чоловіча стрижка','umytie a úprava','миття й укладка','30 min','30 хв','20 €'],
+  ['Fúkaná','Укладка','na rovno alebo do vĺn','пряма або хвилі','45 min','45 хв','25 €'],
+  ['Spoločenský účes','Вечірня зачіска','svadba, ples, oslava','весілля, бал, свято','60–90 min','60–90 хв','od 45 €','від 45 €']]},
+ {sk:'Farbenie',ua:'Фарбування',img:'back',items:[
+  ['Farbenie odrastov','Фарбування коренів','do 3 cm','до 3 см','90 min','90 хв','od 55 €','від 55 €'],
+  ['Farbenie v jednom tóne','Фарбування в один тон','celé vlasy, vrátane strihu končekov','усе волосся, разом із підрізанням кінчиків','2 h','2 год','od 65 €','від 65 €'],
+  ['Balayage','Балаяж','ručne maľované prechody','мальовані вручну переходи','3–4 h','3–4 год','od 120 €','від 120 €'],
+  ['Zosvetlenie a tónovanie','Освітлення й тонування','blond bez žltého nádychu','блонд без жовтизни','3–4 h','3–4 год','od 110 €','від 110 €'],
+  ['Tónovanie a lesk','Тонування й блиск','osvieži farbu medzi návštevami','освіжає колір між візитами','45 min','45 хв','30 €']]},
+ {sk:'Nechty',ua:'Нігті',img:'nails',items:[
+  ['Manikúra','Манікюр','bez laku, s olejom na kožičku','без покриття, з олійкою','45 min','45 хв','20 €'],
+  ['Gél lak','Гель-лак','manikúra a farba podľa výberu','манікюр і колір на вибір','75 min','75 хв','32 €'],
+  ['Odstránenie gél laku','Зняття гель-лаку','šetrne, bez pílenia nechtu','дбайливо, без спилювання нігтя','20 min','20 хв','8 €'],
+  ['Pedikúra','Педикюр','kúpeľ, úprava, krém','ванночка, обробка, крем','60 min','60 хв','35 €']]},
+ {sk:'Starostlivosť',ua:'Догляд',img:'oil',items:[
+  ['Regenerácia vlasov','Відновлення волосся','maska a olej podľa typu vlasov','маска й олія за типом волосся','45 min','45 хв','35 €'],
+  ['Masáž hlavy','Масаж голови','samostatne alebo k strihu','окремо або до стрижки','20 min','20 хв','15 €'],
+  ['Úprava obočia','Корекція брів','tvar a farba','форма й колір','30 min','30 хв','15 €'],
+  ['Darčeková poukážka','Подарунковий сертифікат','na ľubovoľnú sumu','на будь-яку суму','—','—','od 30 €','від 30 €']]}
+];
+var BOOK=[
+ {sk:'Strih',ua:'Стрижка',min:60},
+ {sk:'Farbenie',ua:'Фарбування',min:120},
+ {sk:'Balayage',ua:'Балаяж',min:210},
+ {sk:'Zosvetlenie',ua:'Освітлення',min:210},
+ {sk:'Manikúra',ua:'Манікюр',min:60},
+ {sk:'Pedikúra',ua:'Педикюр',min:60}
+];
+
+/* ---------- language ---------- */
+var hooks=[];
+function setLang(l){b.className=l;d.lang=l==='ua'?'uk':'sk';document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('lang',l)}catch(e){}hooks.forEach(function(f){f()})}
+document.querySelectorAll('[data-set]').forEach(function(x){x.addEventListener('click',function(){setLang(x.dataset.set)})});
+setLang(L());
+
+/* ---------- nav ---------- */
+var nav=document.getElementById('nav'),mbar=document.getElementById('mbar'),hero=document.getElementById('hero'),bookEl=document.getElementById('rezervacia');
+var vis={hero:true,book:false};
+function bar(){mbar.classList.toggle('on',!vis.hero&&!vis.book)}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e){vis.hero=e[0].isIntersecting;nav.classList.toggle('stuck',!e[0].isIntersecting);bar()},{rootMargin:'-120px 0px 0px 0px'}).observe(hero);
+  new IntersectionObserver(function(e){vis.book=e[0].isIntersecting;bar()},{threshold:.05}).observe(bookEl);
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach(function(x){ro.observe(x)});
+}else document.querySelectorAll('.rv').forEach(function(x){x.classList.add('on')});
+requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('in')})});
+
+/* ---------- shade picker + WebGL recolor ---------- */
+var sw=document.getElementById('sw'),cur=0,touched=false,bookSvc=0;
+SHADES.forEach(function(s,i){var x=document.createElement('button');x.type='button';x.style.setProperty('--c',s.c);x.setAttribute('aria-pressed',i===0?'true':'false');x.dataset.i=i;x.addEventListener('click',function(){touched=true;pick(i)});sw.appendChild(x)});
+function label(){var s=SHADES[cur];document.getElementById('snm').textContent=T(s);document.getElementById('sds').textContent=L()==='ua'?s.dua:s.dsk;sw.querySelectorAll('button').forEach(function(x,i){x.setAttribute('aria-label',T(SHADES[i]));x.setAttribute('aria-pressed',String(i===cur))});document.getElementById('sgo').style.visibility=s.g?'visible':'hidden'}
+hooks.push(label);label();
+document.getElementById('sgo').addEventListener('click',function(){var s=SHADES[cur];if(s.svc!=null)selSvc(s.svc)});
+
+var cv=document.getElementById('gl'),ph=document.getElementById('photo'),gl=null,U={},prog=1,fromG=null,toG=null,anim=0;
+function hex(h){return [parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255]}
+function pick(i){if(i===cur&&prog>=1)return;var was=SHADES[cur].g;cur=i;label();if(!gl)return;fromG=curG();toG=SHADES[i].g;prog=0;var t0=performance.now(),D=RM?1:1400;
+  cancelAnimationFrame(anim);(function f(t){prog=Math.min(1,(t-t0)/D);draw();if(prog<1)anim=requestAnimationFrame(f)})(t0)}
+var shownG=null;function curG(){return shownG}
+function initGL(){
+  try{gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false})}catch(e){gl=null}
+  if(!gl)return;
+  var vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  var fs=['precision mediump float;varying vec2 v;uniform sampler2D uI,uM;uniform vec2 uS,uO;uniform vec3 a0,a1,a2,b0,b1,b2;uniform float uA,uB,uP;',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+  'vec3 g(float t,vec3 c0,vec3 c1,vec3 c2){return t<.5?mix(c0,c1,t*2.):mix(c1,c2,t*2.-1.);}',
+  'void main(){vec2 uv=vec2(v.x,1.-v.y)*uS+uO;vec3 c=texture2D(uI,uv).rgb;float m=texture2D(uM,uv).r;',
+  'float Y=dot(c,vec3(.2126,.7152,.0722));float t=clamp((Y-.25)/(.775-.25),0.,1.);',
+  'vec3 A=mix(c,g(t,a0,a1,a2),uA);vec3 B=mix(c,g(t,b0,b1,b2),uB);',
+  'float y=uv.y+(n(uv*vec2(26.,5.))-.5)*.12;float e=uP*1.35-.2;float k=1.-smoothstep(e-.07,e+.07,y);',
+  'float glow=exp(-pow((y-e)/.03,2.))*(1.-uP)*uP*4.*.18*uB;',
+  'vec3 hair=mix(A,B,k)+glow*vec3(1.,.85,.6);gl_FragColor=vec4(mix(c,hair,m),1.);}'].join('\n');
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+  try{var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr)}catch(e){gl=null;return}
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  ['uI','uM','uS','uO','a0','a1','a2','b0','b1','b2','uA','uB','uP'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+  var n=0;function tex(src,unit,uni){var im=new Image();im.onload=function(){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.uniform1i(U[uni],unit);if(++n===2)ready()};im.onerror=function(){gl=null};im.src=src}
+  tex('img/hero.webp',0,'uI');tex('img/hero-mask.png',1,'uM');
+}
+function size(){if(!gl)return;var r=ph.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);gl.viewport(0,0,cv.width,cv.height);
+  var fa=r.width/r.height,ia=2/3,sx=1,sy=1,ox=0,oy=0;if(fa>ia){sy=ia/fa;oy=(1-sy)*.42}else{sx=fa/ia;ox=(1-sx)/2}gl.uniform2f(U.uS,sx,sy);gl.uniform2f(U.uO,ox,oy);draw()}
+function setG(pre,gr){var z=gr||['#000000','#000000','#000000'];gl.uniform3fv(U[pre+'0'],hex(z[0]));gl.uniform3fv(U[pre+'1'],hex(z[1]));gl.uniform3fv(U[pre+'2'],hex(z[2]));gl.uniform1f(U[pre==='a'?'uA':'uB'],gr?1:0)}
+function draw(){if(!gl)return;var e=prog>=1;
+  setG('a',fromG);setG('b',toG);gl.uniform1f(U.uP,RM?1:(1-Math.pow(1-prog,3)));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(e)shownG=toG}
+function ready(){ph.classList.add('gl');size();addEventListener('resize',size);
+  if(!RM)setTimeout(function(){if(!touched&&cur===0)pick(1)},2200)}
+initGL();
+
+/* ---------- services ---------- */
+var tabs=document.getElementById('tabs'),pics=document.getElementById('pics'),list=document.getElementById('list'),cat=0;
+CATS.forEach(function(c,i){var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.id='tab-'+i;t.setAttribute('aria-selected',i===0?'true':'false');t.addEventListener('click',function(){showCat(i,true)});tabs.appendChild(t);
+  var im=document.createElement('img');im.src='img/'+c.img+'-s.webp';im.srcset='img/'+c.img+'-s.webp '+(c.img==='nails'||c.img==='oil'?500:700)+'w, img/'+c.img+'.webp '+(c.img==='nails'||c.img==='oil'?1000:1400)+'w';im.sizes='(max-width:960px) 100vw, 40vw';im.alt='';im.loading='lazy';im.decoding='async';if(i===0)im.className='on';pics.appendChild(im)});
+tabs.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var n=(cat+(e.key==='ArrowRight'?1:CATS.length-1))%CATS.length;showCat(n,true);tabs.children[n].focus()});
+function rows(){var ua=L()==='ua';list.innerHTML='';CATS[cat].items.forEach(function(r){var li=document.createElement('li');
+  var a=document.createElement('span');a.className='n';a.textContent=ua?r[1]:r[0];
+  var dd=document.createElement('span');dd.className='d';dd.textContent=ua?r[3]:r[2];
+  var t=document.createElement('span');t.className='t';t.textContent=ua?r[5]:r[4];
+  var p=document.createElement('span');p.className='p';p.textContent=ua&&r[7]?r[7]:r[6];
+  li.appendChild(a);li.appendChild(t);li.appendChild(p);li.appendChild(dd);list.appendChild(li)});
+  [].forEach.call(list.children,function(li,i){li.style.animationDelay=(i*40)+'ms'})}
+function tabsText(){[].forEach.call(tabs.children,function(t,i){t.textContent=T(CATS[i])})}
+function showCat(i,anim){cat=i;[].forEach.call(tabs.children,function(t,j){t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});[].forEach.call(pics.children,function(im,j){im.classList.toggle('on',j===i)});list.setAttribute('aria-labelledby','tab-'+i);
+  list.classList.remove('swap');if(anim){void list.offsetWidth;list.classList.add('swap')}rows()}
+hooks.push(function(){tabsText();rows()});tabsText();showCat(0,false);
+
+/* ---------- booking ---------- */
+var cS=document.getElementById('c-svc'),cD=document.getElementById('c-day'),cT=document.getElementById('c-time'),st={s:null,d:null,t:null};
+var DN={sk:['Ne','Po','Ut','St','Št','Pi','So'],ua:['Нд','Пн','Вт','Ср','Чт','Пт','Сб']};
+function chip(txt,sub,on,dis){var x=document.createElement('button');x.type='button';x.className='chip';x.setAttribute('aria-pressed',String(!!on));if(dis)x.disabled=true;x.textContent=txt;if(sub){var s=document.createElement('small');s.textContent=sub;x.insertBefore(s,x.firstChild)}return x}
+function days(){var a=[],t=new Date();t.setHours(12,0,0,0);for(var i=0;a.length<8;i++){var x=new Date(t);x.setDate(t.getDate()+i);a.push(x)}return a}
+function rnd(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
+function times(dt){var sat=dt.getDay()===6,end=sat?15:20,len=BOOK[st.s==null?0:st.s].min,out=[];for(var m=9*60;m+len<=end*60;m+=60){var lbl=(m/60)+':00';out.push([lbl,rnd(dt.toDateString()+lbl)<.38])}return out}
+function renderBook(){var l=L();cS.innerHTML='';BOOK.forEach(function(s,i){var x=chip(s[l],null,st.s===i);x.addEventListener('click',function(){st.s=i;st.t=null;renderBook()});cS.appendChild(x)});
+  cD.innerHTML='';days().forEach(function(dt,i){var closed=dt.getDay()===0;var x=chip(dt.getDate()+'.'+(dt.getMonth()+1)+'.',DN[l][dt.getDay()],st.d===i,closed);x.addEventListener('click',function(){st.d=i;st.t=null;renderBook()});cD.appendChild(x)});
+  cT.innerHTML='';if(st.d==null){var p=document.createElement('p');p.style.color='var(--mute)';p.style.fontSize='15px';p.textContent=l==='ua'?'Спершу оберіть день.':'Najprv vyberte deň.';cT.appendChild(p)}else{times(days()[st.d]).forEach(function(tt){var x=chip(tt[0],null,st.t===tt[0],tt[1]);x.addEventListener('click',function(){st.t=tt[0];renderBook()});cT.appendChild(x)})}
+  var s=document.getElementById('sum');s.textContent='';if(st.s==null&&st.d==null){s.textContent=l==='ua'?'Нічого не обрано.':'Zatiaľ nič nevybraté.'}else{var parts=[];if(st.s!=null)parts.push(BOOK[st.s][l]);if(st.d!=null){var dt=days()[st.d];parts.push(DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.')}if(st.t)parts.push(st.t);var bb=document.createElement('b');bb.textContent=parts.join(' · ');s.appendChild(bb)}}
+function selSvc(i){st.s=i;st.t=null;renderBook()}
+hooks.push(renderBook);renderBook();
+var form=document.getElementById('form');
+function err(id,msg){var f=document.getElementById(id);f.classList.toggle('bad',!!msg);f.querySelector('.err').textContent=msg||''}
+form.addEventListener('submit',function(e){e.preventDefault();var l=L(),ua=l==='ua',ok=true;
+  var nm=document.getElementById('i-name').value.trim(),tel=document.getElementById('i-tel').value.replace(/[\s\-()]/g,'');
+  err('f-name',nm.length<2?(ua?'Напишіть, як до вас звертатися.':'Napíšte, ako vás máme osloviť.'):'');if(nm.length<2)ok=false;
+  var tOk=/^\+?\d{9,13}$/.test(tel);err('f-tel',tOk?'':(ua?'Номер має містити 9–13 цифр.':'Číslo má mať 9 až 13 číslic.'));if(!tOk)ok=false;
+  var miss=[];if(st.s==null)miss.push(ua?'послугу':'službu');if(st.d==null)miss.push(ua?'день':'deň');if(!st.t)miss.push(ua?'час':'čas');
+  var s=document.getElementById('sum');if(miss.length){s.textContent=(ua?'Ще оберіть: ':'Ešte vyberte: ')+miss.join(', ')+'.';ok=false;var first=st.s==null?cS:(st.d==null?cD:cT);first.closest('.step').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  if(!ok)return;
+  var dt=days()[st.d];document.getElementById('d-h').textContent=(ua?'Дякуємо, ':'Ďakujeme, ')+nm+'.';
+  document.getElementById('d-p').textContent=BOOK[st.s][l]+', '+DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'. '+(ua?'о ':'o ')+st.t+'. '+(ua?'Це приклад сайту, запис нікуди не надіслано.':'Toto je ukážkový web, rezervácia sa nikam neodoslala.');
+  document.getElementById('bookbox').classList.add('booked');document.getElementById('done').focus({preventScroll:true});document.getElementById('rezervacia').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})});
+['i-name','i-tel'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){err(id==='i-name'?'f-name':'f-tel','')})});
+
+/* ---------- open now (Bratislava) ---------- */
+function openNow(){var el=document.getElementById('now'),ua=L()==='ua';try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});
+  var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute),open=wd>=1&&wd<=5?(m>=540&&m<1200):wd===6?(m>=540&&m<900):false;
+  el.classList.toggle('open',open);el.textContent=open?(ua?'Зараз відчинено':'Teraz otvorené'):(ua?'Зараз зачинено':'Teraz zatvorené')}catch(e){el.textContent=''}}
+hooks.push(openNow);openNow();
+})();
+</script>
+</body>
+</html>
