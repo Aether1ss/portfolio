@@ -22,7 +22,7 @@ main: {
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   R.outputColorSpace = SRGBColorSpace;
   R.toneMapping = ACESFilmicToneMapping;
-  R.toneMappingExposure = 1.05;
+  R.toneMappingExposure = 1.0;
 
   /* ---------- old marble texture (generated) ---------- */
   function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s) }
@@ -85,7 +85,7 @@ main: {
       const w = .84; // flute width (rest is fillet)
       const q = f < w ? Math.sqrt(Math.max(0, 1 - Math.pow((f - w / 2) / (w / 2), 2))) : 0;
       const ent = 1 - .1 * Math.pow(y, 1.4);           // entasis: thinner to the top
-      const r = (1 - .085 * q) * ent;
+      const r = (1 - .15 * q) * ent;
       p.setXYZ(i, Math.cos(a) * r, y, Math.sin(a) * r);
     }
     g.computeVertexNormals();
@@ -152,7 +152,7 @@ main: {
   }
 
   /* ---------- real stone photos (3 variants to choose from) ---------- */
-  const VAR = { a: { r: .55, n: .9 }, b: { r: .85, n: 1.4 }, c: { r: .93, n: 1.8 } };
+  const VAR = { a: { r: .55, n: .9 }, b: { r: .82, n: 2 }, c: { r: .93, n: 1.8 } };
   const TBASE = import.meta.url;
   const TL = new TextureLoader(), cache = {};
   let shaftRep = 2;
@@ -170,15 +170,14 @@ main: {
       need = true;
     });
   }
-  window.__colTex = setTex;
 
   const scene = new Scene();
-  const cam = new PerspectiveCamera(20, 1, 1, 200);
+  const cam = new PerspectiveCamera(28, 1, 1, 200);
   cam.position.set(0, 0, 40);
-  const hemi = new HemisphereLight(0xa9bce0, 0xb98256, 1.35); scene.add(hemi);
-  const key = new DirectionalLight(0xffd6a0, 2.4); key.position.set(0, 8, 10); scene.add(key);
-  const rim = new DirectionalLight(0xffb36b, 2.2); rim.position.set(0, -2, -12); scene.add(rim);
-  const fill = new DirectionalLight(0x8fa6d8, .5); fill.position.set(0, 2, 14); scene.add(fill);
+  const hemi = new HemisphereLight(0xa9bce0, 0xb98256, .38); scene.add(hemi);
+  const key = new DirectionalLight(0xffd6a0, 3.6); key.position.set(0, 4, 9); scene.add(key);
+  const rim = new DirectionalLight(0xffb36b, 3.2); rim.position.set(0, 1, -12); scene.add(rim);
+  const fill = new DirectionalLight(0x8fa6d8, .22); fill.position.set(0, 2, 14); scene.add(fill);
 
   const L = column(), Rr = column();
   scene.add(L, Rr);
@@ -199,7 +198,7 @@ main: {
     [L, Rr].forEach((c, i) => {
       const s = i ? 1 : -1;
       c.scale.setScalar(rad);
-      c.position.x = s * (halfW - rad * (mob ? .55 : .9));   // shaft touches the screen edge
+      c.position.x = s * (halfW - rad * (mob ? .7 : 1.02));   // shaft touches the screen edge
       const top = Hw / 2 - .95 * rad, bot = -Hw / 2 + 1.07 * rad;
       const sh = (top - bot) / rad;                                       // shaft length in column units
       c.userData.shaft.scale.y = sh; c.userData.cap.position.y = sh; c.userData.top = top; c.userData.bot = bot;
@@ -238,8 +237,7 @@ main: {
     R.render(scene, cam);
   }
   fit();
-  let k0 = 'b'; try { k0 = localStorage.getItem('colTex') || 'b' } catch (e) { }
-  setTex(k0);
+  setTex('b');   // Max chose the old marble
   doc.classList.add('c3d-on');
   requestAnimationFrame(frame);
 }
