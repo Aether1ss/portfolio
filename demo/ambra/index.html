@@ -14,9 +14,7 @@
 <meta property="og:url" content="https://why1st-cloud.github.io/portfolio/demo/ambra/">
 <meta property="og:image" content="https://why1st-cloud.github.io/portfolio/demo/ambra/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120d09'/%3E%3Cpath d='M32 12C32 12 18 30 18 39a14 14 0 0 0 28 0c0-9-14-27-14-27z' fill='%23e2a84f'/%3E%3Cellipse cx='27' cy='38' rx='3' ry='5' fill='%23f7d9a0' opacity='.7'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;1,400&family=Martian+Mono:wght@400&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link href="../../assets/fonts/ambra.css" rel="stylesheet">
 <style>
 :root{
   --canvas:#120d09;--panel:#1b140f;--panel2:#231a13;
@@ -313,6 +311,7 @@ h2.big i{font-style:italic;color:var(--accent)}
 .sum{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
 .sum p{color:var(--text2);font-size:15px}
 .sum p b{color:var(--text);font-weight:500}
+.fnote{margin-top:14px;font-size:12px;color:var(--text3);opacity:.8}
 .formbox .done{display:none;padding:8px 0}
 .formbox .done h3{font:italic 400 36px/1.1 var(--display);margin-bottom:12px;color:var(--accent)}
 .formbox .done p{color:var(--text2)}
@@ -581,6 +580,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
             <div class="field" id="f-tel"><label for="i-tel"><span data-lang="sk">Telefón</span><span data-lang="ua">Телефон</span></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"><div class="err" aria-live="polite"></div></div>
           </div>
           <div class="sum"><p id="sum"></p><button class="btn" type="submit"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></button></div>
+          <p class="fnote"><span data-lang="sk">Ukážkový formulár: údaje sa nikam neodosielajú ani neukladajú.</span><span data-lang="ua">Демо-форма: дані нікуди не надсилаються й не зберігаються.</span></p>
         </form>
         <div class="done" id="done" tabindex="-1"><h3 id="d-h"></h3><p id="d-p"></p></div>
       </div>
