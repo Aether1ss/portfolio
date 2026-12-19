@@ -82,6 +82,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage video{object-fit:cover;opacity:0;transition:opacity .9s var(--ease);will-change:transform;transform:translateZ(0)}
 .stage.video-ready video{opacity:1}
 .stage.video-failed video{display:none}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,-2%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,6%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
 .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(14,9,6,0) 38%,rgba(14,9,6,.6) 100%),linear-gradient(180deg,rgba(14,9,6,.55) 0%,rgba(14,9,6,0) 18%)}
 .band{position:absolute;top:calc(var(--nav) + 11vh);opacity:0;pointer-events:none;text-shadow:var(--tshadow)}
 .band.L{left:var(--pad);width:min(37vw,600px)}
@@ -431,6 +434,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="poster" id="poster" aria-hidden="true"></div>
       <video id="hv" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
       <div class="scrim" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
 
       <div class="band b1 L" data-a="0" data-b=".25">
         <p class="chip label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span></p>
@@ -715,7 +719,7 @@ var GATES=[
   '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
   '(prefers-reduced-motion: reduce)'
 ];
-var VIDEO_URL='assets/hero-scrub.mp4',VIDEO_BYTES=1882969,POSTER_URL='assets/hero-poster.jpg';
+var VIDEO_URL='assets/hero-scrub.mp4',VIDEO_BYTES=3325146,POSTER_URL='assets/hero-poster.jpg';
 var hero=$('top'),stage=$('stage'),video=$('hv'),posterEl=$('poster'),ring=$('ring'),cue=$('cue');
 var bands=[].map.call(stage.querySelectorAll('.band'),function(el,i,all){return {el:el,a:+el.dataset.a,b:+el.dataset.b,first:i===0,last:i===all.length-1,ramp:el.dataset.ramp?+el.dataset.ramp:0,op:-1,k:-1,on:null}});
 var heroTop=0,heroRun=1,heroBottom=0,target=0,shown=0,rafId=null,lastTick=0,heroOnScreen=true,scrubOn=false,heroInited=false,loadK=0,cueOff=null;
