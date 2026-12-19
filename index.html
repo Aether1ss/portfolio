@@ -49,6 +49,12 @@ html[data-l="sk"] [data-lang="ua"],html[data-l="ua"] [data-lang="sk"]{display:no
 .cl.r .g{background-position:70% 15%}
 .cl.r .rd{background-position:60% 70%}
 .drift{position:absolute;inset:0;transform:translate3d(0,calc(var(--sy,0) * -1px),0)}
+.puffs{position:absolute;inset:0;filter:hue-rotate(calc(var(--p) * -22deg)) saturate(calc(1 + var(--p) * .5)) brightness(calc(1 - var(--p) * .08))}
+.pf{position:absolute;width:var(--w);translate:calc(var(--mx) * var(--d) * -60px) calc(var(--sy) * var(--d) * -3px);transition:translate 1.2s cubic-bezier(.22,1,.36,1),opacity 2.4s ease;opacity:0}
+.on .pf{opacity:var(--o,1)}
+.pf.m{scale:-1 1}
+.pf img{display:block;width:100%;height:auto;animation:bob var(--t,26s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes bob{0%{transform:translate3d(-3%,0,0) scale(1)}100%{transform:translate3d(4%,-4%,0) scale(1.06)}}
 .drift .cl{opacity:0;transition:opacity 2.2s ease,translate 1.2s cubic-bezier(.22,1,.36,1)}
 .on .drift .cl{opacity:1}
 
@@ -159,6 +165,8 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   .hero{padding-top:110px}
   .hero .k{letter-spacing:.22em}
   .cl{width:58vw}
+  .pf{width:calc(var(--w) * 1.5)}
+  .pf:nth-child(3),.pf:nth-child(6){top:74vh!important}
   .works{grid-template-columns:1fr;gap:80px}
   .list li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:18px 0}
   .list .r{grid-column:1 / -1}
@@ -171,7 +179,7 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   html{scroll-behavior:auto}
   .col,.in,.rv,.drift .cl{transition:none!important;transform:none!important;opacity:1!important;filter:none}
   .col{filter:drop-shadow(0 18px 30px rgba(20,10,20,.35)) sepia(calc(var(--p) * .22)) saturate(calc(1 + var(--p) * .35))}
-  .cue i,.cl i{animation:none}
+  .cue i,.cl i,.pf img{animation:none}
   .arch img{transition:none}
 }
 </style>
@@ -187,6 +195,14 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   <div class="drift">
     <div class="cl l"><i class="g"></i><i class="rd"></i></div>
     <div class="cl r"><i class="g"></i><i class="rd"></i></div>
+    <div class="puffs">
+      <span class="pf" style="--w:17vw;--d:.25;--o:.75;left:13vw;top:26vh;--t:30s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
+      <span class="pf" style="--w:34vw;--d:.55;left:-7vw;top:6vh;--t:24s;--dl:-6s"><img src="assets/rome/puffs/p5.webp" alt=""></span>
+      <span class="pf" style="--w:42vw;--d:1;left:-12vw;top:56vh;--t:32s;--dl:-12s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
+      <span class="pf m" style="--w:15vw;--d:.3;--o:.75;right:15vw;top:36vh;--t:28s;--dl:-9s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
+      <span class="pf" style="--w:32vw;--d:.6;right:-6vw;top:3vh;--t:27s;--dl:-3s"><img src="assets/rome/puffs/p4.webp" alt=""></span>
+      <span class="pf m" style="--w:40vw;--d:1;right:-13vw;top:62vh;--t:34s;--dl:-15s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
+    </div>
   </div>
 </div>
 
