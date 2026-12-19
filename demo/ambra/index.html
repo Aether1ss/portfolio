@@ -3,216 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AMBRA — salón krásy (ukážka)</title>
-<meta name="description" content="AMBRA: vyskúšajte si účes a farbu vlasov priamo na stránke, potom si rezervujte termín. Ukážkový web, salón je vymyslený.">
-<meta name="theme-color" content="#0e0b09">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0b09'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' font-style='italic' text-anchor='middle' fill='%23d9a066'%3EA%3C/text%3E%3C/svg%3E">
+<title>AMBRA · salón krásy v Bratislave (ukážka)</title>
+<meta name="description" content="AMBRA, vymyslený salón krásy v Bratislave. Najprv počúvame, potom striháme. Vyskúšajte si účes a farbu priamo na stránke a rezervujte si termín. Ukážkový web.">
+<meta name="theme-color" content="#120d09">
+<!-- DEPLOY STEP: og:url a og:image musia byť absolútne adresy živého webu (GitHub Pages). Ak sa adresa zmení, oprav ich tu. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AMBRA · salón krásy (ukážka)">
+<meta property="og:description" content="Jantár vzniká pomaly. Krásne vlasy tiež. Vymyslený salón, ukážkový web.">
+<meta property="og:url" content="https://why1st-cloud.github.io/portfolio/demo/ambra/">
+<meta property="og:image" content="https://why1st-cloud.github.io/portfolio/demo/ambra/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120d09'/%3E%3Cpath d='M32 12C32 12 18 30 18 39a14 14 0 0 0 28 0c0-9-14-27-14-27z' fill='%23e2a84f'/%3E%3Cellipse cx='27' cy='38' rx='3' ry='5' fill='%23f7d9a0' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/wash.webp">
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;1,400&family=Martian+Mono:wght@400&family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#0e0b09;--night2:#16120f;--cream:#efe8dd;--paper:#e6ddcf;--ink:#15110d;
-  --mute:#6c6257;--dmute:#a39788;--line:rgba(21,17,13,.14);--dline:rgba(239,232,221,.14);
-  --amber:#d9a066;--amber2:#a8652e;
-  --serif:"Playfair Display",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif;
-  --pad:clamp(20px,4vw,56px);--max:1400px;--demo:34px;--nav:72px;
+  --canvas:#120d09;--panel:#1b140f;--panel2:#231a13;
+  --accent:#e2a84f;--accent-hover:#f0bd6a;--accent-muted:rgba(226,168,79,.32);
+  --text:#f2e8da;--text2:#b8a690;--text3:#8f7f6d;
+  --line:rgba(242,232,218,.12);--line2:rgba(242,232,218,.42);
+  --display:"Bona Nova",Georgia,"Times New Roman",serif;--sans:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Martian Mono",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.65,0,.35,1);
+  --tshadow:0 1px 2px rgba(8,5,3,.95),0 3px 12px rgba(8,5,3,.78),0 10px 44px rgba(8,5,3,.8);
+  --pad:clamp(20px,4vw,56px);--max:1360px;--nav:72px;--demo:34px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
-body{background:var(--night);color:var(--cream);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip;background:var(--canvas);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:hidden;overflow-x:clip;color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.lock{overflow:hidden}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--canvas);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:500;transition:top .3s var(--ease)}
+.skip:focus{top:12px}
 
-/* ---------- loader ---------- */
-.ld{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;transition:clip-path 1s var(--io)}
-.ld.out{clip-path:inset(0 0 100% 0)}
-.ld .w{position:relative;font:400 clamp(64px,17vw,250px)/1 var(--serif);letter-spacing:.04em;white-space:nowrap;transition:transform 1s var(--io),opacity .6s}
-.ld.out .w{transform:translateY(-30%);opacity:0}
-.ld .o{color:transparent;-webkit-text-stroke:1px rgba(239,232,221,.28)}
-.ld .f{position:absolute;inset:0;-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(100% 0 0 0)}
-.ld .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;font-size:13px;color:var(--dmute);letter-spacing:.04em}
-.ld .pct{font-variant-numeric:tabular-nums}
-.ld .shade{position:absolute;left:0;right:0;top:calc(50% + clamp(48px,10vw,150px));text-align:center;font:italic 400 clamp(16px,2vw,22px)/1 var(--serif);color:var(--amber);min-height:1em}
-html.seen .ld{display:none}
+/* ---------- one environment: fixed background layer ---------- */
+.env{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.env::before{content:"";position:absolute;inset:-25%;background:radial-gradient(38% 32% at 28% 32%,rgba(226,168,79,.085),transparent 70%),radial-gradient(34% 30% at 74% 68%,rgba(176,104,44,.09),transparent 70%),radial-gradient(28% 24% at 60% 20%,rgba(242,196,120,.05),transparent 70%);animation:drift 84s var(--io) -24s infinite alternate}
+@keyframes drift{to{transform:translate3d(7%,-5%,0) rotate(9deg) scale(1.06)}}
+.env::after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .7 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mote{position:absolute;bottom:-4vh;width:3px;height:3px;border-radius:50%;background:#f3cf8a;box-shadow:0 0 10px 2px rgba(243,207,138,.35);opacity:0;animation:mote var(--d,46s) linear var(--dl,-10s) infinite}
+@keyframes mote{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translate3d(var(--dx,20px),-112vh,0)}}
 
 /* ---------- demo bar + nav ---------- */
-.demo{position:relative;z-index:21;height:var(--demo);display:flex;align-items:center;justify-content:center;gap:.5em;background:#000;color:#bfb3a5;font-size:13px;padding:0 16px;white-space:nowrap;overflow:hidden}
-.demo a{color:var(--cream);text-underline-offset:3px}
-.nav{position:fixed;left:0;right:0;top:var(--demo);z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 var(--pad);transition:background .4s,top .4s var(--ease),border-color .4s;border-bottom:1px solid transparent}
-.nav.stuck{top:0;background:rgba(14,11,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--dline)}
-.logo{font:500 22px/1 var(--serif);letter-spacing:.3em;text-decoration:none;margin-right:auto}
+.demo{position:relative;z-index:21;height:var(--demo);display:flex;align-items:center;justify-content:center;gap:.6em;background:#0a0705;color:#bfae98;font-size:13px;padding:0 16px;white-space:nowrap;overflow:hidden;border-bottom:1px solid var(--line)}
+.demo a{color:var(--text);text-underline-offset:3px}
+.nav{position:fixed;left:0;right:0;top:var(--demo);z-index:20;height:var(--nav);display:flex;align-items:center;gap:30px;padding:0 var(--pad);border-bottom:1px solid transparent;transition:background-color .5s var(--ease),top .45s var(--ease),border-color .5s var(--ease)}
+.nav.top0{top:0}
+.nav.stuck{background:rgba(18,13,9,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav:not(.stuck){text-shadow:0 1px 10px rgba(8,5,3,.8)}
+.logo{font:400 22px/1 var(--display);letter-spacing:.34em;text-decoration:none;margin-right:auto;padding-left:.02em}
 .links{display:flex;gap:28px}
-.links a{text-decoration:none;font-size:15px;color:#cfc4b6;transition:color .2s}
+.links a{text-decoration:none;font-size:15px;color:#d9ccba;transition:color .25s var(--ease)}
 .links a:hover{color:#fff}
-.lang{display:flex;gap:2px;font-size:13px}
-.lang button{padding:6px 8px;color:var(--dmute);border-radius:4px}
-.lang button[aria-pressed=true]{color:var(--cream);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;background:var(--amber);color:var(--night);text-decoration:none;font-weight:500;font-size:15px;transition:transform .2s var(--ease),background .2s}
-.btn:hover{background:#e6b27c}
+.lang{display:flex;gap:2px;font:400 12px/1 var(--mono);letter-spacing:.06em}
+.lang button{padding:8px 8px;color:var(--text2);border-radius:4px;transition:color .25s var(--ease)}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed=true]{color:var(--text);box-shadow:inset 0 -1px 0 var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;background:var(--accent);color:#1a1009;text-decoration:none;font-weight:500;font-size:15px;text-shadow:none;transition:transform .25s var(--ease),background-color .25s var(--ease),box-shadow .35s var(--ease);box-shadow:0 0 0 0 rgba(226,168,79,0)}
+.btn:hover{background:var(--accent-hover);box-shadow:0 10px 34px -10px rgba(226,168,79,.55)}
 .btn:active{transform:scale(.97)}
 .btn.sm{height:40px;padding:0 18px;font-size:14px}
-.btn .ar{transition:transform .25s var(--ease)}
+.btn .ar{transition:transform .3s var(--ease)}
 .btn:hover .ar{transform:translateX(3px)}
-.lnk{font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.lnk{font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--accent-muted);transition:text-decoration-color .25s var(--ease)}
+.lnk:hover{text-decoration-color:var(--accent)}
+.label{font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;margin-top:calc(var(--demo)*-1)}
-.hero .bg{position:absolute;inset:0}
-.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.08);transition:transform 2.4s var(--ease)}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,9,.9) 0%,rgba(14,11,9,.62) 42%,rgba(14,11,9,.12) 75%),linear-gradient(0deg,rgba(14,11,9,.85) 0%,rgba(14,11,9,0) 45%)}
-.hero .wrap{position:relative;width:100%;padding-top:calc(var(--demo) + var(--nav) + 60px);padding-bottom:clamp(40px,7vh,72px)}
-.eyebrow{font-size:14px;color:#cfc4b6;letter-spacing:.02em;margin-bottom:26px}
-h1{font:400 clamp(46px,7.2vw,122px)/.96 var(--serif);letter-spacing:-.02em}
-h1 i{font-style:italic;color:var(--amber)}
-h1 .ln{display:block;overflow:hidden;padding-bottom:.07em}
-h1 .ln>span{display:block}
-.hero .low{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:34px}
-.lead{max-width:30em;font-size:18px;color:#d7ccbe}
-.ctas{display:flex;align-items:center;gap:28px;margin-top:28px;flex-wrap:wrap}
-.status{font-size:14px;color:#cfc4b6;display:flex;align-items:center;gap:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:#7b7066;flex:none}
-.dot.open{background:#7fb36a;box-shadow:0 0 0 4px rgba(127,179,106,.18)}
+/* ---------- hero: pinned scroll journey ---------- */
+.hero{position:relative;height:max(620vh,5300px)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#140e0a}
+.poster,.stage video{position:absolute;inset:0;width:100%;height:100%}
+.poster{background:#140e0a center/cover no-repeat}
+.stage video{object-fit:cover;opacity:0;transition:opacity .9s var(--ease);will-change:transform;transform:translateZ(0)}
+.stage.video-ready video{opacity:1}
+.stage.video-failed video{display:none}
+.scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(14,9,6,0) 38%,rgba(14,9,6,.6) 100%),linear-gradient(180deg,rgba(14,9,6,.55) 0%,rgba(14,9,6,0) 18%)}
+.band{position:absolute;top:calc(var(--nav) + 11vh);opacity:0;pointer-events:none;text-shadow:var(--tshadow)}
+.band.L{left:var(--pad);width:min(37vw,600px)}
+.band.R{right:var(--pad);width:min(37vw,600px);text-align:right}
+.band.C{left:50%;top:calc(var(--nav) + 7vh);width:min(80vw,1040px);margin-left:max(-40vw,-520px);text-align:center}
+.band::before{content:"";position:absolute;inset:-26% -14%;z-index:-1;pointer-events:none;opacity:calc(.25 + .75*var(--k,1));background:radial-gradient(ellipse 72% 64% at 50% 50%,rgba(12,8,5,.66) 0%,rgba(12,8,5,.42) 46%,rgba(12,8,5,0) 76%)}
+.band.C::before{inset:-30% -8% -20%;background:radial-gradient(ellipse 64% 60% at 50% 46%,rgba(12,8,5,.62) 0%,rgba(12,8,5,.38) 48%,rgba(12,8,5,0) 76%)}
+.band.on .row{pointer-events:auto}
+.band .bh{font:400 clamp(44px,5.6vw,96px)/1 var(--display);letter-spacing:-.012em;text-wrap:balance}
+.band .bh i,.band .bh .em{font-style:italic;color:#f3c77e}
+.band .chip{display:inline-block;margin-bottom:26px;padding:8px 12px;border-radius:10px;background:rgba(14,9,6,.5);border:1px solid rgba(242,232,218,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:0 1px 3px rgba(8,5,3,.85)}
+.band .vis{display:block}
+.band .ln{display:block}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block}
+/* band 1: words fall into place, like the drop */
+.b1 .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-.55em))}
+.b1 .chip{--kc:clamp(0,var(--k,0)*2,1);opacity:var(--kc)}
+/* band 2: letters pour in one after another, like the honey thread */
+.b2 .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*3.2,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-.42em)) scaleY(calc(1.12 - .12*var(--kc)))}
+/* band 3: letters spread out from the middle, like rings on the surface */
+.b3 .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.4,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*var(--jx,0em))) scale(calc(.9 + .1*var(--kc)))}
+/* band 4: the surface is calm, the page settles */
+.b4 .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*.42em))}
+.b4 .sub{--ks:clamp(0,(var(--k,0) - .6)*4,1);opacity:var(--ks);transform:translateY(calc((1 - var(--ks))*14px));margin:22px auto 0;max-width:44ch;font-size:clamp(17px,1.35vw,20px);color:#eadfcf;text-wrap:balance}
+.b4 .row{--kb:clamp(0,(var(--k,0) - .74)*5,1);opacity:var(--kb);transform:translateY(calc((1 - var(--kb))*14px));display:flex;gap:28px;align-items:center;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.cue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#e8dccb;transition:opacity .6s var(--ease);text-shadow:0 1px 6px rgba(8,5,3,.9)}
+.cue.off{opacity:0}
+.ring{width:40px;height:40px;transform:rotate(-90deg);color:var(--accent);transition:opacity .6s var(--ease)}
+.ring circle{transition:stroke-dashoffset .2s linear}
+.ring .bg{color:rgba(242,232,218,.2)}
+.cue .hint{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transition:opacity .8s var(--ease)}
+.cue .hint i{display:block;width:1px;height:38px;background:linear-gradient(rgba(226,168,79,0),var(--accent));transform-origin:top;animation:cueline 2.6s var(--io) -.4s infinite}
+@keyframes cueline{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.stage.video-ready .ring,.stage.video-failed .ring{opacity:0}
+.stage.video-ready .cue .hint,.stage.video-failed .cue .hint{opacity:1}
+.static-copy{display:none}
 
-/* entrance */
-.js .hero h1 .ln>span{transform:translateY(105%);transition:transform 1.1s var(--ease)}
-.js .hero h1 .ln:nth-child(2)>span{transition-delay:.08s}
-.js .hero h1 .ln:nth-child(3)>span{transition-delay:.16s}
-.js .hero .eyebrow,.js .hero .low{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s}
-.go .hero h1 .ln>span{transform:none}
-.go .hero .eyebrow,.go .hero .low{opacity:1;transform:none}
-.go .hero .bg img{transform:none}
-.js .rv{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .rv.on{opacity:1;transform:none}
+/* static hero: phones, portrait tablets, coarse portrait, landscape phones, reduced motion */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:100vh;height:100svh;min-height:600px}
+  .stage video,.band,.cue{display:none}
+  .poster{background-image:url(assets/hero-static.jpg)!important;background-position:50% 30%}
+  .scrim{background:linear-gradient(180deg,rgba(14,9,6,.55) 0%,rgba(14,9,6,0) 22%,rgba(14,9,6,0) 40%,rgba(14,9,6,.82) 70%,rgba(14,9,6,.96) 100%)}
+  .static-copy{display:flex;position:absolute;left:0;right:0;bottom:0;flex-direction:column;align-items:flex-start;padding:0 var(--pad) calc(40px + env(safe-area-inset-bottom));text-shadow:var(--tshadow)}
+}
+.static-copy .bh{font:400 clamp(40px,10.5vw,76px)/1.02 var(--display);letter-spacing:-.01em;margin:18px 0 0}
+.static-copy .bh i{display:block;font-style:italic;color:#f3c77e}
+.static-copy .sub{margin-top:18px;font-size:17px;color:#eadfcf;max-width:30ch}
+.static-copy .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:26px}
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce){
+  /* static hero on short landscape screens: text left, drop right */
+  @media (orientation: landscape) and (max-height: 560px){
+    .stage{min-height:0}
+    .poster{background-image:url(assets/hero-poster.jpg)!important;background-size:cover;background-position:50% 30%}
+    .scrim{background:linear-gradient(90deg,rgba(14,9,6,.94) 0%,rgba(14,9,6,.72) 34%,rgba(14,9,6,.12) 62%,rgba(14,9,6,.05) 100%)}
+    .static-copy{top:0;justify-content:center;padding:calc(var(--demo) + var(--nav)) var(--pad) 12px;max-width:64%}
+    .static-copy .bh{font-size:clamp(26px,4.6vw,40px);margin-top:8px}
+    .static-copy .sub{display:none}
+    .static-copy .row{margin-top:14px}
+  }
+}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#6f6458;flex:none}
+.dot.open{background:#8fbf6f;box-shadow:0 0 0 4px rgba(143,191,111,.16)}
 
-/* ---------- section heads ---------- */
+/* ---------- sections ---------- */
 section{scroll-margin-top:calc(var(--nav) + 8px)}
-.sec{padding:clamp(80px,11vw,160px) 0}
-.kicker{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--dmute);margin-bottom:18px}
-h2.big{font:400 clamp(40px,5.4vw,84px)/1 var(--serif);letter-spacing:-.015em}
-h2.big i{font-style:italic;color:var(--amber)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
-.head p{max-width:27em;color:var(--dmute)}
+.sec{padding:clamp(96px,12vw,180px) 0}
+h2.big{font:400 clamp(40px,5.2vw,84px)/1.02 var(--display);letter-spacing:-.012em;text-wrap:balance}
+h2.big i{font-style:italic;color:var(--accent)}
+.lede{color:var(--text2);font-size:18px;max-width:34ch}
 
-/* ---------- try-on ---------- */
-.try{background:var(--night2)}
+/* signature: a drop lands, rings spread (one per section head) */
+.drip{position:relative;width:168px;height:132px;margin-bottom:4px}
+.drip .dl{position:absolute;left:83.5px;top:0;width:1px;height:88px;background:linear-gradient(rgba(226,168,79,0),var(--accent));transform:scaleY(0);transform-origin:top;transition:transform 1s var(--io)}
+.drip .dd{position:absolute;left:79px;top:82px;width:10px;height:13px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--accent);box-shadow:0 0 16px 3px rgba(226,168,79,.5);opacity:0;transform:translateY(-40px) scale(.5);transition:opacity .35s var(--ease) .75s,transform .55s cubic-bezier(.55,0,.8,.2) .75s}
+.drip svg{position:absolute;left:0;top:78px;width:168px;height:56px;overflow:visible}
+.drip ellipse{fill:none;stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transform:scale(.12);transform-box:fill-box;transform-origin:center;transition:transform 1.8s var(--ease),opacity 1.8s var(--ease)}
+.drip .rg{transform-box:fill-box}
+.in .drip .dl,.rv.in.drip .dl{transform:scaleY(1)}
+.in .drip .dd{opacity:1;transform:none}
+.in .drip .r1{opacity:.85;transform:none;transition-delay:1.25s}
+.in .drip .r2{opacity:.5;transform:none;transition-delay:1.42s}
+.in .drip .r3{opacity:.26;transform:none;transition-delay:1.6s}
+.live .drip .rg{animation:breathe 6.5s ease-in-out -2.2s infinite}
+.live .drip .dd{animation:glint 6.5s ease-in-out -2.2s infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes glint{0%,100%{box-shadow:0 0 14px 2px rgba(226,168,79,.45)}50%{box-shadow:0 0 22px 5px rgba(226,168,79,.6)}}
+.c-drip{margin-left:auto;margin-right:auto}
+
+/* reveal choreography */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .stag>*{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .stag.in>*{opacity:1;transform:none}
+.js .stag.in>*:nth-child(2){transition-delay:.1s}
+.js .stag.in>*:nth-child(3){transition-delay:.2s}
+.js .stag.in>*:nth-child(4){transition-delay:.3s}
+.js .stag.in>*:nth-child(5){transition-delay:.4s}
+.js .stag.in>*:nth-child(6){transition-delay:.5s}
+.js .stag.settled>*{transition-delay:0s!important}
+
+/* 1 · why AMBRA */
+.why .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(56px,7vw,104px)}
+.why .top .lede{justify-self:end}
+.promises{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px)}
+.promises li{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;padding:34px 0 40px;border-top:1px solid var(--line);position:relative}
+.promises li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--io) .2s}
+.promises.in li::before{transform:scaleX(.18)}
+.promises .n{grid-row:span 2;font:400 12px/2.4 var(--mono);color:var(--accent);letter-spacing:.08em}
+.promises h3{font:400 clamp(26px,2.3vw,36px)/1.12 var(--display)}
+.promises p{color:var(--text2);max-width:40ch}
+
+/* 2 · try-on (the one interactive moment) */
+.try{background:linear-gradient(180deg,rgba(27,20,15,0),rgba(27,20,15,.85) 12%,rgba(27,20,15,.85) 88%,rgba(27,20,15,0))}
+.try .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(44px,5vw,76px)}
+.try .head h2{max-width:15ch}
+.try .head .lede{max-width:32ch}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
-.frame{position:relative;height:min(78vh,820px);aspect-ratio:2/3;overflow:hidden;border-radius:2px;background:#2a231d}
+.frame{position:relative;height:min(78vh,800px);aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:#2a2019;box-shadow:0 40px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(242,232,218,.06)}
 .frame img,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame canvas{opacity:0;transition:opacity .5s}
+.frame canvas{opacity:0;transition:opacity .6s var(--ease)}
 .frame.gl canvas{opacity:1}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 85% at 50% 60%,rgba(255,255,255,0) 38%,rgba(70,42,20,.6) 100%),linear-gradient(180deg,rgba(200,146,90,.38),rgba(160,104,56,.34));mix-blend-mode:multiply;box-shadow:inset 0 0 160px rgba(18,13,9,.6)}
 .pick{align-self:start;padding-top:clamp(0px,5vh,48px);min-width:0}
-.styles{list-style:none}
-.mode{display:inline-flex;padding:4px;border:1px solid var(--dline);border-radius:999px;margin-bottom:26px}
-.mode button{padding:9px 20px;border-radius:999px;font:500 14px/1 var(--sans);color:var(--dmute);transition:background-color .3s var(--ease),color .3s}
-.mode button:hover{color:var(--cream)}
-.mode button[aria-pressed=true]{background:var(--cream);color:var(--night)}
+.mode{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:999px;margin-bottom:26px}
+.mode button{padding:9px 20px;border-radius:999px;font:500 14px/1 var(--sans);color:var(--text2);transition:background-color .35s var(--ease),color .35s var(--ease),transform .2s var(--ease)}
+.mode button:hover{color:var(--text)}
+.mode button[aria-pressed=true]{background:var(--text);color:var(--canvas)}
 .mode button:active{transform:scale(.97)}
-.styles button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:7px 0;font:400 clamp(28px,2.4vw,40px)/1.1 var(--serif);color:rgba(239,232,221,.34);transition:color .35s,transform .45s var(--ease)}
-.styles button:hover{color:rgba(239,232,221,.7)}
-.styles button[aria-pressed=true]{color:var(--cream);font-style:italic;transform:translateX(10px)}
-.styles button small{font:400 13px/1 var(--sans);color:var(--dmute);font-style:normal;letter-spacing:.02em;opacity:0;transition:opacity .3s}
+.styles{list-style:none}
+.styles button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:6px 0;font:400 clamp(28px,2.4vw,40px)/1.1 var(--display);color:rgba(242,232,218,.32);transition:color .4s var(--ease),transform .5s var(--ease)}
+.styles button:hover{color:rgba(242,232,218,.7)}
+.styles button[aria-pressed=true]{color:var(--text);font-style:italic;transform:translateX(10px)}
+.styles button small{font:400 12px/1 var(--mono);color:var(--accent);font-style:normal;letter-spacing:.04em;opacity:0;transition:opacity .35s var(--ease)}
 .styles button[aria-pressed=true] small{opacity:1}
-.colors .sw{display:grid;grid-template-columns:repeat(3,52px);gap:14px;margin:4px 0 26px}
-.sw button{width:52px;height:52px;border-radius:50%;position:relative;transition:transform .2s var(--ease)}
+.colors .sw{display:grid;grid-template-columns:repeat(3,52px);gap:14px;margin:12px 0 26px}
+.sw button{width:52px;height:52px;border-radius:50%;position:relative;transition:transform .25s var(--ease)}
 .sw button::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.sw button::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--cream);opacity:0;transform:scale(.82);transition:opacity .25s,transform .35s var(--ease)}
+.sw button::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0;transform:scale(.82);transition:opacity .3s var(--ease),transform .4s var(--ease)}
 .sw button[aria-pressed=true]::after{opacity:1;transform:none}
 .sw button:hover{transform:translateY(-2px)}
 .sw button:active{transform:scale(.94)}
-.card{border-top:1px solid var(--dline);padding-top:20px}
-.card .nm{font:italic 400 30px/1.1 var(--serif)}
+.card{border-top:1px solid var(--line);padding-top:20px}
+.card .nm{font:italic 400 30px/1.1 var(--display)}
 .card dl{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}
-.card dt{color:var(--dmute)}
+.card dt{color:var(--text2)}
 .card dd{text-align:right;font-variant-numeric:tabular-nums}
-.card .tot{margin-top:16px;padding-top:14px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;align-items:baseline}
-.card .tot b{font:400 28px/1 var(--serif);font-variant-numeric:lining-nums}
+.card .tot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.card .tot b{font:400 30px/1 var(--display);color:var(--accent)}
 .card .act{margin-top:24px}
-.hint{margin-top:18px;font-size:13px;color:var(--dmute);max-width:24em}
+.tryhint{margin-top:18px;font-size:13px;color:var(--text2);max-width:26em}
 
-/* ---------- cream block ---------- */
-.cream{--ink:var(--cream);--mute:var(--dmute);--line:var(--dline);--paper:var(--night);background:var(--night2);color:var(--cream);border-top:1px solid var(--dline);border-bottom:1px solid var(--dline)}
-.cream .kicker{color:var(--mute)}
-.cream h2.big i{color:var(--amber)}
-.cream .head p{color:var(--mute)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px;border-bottom:1px solid var(--line)}
-.tabs button{position:relative;padding:12px 18px 14px;font-size:16px;color:var(--mute);transition:color .2s}
-.tabs button[aria-selected=true]{color:var(--ink)}
-.tabs button::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s var(--ease)}
-.tabs button[aria-selected=true]::after{transform:none}
-.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.pics{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper);border-radius:2px}
-.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
-.pics img.on{opacity:1;transform:none}
+/* 3 · the visit, three steps */
+.visit .head{text-align:center;margin-bottom:clamp(48px,6vw,88px)}
+.visit .head .label{margin-bottom:16px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
+.steps figure{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:var(--panel2);box-shadow:0 0 0 1px rgba(242,232,218,.06)}
+.steps figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.steps.in figure img{transform:scale(1.0)}
+.steps li:hover figure img{transform:scale(1.035)}
+.steps figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,9,6,0) 55%,rgba(14,9,6,.55));pointer-events:none}
+.steps .num{position:absolute;left:18px;top:16px;z-index:1;font:400 11px/1 var(--mono);letter-spacing:.14em;color:#f3dcb4;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.steps h3{font:400 clamp(24px,2vw,30px)/1.15 var(--display);margin:22px 0 8px}
+.steps p{color:var(--text2);max-width:34ch}
+
+/* 4 · prices */
+.prices .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start}
+.prices .side{position:sticky;top:calc(var(--nav) + 40px)}
+.prices .side .lede{margin-top:22px}
+.cats{display:flex;flex-direction:column;align-items:flex-start;margin-top:40px}
+.cats button{position:relative;padding:6px 0 6px 26px;font:400 clamp(26px,2.4vw,38px)/1.15 var(--display);color:rgba(242,232,218,.32);text-align:left;transition:color .4s var(--ease)}
+.cats button:hover{color:rgba(242,232,218,.72)}
+.cats button::before{content:"";position:absolute;left:2px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.4);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.cats button[aria-selected=true]{color:var(--text);font-style:italic}
+.cats button[aria-selected=true]::before{opacity:1;transform:none}
 .list{list-style:none}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.list li:first-child{padding-top:4px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
 .list .n{font-size:19px;font-weight:500}
-.list .d{grid-column:1;color:var(--mute);font-size:15px}
-.list .t{color:var(--mute);font-size:15px;white-space:nowrap;grid-row:1;grid-column:2}
-.list .p{font:400 23px/1 var(--serif);white-space:nowrap;grid-row:1;grid-column:3;font-variant-numeric:lining-nums tabular-nums;text-align:right;min-width:4.5em}
-.list.swap li{animation:rowin .5s var(--ease) both}
-@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
-.note{margin-top:22px;color:var(--mute);font-size:14px}
-.care{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(90px,12vw,170px)}
-.care .ph{aspect-ratio:3/2;overflow:hidden;border-radius:2px}
-.care .ph img{width:100%;height:100%;object-fit:cover}
-.care ul{list-style:none;margin-top:30px}
-.care li{padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+.list .d{grid-column:1;color:var(--text2);font-size:15px}
+.list .t{font:400 12px/1 var(--mono);color:var(--text2);letter-spacing:.04em;white-space:nowrap;grid-row:1;grid-column:2}
+.list .p{font:400 25px/1 var(--display);white-space:nowrap;grid-row:1;grid-column:3;text-align:right;min-width:4.6em;color:var(--text)}
+.list.swap li{animation:rowin .6s var(--ease) both}
+@keyframes rowin{from{opacity:0;transform:translateY(10px)}}
+.note{margin-top:22px;color:var(--text3);font-size:14px}
 
-/* ---------- booking ---------- */
-.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px)}
-.book .side p{color:var(--dmute);margin-top:22px;max-width:22em}
+/* 5 · questions */
+.faq .head{text-align:center;margin-bottom:clamp(40px,5vw,72px)}
+.faq .head .label{margin-bottom:16px}
+.qa{list-style:none;max-width:860px;margin:0 auto}
+.qa li{padding:30px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 48px}
+.qa li:last-child{border-bottom:1px solid var(--line)}
+.qa h3{font:italic 400 clamp(22px,1.9vw,28px)/1.2 var(--display)}
+.qa p{color:var(--text2)}
+
+/* 6 · booking: the page comes to rest on the calm surface */
+.book{position:relative;overflow:hidden}
+.book .still{position:absolute;inset:auto 0 0 0;height:min(70%,720px);background:url(assets/hero-ending.jpg) 50% 80%/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%);pointer-events:none}
+.book .wrap{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px)}
+.book .side .lede{margin-top:22px}
 .picked{margin-top:28px;display:none;gap:14px;align-items:center}
-.picked.on{display:flex;animation:rowin .5s var(--ease) both}
+.picked.on{display:flex;animation:rowin .6s var(--ease) both}
 .picked img{width:64px;height:96px;object-fit:cover;border-radius:2px}
-.picked span{font-size:14px;color:var(--dmute)}
-.picked b{display:block;color:var(--cream);font-weight:500;font-size:16px}
-.step{padding:26px 0;border-top:1px solid var(--dline)}
-.step h3{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--dmute);margin-bottom:16px}
+.picked span{font-size:14px;color:var(--text2)}
+.picked b{display:block;color:var(--text);font-weight:500;font-size:16px}
+.formbox{background:rgba(27,20,15,.72);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,40px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.step{padding:22px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step h3{margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--dline);font-size:15px;transition:background .2s,color .2s,border-color .2s,transform .15s}
-.chip:hover{border-color:rgba(239,232,221,.6)}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed=true]{background:var(--cream);color:var(--night);border-color:var(--cream)}
-.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
-.chip small{display:block;font-size:12px;opacity:.7;line-height:1.2}
-.days .chip{min-width:64px;text-align:center;line-height:1.25}
+.pill{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);font-size:15px;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .15s var(--ease)}
+.pill:hover{border-color:rgba(242,232,218,.75)}
+.pill:active{transform:scale(.96)}
+.pill[aria-pressed=true]{background:var(--text);color:var(--canvas);border-color:var(--text)}
+.pill:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.pill small{display:block;font-size:12px;opacity:.7;line-height:1.2}
+.days .pill{min-width:64px;text-align:center;line-height:1.25}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field label{display:block;font-size:14px;color:var(--dmute);margin-bottom:6px}
-.field input{width:100%;height:50px;border:1px solid var(--dline);background:rgba(239,232,221,.04);border-radius:6px;padding:0 14px;font:inherit;font-size:16px;color:var(--cream);transition:border-color .2s}
-.field input:focus{outline:none;border-color:var(--amber)}
-.field .err{color:#e49a7a;font-size:13px;margin-top:6px;min-height:1.2em}
-.field.bad input{border-color:#e49a7a}
-.sum{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--dline)}
-.sum p{color:var(--dmute);font-size:15px}
-.sum p b{color:var(--cream);font-weight:500}
-.done{display:none;padding:36px;border-radius:4px;background:var(--night2);border:1px solid var(--dline)}
-.done h3{font:italic 400 34px/1.1 var(--serif);margin-bottom:12px;color:var(--amber)}
-.done p{color:var(--dmute)}
+.field label{display:block;font-size:14px;color:var(--text2);margin-bottom:6px}
+.field input{width:100%;height:50px;border:1px solid var(--line2);background:rgba(242,232,218,.04);border-radius:6px;padding:0 14px;font:inherit;font-size:16px;color:var(--text);transition:border-color .25s var(--ease)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.field .err{color:#eba584;font-size:13px;margin-top:6px;min-height:1.2em}
+.field.bad input{border-color:#eba584}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+.sum p{color:var(--text2);font-size:15px}
+.sum p b{color:var(--text);font-weight:500}
+.formbox .done{display:none;padding:8px 0}
+.formbox .done h3{font:italic 400 36px/1.1 var(--display);margin-bottom:12px;color:var(--accent)}
+.formbox .done p{color:var(--text2)}
 .booked .form{display:none}
-.booked .done{display:block;animation:rowin .6s var(--ease) both}
+.booked .done{display:block!important;animation:rowin .7s var(--ease) both}
 
-/* ---------- visit + footer ---------- */
-.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);border-top:1px solid var(--dline);padding-top:36px}
-.visit h3{font:500 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--dmute);margin-bottom:14px}
-.visit p,.visit dd{font-size:17px}
+/* 7 · contact */
+.contact{padding-top:0}
+.contact h2{margin-bottom:40px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);border-top:1px solid var(--line);padding-top:36px}
+.info h3{margin-bottom:14px}
+.info p,.info dd{font-size:17px}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
-.hours dt{color:var(--dmute)}
-.visit .status{margin-top:14px}
-footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute);font-size:14px;overflow:hidden}
-.word{font:400 clamp(72px,23vw,360px)/.8 var(--serif);letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px rgba(217,160,102,.55);margin-bottom:40px;white-space:nowrap;text-align:center}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--dline);padding-top:22px}
+.hours dt{color:var(--text2)}
+.info .status{margin-top:14px}
+
+footer{padding:48px 0 calc(40px + env(safe-area-inset-bottom));color:var(--text2);font-size:14px;overflow:hidden}
+.word{font:400 clamp(72px,22vw,340px)/.8 var(--display);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(226,168,79,.5);margin-bottom:44px;white-space:nowrap;text-align:center;padding-left:.06em}
+.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.foot a{text-underline-offset:3px}
 
 .mbar{display:none}
-
+@media (pointer:coarse){.btn{min-height:44px}.lang button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media (max-height:560px){.cue{display:none}}
 @media (max-width:1100px){
   .studio{grid-template-columns:1fr 1fr;grid-template-areas:"frame frame" "styles colors"}
   .studio .frame{grid-area:frame;justify-self:center}
@@ -221,17 +342,18 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
 }
 @media (max-width:960px){
   .links{display:none}
-  .svc,.book,.care{grid-template-columns:1fr}
-  .pics{aspect-ratio:3/2}
-  .visit{grid-template-columns:1fr 1fr}
+  .why .top,.prices .grid,.book .wrap{grid-template-columns:1fr}
+  .why .top .lede{justify-self:start}
+  .prices .side{position:static}
+  .info{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .promises{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   :root{--nav:60px}
-  .nav{gap:14px}
+  .nav{gap:12px}
   .nav .btn{display:none}
-  .hero .bg img{object-position:70% 40%}
-  .hero .bg::after{background:linear-gradient(0deg,rgba(14,11,9,.95) 0%,rgba(14,11,9,.7) 50%,rgba(14,11,9,.25) 100%)}
-  .lead{font-size:17px}
+  .lede{font-size:17px}
   .studio{grid-template-columns:1fr;grid-template-areas:"frame" "styles" "colors";gap:20px}
   .mode{margin-bottom:14px}
   .frame{height:auto;width:100%;aspect-ratio:4/5}
@@ -241,86 +363,141 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
   .styles button{font-size:26px;padding:4px 14px 4px 0}
   .styles button[aria-pressed=true]{transform:none}
   .styles button small{display:none}
-  .colors .kicker{display:none}
+  .colors .label{display:none}
   .colors .sw{grid-template-columns:repeat(6,1fr);gap:6px;justify-items:center;margin-bottom:20px}
   .sw button{width:48px;height:48px}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 calc(var(--pad) - 12px)}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button{white-space:nowrap;padding:12px 12px 14px}
-  .tabs button::after{left:12px;right:12px}
+  .cats{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px 18px;margin:28px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{white-space:nowrap;font-size:24px;padding-left:18px}
   .list li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
   .list .t{grid-row:2;grid-column:1}
   .list .d{grid-row:3}
   .list .p{grid-column:2;grid-row:1}
+  .qa li{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr}
-  .visit{grid-template-columns:1fr}
-  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .45s var(--ease)}
+  .info{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(140%);transition:transform .5s var(--ease)}
   .mbar.on{transform:none}
-  .mbar .btn{width:100%;justify-content:center;height:52px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .mbar .btn{width:100%;height:52px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
+  .js .rv,.js .stag>*{opacity:1!important;transform:none!important}
+  .drip .dl,.drip .dd{transform:none!important;opacity:1!important}
+  .drip .r1{opacity:.85!important;transform:none!important}
+  .drip .r2{opacity:.5!important;transform:none!important}
+  .drip .r3{opacity:.26!important;transform:none!important}
+  .promises li::before{transform:scaleX(.18)!important}
+  .steps figure img{transform:none!important}
+  .mote{display:none}
 }
 </style>
 </head>
 <body class="sk">
-<script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';d.lang='uk'}d.classList.add('js');try{if(window.__noLoader||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('seen')}catch(e){}if(!d.classList.contains('seen'))document.body.classList.add('lock')})()</script>
+<script>(function(){var d=document.documentElement,b=document.body,l=null;try{l=localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){b.className='ua';d.lang='uk'}d.classList.add('js')})()</script>
+<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">Перейти до змісту</span></a>
 
-<div class="ld" id="ld" aria-hidden="true">
-  <div class="w"><span class="o">AMBRA</span><span class="f" id="ldf">AMBRA</span></div>
-  <div class="shade" id="lds"></div>
-  <div class="meta"><span><span data-lang="sk">salón krásy · Bratislava</span><span data-lang="ua">салон краси · Братислава</span></span><span class="pct" id="ldp">000</span></div>
+<div class="env" aria-hidden="true">
+  <i class="mote" style="left:8%;--d:52s;--dl:-6s;--dx:30px"></i>
+  <i class="mote" style="left:21%;--d:44s;--dl:-31s;--dx:-24px"></i>
+  <i class="mote" style="left:37%;--d:60s;--dl:-18s;--dx:16px"></i>
+  <i class="mote" style="left:58%;--d:48s;--dl:-40s;--dx:-30px"></i>
+  <i class="mote" style="left:71%;--d:56s;--dl:-12s;--dx:22px"></i>
+  <i class="mote" style="left:86%;--d:46s;--dl:-27s;--dx:-18px"></i>
+  <i class="mote" style="left:94%;--d:62s;--dl:-50s;--dx:12px"></i>
 </div>
 
-<div class="demo"><span data-lang="sk">Ukážka: fiktívny salón.</span><span data-lang="ua">Приклад: вигаданий салон.</span> <a href="../../#prace"><span data-lang="sk">Web vytvoril Max</span><span data-lang="ua">Сайт зробив Макс</span> →</a></div>
+<div class="demo"><span data-lang="sk">Ukážka: vymyslený salón.</span><span data-lang="ua">Приклад: вигаданий салон.</span> <a href="../../#prace"><span data-lang="sk">Web vytvoril Max</span><span data-lang="ua">Сайт зробив Макс</span> →</a></div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="AMBRA">AMBRA</a>
   <nav class="links" aria-label="Menu">
+    <a href="#preco"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span></a>
     <a href="#skusobna"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span></a>
-    <a href="#sluzby"><span data-lang="sk">Služby a ceny</span><span data-lang="ua">Послуги й ціни</span></a>
+    <a href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a>
     <a href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Jazyk / Мова"><button data-set="sk" aria-pressed="true">SK</button><button data-set="ua" aria-pressed="false">UA</button></div>
+  <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
   <a class="btn sm" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span></a>
 </header>
 
-<main id="top">
-  <section class="hero" id="hero" aria-labelledby="h1">
-    <div class="bg"><img src="img/wash.webp" srcset="img/wash-s.webp 1000w, img/wash.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Umývanie vlasov s masážou hlavy / Миття волосся з масажем голови" fetchpriority="high"></div>
-    <div class="wrap">
-      <p class="eyebrow"><span data-lang="sk">Salón krásy v Bratislave · vlasy, farbenie, nechty</span><span data-lang="ua">Салон краси в Братиславі · волосся, фарбування, нігті</span></p>
-      <h1 id="h1"><span data-lang="sk"><span class="ln"><span>Vyskúšajte si účes</span></span><span class="ln"><span><i>skôr,</i> než si</span></span><span class="ln"><span>sadnete do kresla</span></span></span><span data-lang="ua"><span class="ln"><span>Приміряйте зачіску</span></span><span class="ln"><span><i>ще до того,</i> як</span></span><span class="ln"><span>сядете в крісло</span></span></span></h1>
-      <div class="low">
-        <div>
-          <p class="lead"><span data-lang="sk">Vyberte si strih a farbu na fotke nižšie. Potom si rezervujte termín a o zvyšok sa postaráme my.</span><span data-lang="ua">Оберіть стрижку й колір на фото нижче. Потім запишіться, а решту зробимо ми.</span></p>
-          <div class="ctas">
-            <a class="btn" href="#skusobna"><span data-lang="sk">Vyskúšať účes</span><span data-lang="ua">Приміряти зачіску</span> <span class="ar" aria-hidden="true">↓</span></a>
-            <a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span></a>
-          </div>
-        </div>
-        <p class="status"><span class="dot" data-open></span><span data-now></span></p>
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-label="AMBRA">
+    <div class="stage" id="stage">
+      <div class="poster" id="poster" aria-hidden="true"></div>
+      <video id="hv" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="band b1 L" data-a="0" data-b=".25">
+        <p class="chip label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span></p>
+        <h1 class="bh" data-split="w"><span data-lang="sk">Jantár vzniká pomaly.</span><span data-lang="ua">Бурштин народжується повільно.</span></h1>
       </div>
+      <div class="band b2 R" data-a=".27" data-b=".52">
+        <p class="bh" data-split="pour"><span data-lang="sk">Krásne vlasy <i>tiež.</i></span><span data-lang="ua">Гарне волосся <i>теж.</i></span></p>
+      </div>
+      <div class="band b3 L" data-a=".54" data-b=".78">
+        <p class="bh" data-split="ripple"><span data-lang="sk"><span class="ln">Najprv počúvame.</span><span class="ln"><i>Potom striháme.</i></span></span><span data-lang="ua"><span class="ln">Спершу слухаємо.</span><span class="ln"><i>Потім стрижемо.</i></span></span></p>
+      </div>
+      <div class="band b4 C" data-a=".80" data-b="1">
+        <h2 class="bh" data-split="w"><span data-lang="sk">Hodina, ktorá je <i>len vaša.</i></span><span data-lang="ua">Година, яка <i>тільки ваша.</i></span></h2>
+        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty v Starom Meste. Cenu poznáte vopred.</span><span data-lang="ua">Стрижка, фарбування й нігті в Старому Місті. Ціну знаєте заздалегідь.</span></p>
+        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#skusobna"><span data-lang="sk">Vyskúšať účes</span><span data-lang="ua">Приміряти зачіску</span></a></div>
+      </div>
+
+      <div class="static-copy">
+        <p class="label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span></p>
+        <h1 class="bh"><span data-lang="sk">Jantár vzniká pomaly. <i>Krásne vlasy tiež.</i></span><span data-lang="ua">Бурштин народжується повільно. <i>Гарне волосся теж.</i></span></h1>
+        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty v Starom Meste. Cenu poznáte vopred.</span><span data-lang="ua">Стрижка, фарбування й нігті в Старому Місті. Ціну знаєте заздалегідь.</span></p>
+        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a><span class="status"><span class="dot" data-open></span><span data-now></span></span></div>
+      </div>
+
+      <div class="cue" id="cue" aria-hidden="true">
+        <svg class="ring" id="ring" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+        <span class="hint"><span class="label"><span data-lang="sk">Posúvajte</span><span data-lang="ua">Гортайте</span></span><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec why" id="preco" aria-labelledby="h-why">
+    <div class="wrap">
+      <div class="top">
+        <div class="rv">
+          <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
+          <p class="label"><span data-lang="sk">Pomaly a šetrne</span><span data-lang="ua">Повільно й дбайливо</span></p>
+          <h2 class="big" id="h-why" style="margin-top:16px"><span data-lang="sk">Bojíte sa ísť ku hocikomu? <i>Rozumieme.</i></span><span data-lang="ua">Боїтеся йти до будь-кого? <i>Розуміємо.</i></span></h2>
+        </div>
+        <p class="lede rv"><span data-lang="sk">Väčšina zlých skúseností začína tým, že kaderníčka nepočúva. U nás preto všetko začína rozhovorom.</span><span data-lang="ua">Більшість поганих історій починається з того, що перукарка не слухає. Тому в нас усе починається з розмови.</span></p>
+      </div>
+      <ol class="promises stag">
+        <li><span class="n">01</span><h3><span data-lang="sk">Najprv sa porozprávame.</span><span data-lang="ua">Спершу поговоримо.</span></h3><p><span data-lang="sk">Pred strihom si sadneme a ukážete nám, čo chcete. Stačí fotka alebo pár slov.</span><span data-lang="ua">Перед стрижкою сядемо, і ви покажете, чого хочете. Досить фото або кількох слів.</span></p></li>
+        <li><span class="n">02</span><h3><span data-lang="sk">Päť centimetrov je päť centimetrov.</span><span data-lang="ua">П’ять сантиметрів означає п’ять.</span></h3><p><span data-lang="sk">Striháme presne toľko, koľko poviete. Keď si nie sme istí, opýtame sa.</span><span data-lang="ua">Стрижемо рівно стільки, скільки скажете. Якщо не впевнені, перепитаємо.</span></p></li>
+        <li><span class="n">03</span><h3><span data-lang="sk">Cenu poznáte vopred.</span><span data-lang="ua">Ціну знаєте заздалегідь.</span></h3><p><span data-lang="sk">Povieme ju ešte pred začiatkom, nie pri pokladni.</span><span data-lang="ua">Скажемо її ще до початку, а не біля каси.</span></p></li>
+        <li><span class="n">04</span><h3><span data-lang="sk">Šetrne k vlasom.</span><span data-lang="ua">Дбайливо до волосся.</span></h3><p><span data-lang="sk">Farbíme tak, aby vlasy ostali mäkké. Ak by im farba uškodila, povieme vám to na rovinu.</span><span data-lang="ua">Фарбуємо так, щоб волосся лишалося м’яким. Якщо фарба йому зашкодить, скажемо чесно.</span></p></li>
+      </ol>
     </div>
   </section>
 
   <section class="sec try" id="skusobna" aria-labelledby="h-try">
     <div class="wrap">
-      <div class="head rv">
-        <div><p class="kicker"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span></p>
-        <h2 class="big" id="h-try"><span data-lang="sk">Účes, farba a nechty <i>naživo</i></span><span data-lang="ua">Зачіска, колір і нігті <i>наживо</i></span></h2></div>
-        <p><span data-lang="sk">Zvoľte účes a farbu, alebo prepnite na nechty a vyskúšajte lak. Fotka sa zmení hneď a cena sa spočíta sama.</span><span data-lang="ua">Оберіть зачіску й колір або перемкніть на нігті й приміряйте лак. Фото зміниться одразу, а ціна порахується сама.</span></p>
+      <div class="head">
+        <div class="rv">
+          <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
+          <p class="label"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span></p>
+          <h2 class="big" id="h-try" style="margin-top:16px"><span data-lang="sk">Vyskúšajte si účes <i>skôr, než si sadnete do kresla.</i></span><span data-lang="ua">Приміряйте зачіску <i>ще до того, як сядете в крісло.</i></span></h2>
+        </div>
+        <p class="lede rv"><span data-lang="sk">Zvoľte účes a farbu alebo prepnite na nechty. Fotka sa zmení hneď a cena sa spočíta sama.</span><span data-lang="ua">Оберіть зачіску й колір або перемкніть на нігті. Фото зміниться одразу, а ціна порахується сама.</span></p>
       </div>
       <div class="studio rv">
         <div class="pick">
           <div class="mode" role="group" aria-label="Vlasy alebo nechty / Волосся чи нігті"><button type="button" data-m="h" aria-pressed="true"><span data-lang="sk">Vlasy</span><span data-lang="ua">Волосся</span></button><button type="button" data-m="n" aria-pressed="false"><span data-lang="sk">Nechty</span><span data-lang="ua">Нігті</span></button></div>
           <ul class="styles" id="styles" role="group"></ul>
         </div>
-        <div class="frame" id="frame"><img id="fimg" src="img/st-waves.webp" width="1000" height="1500" alt="Ukážka účesu / Приклад зачіски"><canvas id="gl" aria-hidden="true"></canvas></div>
+        <div class="frame" id="frame"><img id="fimg" src="img/st-waves.webp" width="1000" height="1500" alt="Ukážka účesu / Приклад зачіски" loading="lazy" decoding="async"><canvas id="gl" aria-hidden="true"></canvas></div>
         <div class="colors">
-          <p class="kicker" id="swk">Farba</p>
+          <p class="label" id="swk">Farba</p>
           <div class="sw" id="sw" role="group"></div>
           <div class="card" aria-live="polite">
             <p class="nm" id="cnm"></p>
@@ -328,56 +505,73 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
             <div class="tot"><span><span data-lang="sk">Spolu od</span><span data-lang="ua">Разом від</span></span><b id="ctot"></b></div>
             <a class="btn act" href="#rezervacia" id="take"><span data-lang="sk">Rezervovať tento look</span><span data-lang="ua">Записатися на цей образ</span> <span class="ar" aria-hidden="true">→</span></a>
           </div>
-          <p class="hint" id="hint"></p>
+          <p class="tryhint" id="tryhint"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="cream">
-    <section class="sec" id="sluzby" aria-labelledby="h-svc">
-      <div class="wrap">
-        <div class="head rv">
-          <div><p class="kicker"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></p>
-          <h2 class="big" id="h-svc"><span data-lang="sk">Služby <i>a ceny</i></span><span data-lang="ua">Послуги <i>й ціни</i></span></h2></div>
-          <p><span data-lang="sk">Cena je za prácu aj materiál. Pri dlhých vlasoch vám ju povieme vopred, nie pri pokladni.</span><span data-lang="ua">Ціна за роботу й матеріали. Якщо волосся довге, скажемо ціну заздалегідь, а не біля каси.</span></p>
-        </div>
-        <div class="tabs rv" role="tablist" id="tabs"></div>
-        <div class="svc">
-          <div class="pics rv" id="pics"></div>
-          <div class="rv">
-            <ul class="list" id="list" role="tabpanel" aria-labelledby="tab-0"></ul>
-            <p class="note"><span data-lang="sk">Všetky ceny a služby sú vymyslené, toto je ukážkový web.</span><span data-lang="ua">Усі ціни й послуги вигадані, це приклад сайту.</span></p>
-          </div>
-        </div>
-        <div class="care">
-          <div class="ph rv"><img src="img/style-s.webp" srcset="img/style-s.webp 700w, img/style.webp 1400w" sizes="(max-width:960px) 100vw, 55vw" width="1400" height="934" alt="Kaderník upína účes / Перукар робить зачіску" loading="lazy"></div>
-          <div class="rv">
-            <h2 class="big"><span data-lang="sk">Hodina, <i>ktorá je vaša</i></span><span data-lang="ua">Година, <i>яка ваша</i></span></h2>
-            <ul>
-              <li><span data-lang="sk">Pri každom strihu umývanie s masážou hlavy.</span><span data-lang="ua">До кожної стрижки миття з масажем голови.</span></li>
-              <li><span data-lang="sk">Kávu alebo čaj vám prinesieme, netreba si pýtať.</span><span data-lang="ua">Каву чи чай принесемо самі, просити не треба.</span></li>
-              <li><span data-lang="sk">Medzi klientkami máme 15 minút. Nikto sa nenáhli.</span><span data-lang="ua">Між клієнтками маємо 15 хвилин. Ніхто не поспішає.</span></li>
-            </ul>
-          </div>
-        </div>
+  <section class="sec visit" id="navsteva" aria-labelledby="h-visit">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="label"><span data-lang="sk">Návšteva</span><span data-lang="ua">Візит</span></p>
+        <h2 class="big" id="h-visit"><span data-lang="sk">Ako to u nás <i>prebieha</i></span><span data-lang="ua">Як усе <i>відбувається</i></span></h2>
       </div>
-    </section>
-  </div>
+      <ol class="steps stag">
+        <li><figure><span class="num">01</span><img src="assets/step-1.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Káva a rozhovor</span><span data-lang="ua">Кава й розмова</span></h3><p><span data-lang="sk">Prinesieme kávu alebo čaj a spolu prejdeme, čo chcete. Netreba si pýtať.</span><span data-lang="ua">Принесемо каву чи чай і разом обговоримо, чого ви хочете. Просити не треба.</span></p></li>
+        <li><figure><span class="num">02</span><img src="assets/step-2.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Umývanie s masážou hlavy</span><span data-lang="ua">Миття з масажем голови</span></h3><p><span data-lang="sk">Pri každom strihu. Desať minút, keď nemusíte robiť nič.</span><span data-lang="ua">До кожної стрижки. Десять хвилин, коли нічого не треба робити.</span></p></li>
+        <li><figure><span class="num">03</span><img src="assets/step-3.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Čas, ktorý vám nikto neberie</span><span data-lang="ua">Час, який у вас ніхто не забирає</span></h3><p><span data-lang="sk">Medzi klientkami máme 15 minút. Nikto sa nenáhli a nikto nečaká.</span><span data-lang="ua">Між клієнтками маємо 15 хвилин. Ніхто не поспішає і ніхто не чекає.</span></p></li>
+      </ol>
+    </div>
+  </section>
 
-  <section class="sec" id="rezervacia" aria-labelledby="h-book">
-    <div class="wrap book">
+  <section class="sec prices" id="cennik" aria-labelledby="h-svc">
+    <div class="wrap grid">
       <div class="side rv">
-        <p class="kicker"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></p>
-        <h2 class="big" id="h-book"><span data-lang="sk">Rezer&shy;vácia</span><span data-lang="ua">Запис</span></h2>
-        <p><span data-lang="sk">Vyberte službu, deň a čas. Termín potvrdíme SMS-kou do hodiny.</span><span data-lang="ua">Оберіть послугу, день і час. Підтвердимо запис SMS протягом години.</span></p>
+        <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
+        <p class="label"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></p>
+        <h2 class="big" id="h-svc" style="margin-top:16px"><span data-lang="sk">Služby <i>a ceny</i></span><span data-lang="ua">Послуги <i>й ціни</i></span></h2>
+        <p class="lede"><span data-lang="sk">Cena je za prácu aj materiál. Pri dlhých vlasoch ju povieme vopred.</span><span data-lang="ua">Ціна за роботу й матеріали. Якщо волосся довге, скажемо ціну заздалегідь.</span></p>
+        <div class="cats" id="cats" role="tablist" aria-orientation="vertical"></div>
+      </div>
+      <div class="rv">
+        <ul class="list" id="list" role="tabpanel" aria-labelledby="tab-0"></ul>
+        <p class="note"><span data-lang="sk">Všetky ceny a služby sú vymyslené, toto je ukážkový web.</span><span data-lang="ua">Усі ціни й послуги вигадані, це приклад сайту.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq" id="otazky" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="label"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></p>
+        <h2 class="big" id="h-faq"><span data-lang="sk">Pred prvou <i>návštevou</i></span><span data-lang="ua">Перед першим <i>візитом</i></span></h2>
+      </div>
+      <ul class="qa stag">
+        <li><h3><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">Що, як результат мені не сподобається?</span></h3><p><span data-lang="sk">Povedzte nám to do 7 dní. Upravíme to zadarmo.</span><span data-lang="ua">Скажіть нам протягом 7 днів. Виправимо безкоштовно.</span></p></li>
+        <li><h3><span data-lang="sk">Farbila som si vlasy sama doma. Dá sa to zachrániť?</span><span data-lang="ua">Я фарбувалася сама вдома. Це можна врятувати?</span></h3><p><span data-lang="sk">Väčšinou áno, ale nie vždy za jednu návštevu. Najprv sa pozrieme a povieme, čo sa dá urobiť bez poškodenia.</span><span data-lang="ua">Здебільшого так, але не завжди за один візит. Спершу подивимося і скажемо, що можна зробити без шкоди.</span></p></li>
+        <li><h3><span data-lang="sk">Kto ma bude strihať?</span><span data-lang="ua">Хто мене стригтиме?</span></h3><p><span data-lang="sk">Len kaderníčky s praxou. Praktikantky u nás klientky nestrihajú.</span><span data-lang="ua">Лише перукарки з досвідом. Практикантки в нас клієнток не стрижуть.</span></p></li>
+        <li><h3><span data-lang="sk">Koľko zaplatím pri dlhých vlasoch?</span><span data-lang="ua">Скільки я заплачу за довге волосся?</span></h3><p><span data-lang="sk">Cenu povieme, keď vlasy uvidíme, ešte pred začiatkom. Nie pri pokladni.</span><span data-lang="ua">Скажемо ціну, щойно побачимо волосся, ще до початку. А не біля каси.</span></p></li>
+        <li><h3><span data-lang="sk">Musím sa počas strihu rozprávať?</span><span data-lang="ua">Мені обов’язково розмовляти під час стрижки?</span></h3><p><span data-lang="sk">Nemusíte. Ak chcete len oddychovať, povedzte a budeme ticho.</span><span data-lang="ua">Ні. Якщо хочете просто відпочити, скажіть, і ми помовчимо.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec book" id="rezervacia" aria-labelledby="h-book">
+    <div class="still" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="side rv">
+        <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
+        <p class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></p>
+        <h2 class="big" id="h-book" style="margin-top:16px"><span data-lang="sk">Rezervácia</span><span data-lang="ua">Запис</span></h2>
+        <p class="lede"><span data-lang="sk">Vyberte službu, deň a čas. Zaberie to minútu.</span><span data-lang="ua">Оберіть послугу, день і час. Це займе хвилину.</span></p>
         <div class="picked" id="picked"><img id="pimg" src="img/st-waves-s.webp" alt="" width="500" height="750"><span><span data-lang="sk">Váš look zo skúšobne</span><span data-lang="ua">Ваш образ із примірки</span><b id="ptxt"></b></span></div>
       </div>
-      <div class="rv" id="bookbox">
+      <div class="formbox rv" id="bookbox">
         <form class="form" id="form" novalidate>
-          <div class="step"><h3><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></h3><div class="chips" id="c-svc"></div></div>
-          <div class="step"><h3><span data-lang="sk">Deň</span><span data-lang="ua">День</span></h3><div class="chips days" id="c-day"></div></div>
-          <div class="step"><h3><span data-lang="sk">Čas</span><span data-lang="ua">Час</span></h3><div class="chips" id="c-time"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></h3><div class="chips" id="c-svc"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Deň</span><span data-lang="ua">День</span></h3><div class="chips days" id="c-day"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Čas</span><span data-lang="ua">Час</span></h3><div class="chips" id="c-time"></div></div>
           <div class="step fields">
             <div class="field" id="f-name"><label for="i-name"><span data-lang="sk">Meno</span><span data-lang="ua">Ім’я</span></label><input id="i-name" name="name" autocomplete="given-name" enterkeyhint="next"><div class="err" aria-live="polite"></div></div>
             <div class="field" id="f-tel"><label for="i-tel"><span data-lang="sk">Telefón</span><span data-lang="ua">Телефон</span></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"><div class="err" aria-live="polite"></div></div>
@@ -389,15 +583,13 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
     </div>
   </section>
 
-  <section class="sec" id="kontakt" aria-labelledby="h-vis" style="padding-top:0">
+  <section class="sec contact" id="kontakt" aria-labelledby="h-vis">
     <div class="wrap">
-      <h2 class="big rv" id="h-vis" style="margin-bottom:40px"><span data-lang="sk">Kde nás <i>nájdete</i></span><span data-lang="ua">Де нас <i>знайти</i></span></h2>
-      <div class="visit rv">
-        <div><h3><span data-lang="sk">Adresa</span><span data-lang="ua">Адреса</span></h3><p><span data-lang="sk">Bratislava, Staré Mesto.<br>Presnú adresu má len skutočný salón.</span><span data-lang="ua">Братислава, Старе Місто.<br>Точна адреса є лише в справжнього салону.</span></p></div>
-        <div><h3><span data-lang="sk">Otváracie hodiny</span><span data-lang="ua">Години роботи</span></h3>
-          <dl class="hours"><dt><span data-lang="sk">Po – Pi</span><span data-lang="ua">Пн – Пт</span></dt><dd>9:00 – 20:00</dd><dt><span data-lang="sk">Sobota</span><span data-lang="ua">Субота</span></dt><dd>9:00 – 15:00</dd><dt><span data-lang="sk">Nedeľa</span><span data-lang="ua">Неділя</span></dt><dd><span data-lang="sk">zatvorené</span><span data-lang="ua">зачинено</span></dd></dl>
-          <p class="status"><span class="dot" data-open></span><span data-now></span></p></div>
-        <div><h3><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></h3><p><span data-lang="sk">Najrýchlejšie online, zaberie to minútu.</span><span data-lang="ua">Найшвидше онлайн, це займе хвилину.</span></p><p style="margin-top:16px"><a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> →</a></p></div>
+      <h2 class="big rv" id="h-vis"><span data-lang="sk">Kde nás <i>nájdete</i></span><span data-lang="ua">Де нас <i>знайти</i></span></h2>
+      <div class="info stag">
+        <div><h3 class="label"><span data-lang="sk">Adresa</span><span data-lang="ua">Адреса</span></h3><p><span data-lang="sk">Bratislava, Staré Mesto.<br>Presnú adresu má len skutočný salón.</span><span data-lang="ua">Братислава, Старе Місто.<br>Точна адреса є лише в справжнього салону.</span></p></div>
+        <div><h3 class="label"><span data-lang="sk">Otváracie hodiny</span><span data-lang="ua">Години роботи</span></h3><dl class="hours"><dt><span data-lang="sk">Po–Pi</span><span data-lang="ua">Пн–Пт</span></dt><dd>9:00–20:00</dd><dt><span data-lang="sk">Sobota</span><span data-lang="ua">Субота</span></dt><dd>9:00–15:00</dd><dt><span data-lang="sk">Nedeľa</span><span data-lang="ua">Неділя</span></dt><dd><span data-lang="sk">zatvorené</span><span data-lang="ua">зачинено</span></dd></dl><p class="status"><span class="dot" data-open></span><span data-now></span></p></div>
+        <div><h3 class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></h3><p><span data-lang="sk">Najrýchlejšie online, zaberie to minútu.</span><span data-lang="ua">Найшвидше онлайн, це займе хвилину.</span></p><p style="margin-top:16px"><a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> →</a></p></div>
       </div>
     </div>
   </section>
@@ -406,7 +598,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
 <footer>
   <div class="wrap">
     <div class="word" aria-hidden="true">AMBRA</div>
-    <div class="foot"><span><span data-lang="sk">Vymyslený salón, ukážkový web od Maxa.</span><span data-lang="ua">Вигаданий салон, приклад сайту від Макса.</span></span><span><span data-lang="sk">Fotografie: Unsplash</span><span data-lang="ua">Фото: Unsplash</span></span></div>
+    <div class="foot"><span><span data-lang="sk">Vymyslený salón, ukážkový web od Maxa.</span><span data-lang="ua">Вигаданий салон, приклад сайту від Макса.</span> <a href="../../#prace"><span data-lang="sk">Späť do portfólia</span><span data-lang="ua">Назад до портфоліо</span></a></span><span><span data-lang="sk">Video a obrázky vytvorila AI. Fotky účesov: Unsplash.</span><span data-lang="ua">Відео й зображення створив ШІ. Фото зачісок: Unsplash.</span></span></div>
   </div>
 </footer>
 
@@ -414,10 +606,14 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dmute
 
 <script>
 (function(){
-var b=document.body,d=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+'use strict';
+var b=document.body,d=document.documentElement;
+function $(id){return document.getElementById(id)}
 function L(){return b.classList.contains('ua')?'ua':'sk'}
 function T(o){return o[L()]}
-function $(id){return document.getElementById(id)}
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v))}
+function smooth(p,e0,e1){var t=clamp((p-e0)/(e1-e0),0,1);return t*t*(3-2*t)}
+var RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- data (všetko vymyslené) ---------- */
 var STYLES=[
@@ -453,29 +649,29 @@ var SHADES=[
  {c:'radial-gradient(circle at 35% 30%,#4c4540,#0b0908)',sk:'Čierna',ua:'Чорний',g:['#080706','#1a1614','#544b45'],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон'}
 ];
 var CATS=[
- {sk:'Strih a účes',ua:'Стрижка й зачіска',img:'st-half',w:[500,1000],items:[
+ {sk:'Strih a účes',ua:'Стрижка й зачіска',items:[
   ['Dámsky strih','Жіноча стрижка','umytie, masáž hlavy, fúkaná','миття, масаж голови, укладка','60 min','60 хв','38 €'],
   ['Mikádo','Каре','presný strih s umytím a fúkanou','точна стрижка з миттям і укладкою','60 min','60 хв','42 €'],
   ['Strih kučeravých vlasov','Стрижка кучерявого волосся','strihá sa nasucho, kučera po kučere','стрижемо насухо, локон за локоном','75 min','75 хв','45 €'],
   ['Fúkaná','Укладка','na rovno alebo do vĺn','пряма або хвилями','45 min','45 хв','25 €'],
   ['Spoločenský účes','Вечірня зачіска','svadba, ples, oslava','весілля, бал, свято','60–90 min','60–90 хв','od 45 €','від 45 €']]},
- {sk:'Farbenie',ua:'Фарбування',img:'back',w:[700,1400],items:[
+ {sk:'Farbenie',ua:'Фарбування',items:[
   ['Farbenie odrastov','Фарбування коренів','do 3 cm','до 3 см','90 min','90 хв','od 55 €','від 55 €'],
   ['Farbenie v jednom tóne','Фарбування в один тон','celé vlasy, vrátane strihu končekov','усе волосся, разом із підрізанням кінчиків','2 h','2 год','od 65 €','від 65 €'],
   ['Balayage','Балаяж','ručne maľované prechody','мальовані вручну переходи','3–4 h','3–4 год','od 120 €','від 120 €'],
   ['Zosvetlenie a tónovanie','Освітлення й тонування','blond bez žltého nádychu','блонд без жовтизни','3–4 h','3–4 год','od 110 €','від 110 €'],
   ['Tónovanie a lesk','Тонування й блиск','osvieži farbu medzi návštevami','освіжає колір між візитами','45 min','45 хв','30 €']]},
- {sk:'Nechty',ua:'Нігті',img:'nails',w:[500,1000],items:[
+ {sk:'Nechty',ua:'Нігті',items:[
   ['Manikúra','Манікюр','bez laku, s olejom na kožičku','без покриття, з олійкою','45 min','45 хв','20 €'],
   ['Gél lak','Гель-лак','manikúra a farba podľa výberu','манікюр і колір на вибір','75 min','75 хв','32 €'],
   ['Matný top alebo chróm','Матовий топ або хром','k gél laku','до гель-лаку','+10 min','+10 хв','od 3 €','від 3 €'],
   ['Odstránenie gél laku','Зняття гель-лаку','šetrne, bez pílenia nechtu','дбайливо, без спилювання нігтя','20 min','20 хв','8 €'],
   ['Pedikúra','Педикюр','kúpeľ, úprava, krém','ванночка, обробка, крем','60 min','60 хв','35 €']]},
- {sk:'Starostlivosť',ua:'Догляд',img:'oil',w:[500,1000],items:[
+ {sk:'Starostlivosť',ua:'Догляд',items:[
   ['Regenerácia vlasov','Відновлення волосся','maska a olej podľa typu vlasov','маска й олія за типом волосся','45 min','45 хв','35 €'],
   ['Masáž hlavy','Масаж голови','samostatne alebo k strihu','окремо або до стрижки','20 min','20 хв','15 €'],
   ['Úprava obočia','Корекція брів','tvar a farba','форма й колір','30 min','30 хв','15 €'],
-  ['Darčeková poukážka','Подарунковий сертифікат','na ľubovoľnú sumu','на будь-яку суму','—','—','od 30 €','від 30 €']]}
+  ['Darčeková poukážka','Подарунковий сертифікат','na ľubovoľnú sumu','на будь-яку суму','','','od 30 €','від 30 €']]}
 ];
 var BOOK=[
  {sk:'Strih',ua:'Стрижка',min:60},{sk:'Farbenie',ua:'Фарбування',min:120},{sk:'Balayage',ua:'Балаяж',min:210},
@@ -486,39 +682,145 @@ var BOOK=[
 /* ---------- language ---------- */
 var hooks=[];
 function setLang(l){b.classList.remove('sk','ua');b.classList.add(l);d.lang=l==='ua'?'uk':'sk';document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('lang',l)}catch(e){}hooks.forEach(function(f){f()})}
-document.querySelectorAll('[data-set]').forEach(function(x){x.addEventListener('click',function(){setLang(x.dataset.set)})});
+document.querySelectorAll('[data-set]').forEach(function(x){x.addEventListener('click',function(){setLang(x.dataset.set);measure()})});
 
-/* ---------- loader: AMBRA fills with dye ---------- */
-var ld=$('ld'),started=false;
-function go(){if(started)return;started=true;requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('go')})})}
-function runLoader(){
-  if(d.classList.contains('seen')){go();return}
-  var f=$('ldf'),pc=$('ldp'),sh=$('lds'),t0=performance.now(),ready=false,fontsOk=false,MIN=2000,MAX=4500,order=[1,3,2,4],last=-1;
-  var hero=new Image();hero.onload=hero.onerror=function(){ready=true};hero.src=innerWidth<1000?'img/wash-s.webp':'img/wash.webp';
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fontsOk=true});
-  (function tick(now){var el=Math.max(0,now-t0),target=Math.min(1,el/MIN);if(!(ready&&fontsOk)&&el<MAX)target=Math.min(target,.9);
-    var p=1-Math.pow(1-target,2),edge=(1-p)*100,amp=2.4*Math.sin(Math.PI*Math.min(1,p*1.05)),w=[];
-    for(var i=0;i<=24;i++){w.push((i/24*100).toFixed(1)+'% '+(edge+Math.sin(i*.85+el/210)*amp).toFixed(2)+'%')}
-    f.style.clipPath='polygon('+w.join(',')+',100% 100%,0% 100%)';
-    pc.textContent=String(Math.round(p*100)).padStart(3,'0');
-    var si=order[Math.min(order.length-1,Math.floor(p*order.length))];
-    if(si!==last){last=si;var g=SHADES[si].g;sh.textContent=T(SHADES[si]);f.style.backgroundImage='linear-gradient(180deg,'+g[2]+' 10%,'+g[1]+' 60%,'+g[0]+' 100%)'}
-    if(target<1)requestAnimationFrame(tick);
-    else setTimeout(function(){ld.classList.add('out');b.classList.remove('lock');setTimeout(go,200);setTimeout(function(){ld.style.display='none'},1100)},280)})(t0);
+/* ---------- split hero headlines into words and letters (once) ---------- */
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function splitLine(node,mode,R){
+  // node: element whose text (and <i>) we split; returns fragment of .w > .c spans
+  var parts=[];
+  (function walk(n,em){[].forEach.call(n.childNodes,function(ch){if(ch.nodeType===3)parts.push({t:ch.textContent,em:em});else if(ch.nodeType===1){if(ch.tagName==='I')walk(ch,true);else walk(ch,em)}})})(node,false);
+  var chars=[];parts.forEach(function(p){for(var i=0;i<p.t.length;i++)chars.push({ch:p.t[i],em:p.em})});
+  var letters=chars.filter(function(c){return c.ch!==' '}).length,mid=(letters-1)/2,li=0;
+  var frag=document.createDocumentFragment(),words=[],cur=null,wi=0;
+  chars.forEach(function(c){
+    if(c.ch===' '){if(cur){frag.appendChild(cur);cur=null}frag.appendChild(document.createTextNode(' '));return}
+    if(!cur){cur=document.createElement('span');cur.className='w'+(c.em?' em':'');words.push(cur)}
+    var s=document.createElement('span');s.className='c';s.textContent=c.ch;
+    if(mode==='pour'){s.style.setProperty('--th',(li/Math.max(1,letters-1)*.62+R()*.04).toFixed(3))}
+    else if(mode==='ripple'){var dist=Math.abs(li-mid)/Math.max(1,mid);s.style.setProperty('--th',(dist*.5+R()*.03).toFixed(3));s.style.setProperty('--jx',((mid-li)*.16).toFixed(3)+'em')}
+    cur.appendChild(s);li++;
+  });
+  if(cur)frag.appendChild(cur);
+  if(mode==='w'){words.forEach(function(w,i){w.style.setProperty('--th',(i/Math.max(1,words.length)*.5+R()*.03).toFixed(3))})}
+  frag.querySelectorAll&&0;
+  // italic words keep their look
+  words.forEach(function(w){if(w.classList.contains('em')){var i=document.createElement('i');while(w.firstChild)i.appendChild(w.firstChild);w.appendChild(i)}});
+  return frag;
+}
+document.querySelectorAll('[data-split]').forEach(function(h,hi){
+  var mode=h.dataset.split,R=rng(7919*(hi+3));
+  [].forEach.call(h.querySelectorAll('[data-lang]'),function(langEl){
+    var sr=document.createElement('span');sr.className='sr';sr.textContent=langEl.textContent.replace(/\s+/g,' ').trim();
+    var vis=document.createElement('span');vis.className='vis';vis.setAttribute('aria-hidden','true');
+    var lines=langEl.querySelectorAll('.ln');
+    if(lines.length){[].forEach.call(lines,function(ln){var l=document.createElement('span');l.className='ln';l.appendChild(splitLine(ln,mode,R));vis.appendChild(l)})}
+    else vis.appendChild(splitLine(langEl,mode,R));
+    langEl.textContent='';langEl.appendChild(sr);langEl.appendChild(vis);
+  });
+});
+
+/* ---------- hero: scroll-scrubbed journey ---------- */
+var GATES=[
+  '(max-width: 720px)',
+  '(orientation: portrait) and (max-width: 1024px)',
+  '(orientation: portrait) and (pointer: coarse)',
+  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+  '(prefers-reduced-motion: reduce)'
+];
+var VIDEO_URL='assets/hero-scrub.mp4',VIDEO_BYTES=1882969,POSTER_URL='assets/hero-poster.jpg';
+var hero=$('top'),stage=$('stage'),video=$('hv'),posterEl=$('poster'),ring=$('ring'),cue=$('cue');
+var bands=[].map.call(stage.querySelectorAll('.band'),function(el,i,all){return {el:el,a:+el.dataset.a,b:+el.dataset.b,first:i===0,last:i===all.length-1,ramp:el.dataset.ramp?+el.dataset.ramp:0,op:-1,k:-1,on:null}});
+var heroTop=0,heroRun=1,heroBottom=0,target=0,shown=0,rafId=null,lastTick=0,heroOnScreen=true,scrubOn=false,heroInited=false,loadK=0,cueOff=null;
+function measure(){var r=hero.getBoundingClientRect();heroTop=r.top+scrollY;heroRun=Math.max(1,hero.offsetHeight-innerHeight);heroBottom=heroTop+hero.offsetHeight}
+function heroProgress(){return clamp((scrollY-heroTop)/heroRun,0,1)}
+
+function updateCaptions(p){
+  for(var i=0;i<bands.length;i++){
+    var B=bands[i],a=B.a,z=B.b,f=Math.min(.045,(z-a)/3);
+    var op=(B.first?1:smooth(p,a,a+f))*(B.last?1:1-smooth(p,z-f,z));
+    var ramp=B.ramp||Math.min(.05,(z-a)*.35),k=clamp((p-a)/ramp,0,1);
+    if(B.first)k=Math.max(k,loadK);
+    if(Math.abs(op-B.op)>.004||(op===0&&B.op!==0)||(op===1&&B.op!==1)){B.op=op;B.el.style.opacity=op.toFixed(3);var on=op>.6;if(on!==B.on){B.on=on;B.el.classList.toggle('on',on)}}
+    if(Math.abs(k-B.k)>.008||(k===1&&B.k!==1)||(k===0&&B.k!==0)){B.k=k;B.el.style.setProperty('--k',k.toFixed(3))}
+  }
+  var off=p>.03;if(off!==cueOff){cueOff=off;cue.classList.toggle('off',off)}
 }
 
-/* ---------- nav / reveals / mobile bar ---------- */
-var nav=$('nav'),mbar=$('mbar'),heroEl=$('hero'),bookEl=$('rezervacia'),vis={hero:true,book:false,tr:false};
-function bar(){mbar.classList.toggle('on',!vis.hero&&!vis.book&&!vis.tr)}
-if('IntersectionObserver' in window){
-  new IntersectionObserver(function(e){vis.hero=e[0].isIntersecting;bar()},{rootMargin:'-140px 0px 0px 0px'}).observe(heroEl);
-  new IntersectionObserver(function(e){vis.book=e[0].isIntersecting;bar()},{threshold:.05}).observe(bookEl);
-  new IntersectionObserver(function(e){vis.tr=e[0].isIntersecting;bar()},{threshold:.15}).observe($('skusobna'));
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-  document.querySelectorAll('.rv').forEach(function(x){ro.observe(x)});
-}else document.querySelectorAll('.rv').forEach(function(x){x.classList.add('on')});
-function onScroll(){nav.classList.toggle('stuck',scrollY>40)}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+var seekBusy=false,pendingTime=null;
+function requestSeek(t){if(!video.duration)return;if(seekBusy){pendingTime=t;return}seekBusy=true;video.currentTime=t}
+video.addEventListener('seeked',function(){seekBusy=false;if(pendingTime!==null){var t=pendingTime;pendingTime=null;requestSeek(t)}});
+video.addEventListener('error',function(){seekBusy=false;pendingTime=null;if(!video.duration)failVideo()});
+
+function tick(now){
+  var dt=Math.min(100,now-(lastTick||now));lastTick=now;
+  shown+=(target-shown)*(1-Math.pow(1-.15,dt/16.667));
+  if(Math.abs(target-shown)<.0005){shown=target;rafId=null;lastTick=0}else rafId=requestAnimationFrame(tick);
+  if(video.duration)requestSeek(Math.min(video.duration-.04,shown*video.duration));
+  updateCaptions(shown);
+}
+function onScroll(){target=heroProgress();if(rafId===null&&heroOnScreen)rafId=requestAnimationFrame(tick)}
+
+function initHeroOnce(){
+  if(heroInited)return;heroInited=true;
+  posterEl.style.backgroundImage="url('"+POSTER_URL+"')";
+  var started=false;function start(){if(started)return;started=true;loadHeroBlob().catch(failVideo)}
+  var im=new Image();im.onload=start;im.onerror=start;im.src=POSTER_URL;setTimeout(start,4000);
+}
+async function loadHeroBlob(){
+  var ctrl=new AbortController(),watchdog=setTimeout(function(){ctrl.abort()},20000);
+  var res=await fetch(VIDEO_URL,{priority:'low',signal:ctrl.signal});
+  if(!res.ok||!res.body)throw new Error('video '+res.status);
+  var total=Number(res.headers.get('Content-Length'))||VIDEO_BYTES,reader=res.body.getReader(),chunks=[],got=0,lastRing=0;
+  for(;;){var r=await reader.read();if(r.done)break;clearTimeout(watchdog);watchdog=setTimeout(function(){ctrl.abort()},20000);
+    chunks.push(r.value);got+=r.value.length;var frac=Math.min(1,got/total),now=performance.now();
+    if(now-lastRing>100||frac===1){lastRing=now;ring.style.setProperty('--ld',Math.round(126*(1-frac)))}}
+  clearTimeout(watchdog);ring.style.setProperty('--ld',0);
+  video.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));video.load();
+  video.addEventListener('canplay',function(){requestSeek(Math.min(video.duration-.04,heroProgress()*video.duration));stage.classList.add('video-ready')},{once:true});
+}
+function failVideo(){stage.classList.add('video-failed')}
+
+function enableScrub(){
+  if(scrubOn)return;scrubOn=true;
+  measure();initHeroOnce();
+  addEventListener('scroll',onScroll,{passive:true});
+  bands.forEach(function(B){B.op=-1;B.k=-1;B.on=null});
+  shown=target=heroProgress();updateCaptions(shown);onScroll();
+}
+function disableScrub(){
+  if(!scrubOn)return;scrubOn=false;
+  removeEventListener('scroll',onScroll);
+  if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;lastTick=0}
+}
+function applyHeroMode(){if(GATES.some(function(q){return matchMedia(q).matches}))disableScrub();else enableScrub();measure()}
+var MQLS=GATES.map(function(q){return matchMedia(q)});
+MQLS.forEach(function(m){m.addEventListener('change',applyHeroMode)});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){heroOnScreen=e[0].isIntersecting;if(heroOnScreen&&scrubOn)onScroll()}).observe(hero)}
+addEventListener('resize',function(){measure();if(scrubOn)onScroll()});
+
+/* band one opens settled: a short time-based assembly on load that hands over to scroll */
+function loadRamp(){if(RMQ.matches){loadK=1;updateCaptions(shown);return}var t0=performance.now();(function f(now){var t=clamp((now-t0)/1600,0,1);loadK=1-Math.pow(1-t,3);if(scrubOn)updateCaptions(shown);if(t<1)requestAnimationFrame(f)})(t0)}
+
+/* ---------- nav, reveals, mobile bar, living elements ---------- */
+var nav=$('nav'),mbar=$('mbar'),bookEl=$('rezervacia'),vis={book:false,tr:false},navState='';
+function chrome(){var y=scrollY,st=(y>heroBottom-90?'stuck ':'')+(y>34?'top0':'');if(st!==navState){navState=st;nav.classList.toggle('stuck',st.indexOf('stuck')>-1);nav.classList.toggle('top0',st.indexOf('top0')>-1)}
+  mbar.classList.toggle('on',y>heroBottom-200&&!vis.book&&!vis.tr)}
+addEventListener('scroll',chrome,{passive:true});
+var IO='IntersectionObserver' in window;
+if(IO){
+  new IntersectionObserver(function(e){vis.book=e[0].isIntersecting;chrome()},{threshold:.05}).observe(bookEl);
+  new IntersectionObserver(function(e){vis.tr=e[0].isIntersecting;chrome()},{threshold:.15}).observe($('skusobna'));
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');ro.unobserve(t);if(t.classList.contains('stag'))setTimeout(function(){t.classList.add('settled')},1700)}})},{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.rv,.stag').forEach(function(x){ro.observe(x)});
+  var lv=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting&&e.target.classList.contains('in'))})});
+  document.querySelectorAll('.drip').forEach(function(x){lv.observe(x.parentNode)});
+  document.querySelectorAll('.drip').forEach(function(x){x.parentNode.addEventListener('transitionend',function(){if(x.parentNode.classList.contains('in'))x.parentNode.classList.add('live')},{once:true})});
+}else document.querySelectorAll('.rv,.stag').forEach(function(x){x.classList.add('in','settled')});
+document.addEventListener('visibilitychange',function(){b.classList.toggle('paused',document.hidden)});
+
+function pinToFinalStates(){document.querySelectorAll('.rv,.stag').forEach(function(x){x.classList.add('in','settled')});loadK=1}
+RMQ.addEventListener('change',function(e){if(e.matches)pinToFinalStates();else applyHeroMode()});
 
 /* ---------- try-on: hair or nails (WebGL) ---------- */
 var stEl=$('styles'),sw=$('sw'),frame=$('frame'),cv=$('gl'),mode='h',sI=0,cI=0,fI=0,pI=0,touched=false;
@@ -538,12 +840,12 @@ function card(){var ua=L()==='ua',h=mode==='h';
   [].forEach.call(sw.children,function(x,i){x.setAttribute('aria-label',T(swatches()[i]));x.setAttribute('aria-pressed',String(i===cSel()))});
   stEl.setAttribute('aria-label',h?(ua?'Зачіска':'Účes'):(ua?'Покриття':'Povrch'));sw.setAttribute('aria-label',h?(ua?'Колір':'Farba'):(ua?'Лак':'Lak'));
   $('swk').textContent=h?(ua?'Колір':'Farba'):(ua?'Відтінок лаку':'Odtieň laku');
-  $('hint').textContent=h?(ua?'Колір на фото приблизний. Точний відтінок оберемо разом у салоні.':'Farba na fotke je približná. Presný odtieň vyberieme spolu v salóne.'):(ua?'Відтінок на фото приблизний. Палітру лаків покажемо в салоні.':'Odtieň na fotke je približný. Vzorkovník lakov vám ukážeme v salóne.');
+  $('tryhint').textContent=h?(ua?'Колір на фото приблизний. Точний відтінок оберемо разом у салоні.':'Farba na fotke je približná. Presný odtieň vyberieme spolu v salóne.'):(ua?'Відтінок на фото приблизний. Палітру лаків покажемо в салоні.':'Odtieň na fotke je približný. Vzorkovník lakov vám ukážeme v salóne.');
   $('cnm').textContent=lookName();
   if(h){var s=STYLES[sI],c=SHADES[cI];$('cl1').textContent=ua?s.dua:s.dsk;$('cv1').textContent=eur(s.p);
-    $('cl2').textContent=c.g?(ua?c.dua:c.dsk):(ua?'Без фарбування':'Bez farbenia');$('cv2').textContent=c.g?eur(c.p):'—'}
+    $('cl2').textContent=c.g?(ua?c.dua:c.dsk):(ua?'Без фарбування':'Bez farbenia');$('cv2').textContent=c.g?eur(c.p):'·'}
   else{var f=FIN[fI];$('cl1').textContent=ua?'Манікюр і гель-лак':'Manikúra a gél lak';$('cv1').textContent=eur(NAILBASE);
-    $('cl2').textContent=ua?f.dua:f.dsk;$('cv2').textContent=f.p?'+ '+eur(f.p):'—'}
+    $('cl2').textContent=ua?f.dua:f.dsk;$('cv2').textContent=f.p?'+ '+eur(f.p):'·'}
   $('ctot').textContent=eur(total());
   [].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.m===mode))})}
 hooks.push(card);
@@ -553,12 +855,12 @@ build();
 
 var gl=null,U={},tex={},prog=1,anim=0,A=null,B=null,NONE=['#000000','#000000','#000000'];
 function cur(){if(mode==='h'){var s=STYLES[sI];return {tex:s.id,lo:s.lo,hi:s.hi,lg:0,g:SHADES[cI].g,f:0}}return {tex:NAIL.id,lo:0,hi:1,lg:1,g:POL[pI].g,f:FIN[fI].f}}
-function same(a,b){return a.tex===b.tex&&a.g===b.g&&a.f===b.f}
+function same(a,c){return a.tex===c.tex&&a.g===c.g&&a.f===c.f}
 function hex(h){return [parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255]}
 function pickItem(i){if(i===iSel())return;if(mode==='h')sI=i;else fI=i;card();if(!gl&&mode==='h')$('fimg').src='img/st-'+STYLES[i].id+'.webp';transition()}
 function pickColor(i){if(i===cSel())return;if(mode==='h')cI=i;else pI=i;card();transition()}
 function transition(){if(!gl||!A)return;var want=cur();load(want.tex,function(){if(!same(want,cur()))return;
-  A=prog<.5?A:B;B=want;prog=0;var t0=performance.now(),D=RM?1:1300;cancelAnimationFrame(anim);
+  A=prog<.5?A:B;B=want;prog=0;var t0=performance.now(),D=RMQ.matches?1:1300;cancelAnimationFrame(anim);
   (function f(t){prog=Math.min(1,(t-t0)/D);draw();if(prog<1)anim=requestAnimationFrame(f)})(t0)})}
 function load(id,cb){var o=tex[id]||(tex[id]={n:0,cbs:[]});if(o.n===2){cb();return}o.cbs.push(cb);if(o.busy)return;o.busy=1;
   ['img/st-'+id+'.webp','img/st-'+id+'-m.png'].forEach(function(src,k){var im=new Image();im.onload=function(){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t);
@@ -592,14 +894,14 @@ function initGL(){
   var first=cur();load(first.tex,function(){A=B=first;frame.classList.add('gl');size();addEventListener('resize',size);
     STYLES.forEach(function(s,i){setTimeout(function(){load(s.id,function(){})},300*(i+1))});setTimeout(function(){load(NAIL.id,function(){})},300*(STYLES.length+1));
     if(!same(first,cur()))transition();
-    if(!RM&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(!touched&&mode==='h'&&cI===0)pickColor(1)},700)}},{threshold:.5});io.observe(frame)}});
+    if(!RMQ.matches&&IO){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(!touched&&mode==='h'&&cI===0)pickColor(1)},700)}},{threshold:.5});io.observe(frame)}});
 }
 function size(){if(!gl)return;var r=frame.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);gl.viewport(0,0,cv.width,cv.height);
   var fa=r.width/r.height,ia=2/3,sx=1,sy=1,ox=0,oy=0;if(fa>ia){sy=ia/fa;oy=(1-sy)*.35}else{sx=fa/ia;ox=(1-sx)/2}gl.uniform2f(U.uS,sx,sy);gl.uniform2f(U.uO,ox,oy);draw()}
 function side(S,uI,uM,p){var t=tex[S.tex],z=S.g||NONE,P=p.toUpperCase();
   gl.activeTexture(gl.TEXTURE0+uI);gl.bindTexture(gl.TEXTURE_2D,t.i);gl.activeTexture(gl.TEXTURE0+uM);gl.bindTexture(gl.TEXTURE_2D,t.m);
   gl.uniform2f(U['l'+P],S.lo,S.hi);gl.uniform3fv(U[p+'0'],hex(z[0]));gl.uniform3fv(U[p+'1'],hex(z[1]));gl.uniform3fv(U[p+'2'],hex(z[2]));gl.uniform1f(U['g'+P],S.g?1:0);gl.uniform1f(U['y'+P],S.lg);gl.uniform1f(U['f'+P],S.f)}
-function draw(){if(!gl||!A)return;var ta=tex[A.tex],tb=tex[B.tex];if(!ta||ta.n<2||!tb||tb.n<2)return;side(A,0,1,'a');side(B,2,3,'b');gl.uniform1f(U.uP,RM?1:(1-Math.pow(1-prog,3)));gl.uniform1f(U.uX,A.tex!==B.tex?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function draw(){if(!gl||!A)return;var ta=tex[A.tex],tb=tex[B.tex];if(!ta||ta.n<2||!tb||tb.n<2)return;side(A,0,1,'a');side(B,2,3,'b');gl.uniform1f(U.uP,RMQ.matches?1:(1-Math.pow(1-prog,3)));gl.uniform1f(U.uX,A.tex!==B.tex?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 $('take').addEventListener('click',function(){var h=mode==='h',s=STYLES[sI],c=SHADES[cI];selSvc(h?(c.svc!=null?c.svc:s.svc):5);var snap='img/st-'+cur().tex+'-s.webp';if(gl&&prog>=1){try{draw();snap=cv.toDataURL('image/jpeg',.8)}catch(e){}}
   $('pimg').src=snap;var p=$('picked');p.dataset.on=1;p.dataset.txt=JSON.stringify({m:mode,s:sI,c:cI,f:fI,p:pI});pickedTxt();p.classList.add('on')});
 function pickedTxt(){var p=$('picked');if(!p.dataset.on)return;var o=JSON.parse(p.dataset.txt),ua=L()==='ua',from=ua?'від ':'od ',t;
@@ -607,29 +909,29 @@ function pickedTxt(){var p=$('picked');if(!p.dataset.on)return;var o=JSON.parse(
   else{t=(ua?'Гель-лак':'Gél lak')+' · '+T(POL[o.p])+' · '+T(FIN[o.f]).toLowerCase()+' · '+eur(NAILBASE+FIN[o.f].p)}
   $('ptxt').textContent=t}
 hooks.push(pickedTxt);
+if(IO){var gio=new IntersectionObserver(function(e){if(e[0].isIntersecting){gio.disconnect();initGL()}},{rootMargin:'600px 0px'});gio.observe(frame)}else initGL();
 
-/* ---------- services ---------- */
-var tabs=$('tabs'),pics=$('pics'),list=$('list'),cat=0;
-CATS.forEach(function(c,i){var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.id='tab-'+i;t.addEventListener('click',function(){showCat(i,true)});tabs.appendChild(t);
-  var im=document.createElement('img');im.src='img/'+c.img+'-s.webp';im.srcset='img/'+c.img+'-s.webp '+c.w[0]+'w, img/'+c.img+'.webp '+c.w[1]+'w';im.sizes='(max-width:960px) 100vw, 40vw';im.alt='';im.loading='lazy';im.decoding='async';pics.appendChild(im)});
-tabs.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var n=(cat+(e.key==='ArrowRight'?1:CATS.length-1))%CATS.length;showCat(n,true);tabs.children[n].focus()});
+/* ---------- prices ---------- */
+var cats=$('cats'),list=$('list'),cat=0;
+CATS.forEach(function(c,i){var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.id='tab-'+i;t.setAttribute('aria-controls','list');t.addEventListener('click',function(){showCat(i,true)});cats.appendChild(t)});
+cats.addEventListener('keydown',function(e){var k=e.key;if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].indexOf(k)<0)return;e.preventDefault();var n=(cat+((k==='ArrowDown'||k==='ArrowRight')?1:CATS.length-1))%CATS.length;showCat(n,true);cats.children[n].focus()});
 function rows(){var ua=L()==='ua';list.innerHTML='';CATS[cat].items.forEach(function(r,i){var li=document.createElement('li');
   [['n',ua?r[1]:r[0]],['t',ua?r[5]:r[4]],['p',ua&&r[7]?r[7]:r[6]],['d',ua?r[3]:r[2]]].forEach(function(q){var s=document.createElement('span');s.className=q[0];s.textContent=q[1];li.appendChild(s)});
-  li.style.animationDelay=(i*40)+'ms';list.appendChild(li)})}
-function showCat(i,anim){cat=i;[].forEach.call(tabs.children,function(t,j){t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});[].forEach.call(pics.children,function(im,j){im.classList.toggle('on',j===i)});list.setAttribute('aria-labelledby','tab-'+i);
-  list.classList.remove('swap');if(anim){void list.offsetWidth;list.classList.add('swap')}rows()}
-hooks.push(function(){[].forEach.call(tabs.children,function(t,i){t.textContent=T(CATS[i])});rows()});
+  li.style.animationDelay=(i*45)+'ms';list.appendChild(li)})}
+function showCat(i,anim){cat=i;[].forEach.call(cats.children,function(t,j){t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});list.setAttribute('aria-labelledby','tab-'+i);
+  list.classList.remove('swap');if(anim&&!RMQ.matches){void list.offsetWidth;list.classList.add('swap')}rows()}
+hooks.push(function(){[].forEach.call(cats.children,function(t,i){t.textContent=T(CATS[i])});rows()});
 
 /* ---------- booking ---------- */
 var cS=$('c-svc'),cD=$('c-day'),cT=$('c-time'),st={s:null,d:null,t:null};
 var DN={sk:['Ne','Po','Ut','St','Št','Pi','So'],ua:['Нд','Пн','Вт','Ср','Чт','Пт','Сб']};
-function chip(txt,sub,on,dis){var x=document.createElement('button');x.type='button';x.className='chip';x.setAttribute('aria-pressed',String(!!on));if(dis)x.disabled=true;x.textContent=txt;if(sub){var s=document.createElement('small');s.textContent=sub;x.insertBefore(s,x.firstChild)}return x}
+function pill(txt,sub,on,dis){var x=document.createElement('button');x.type='button';x.className='pill';x.setAttribute('aria-pressed',String(!!on));if(dis)x.disabled=true;x.textContent=txt;if(sub){var s=document.createElement('small');s.textContent=sub;x.insertBefore(s,x.firstChild)}return x}
 function days(){var a=[],t=new Date();t.setHours(12,0,0,0);for(var i=0;a.length<8;i++){var x=new Date(t);x.setDate(t.getDate()+i);a.push(x)}return a}
 function rnd(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function times(dt){var end=dt.getDay()===6?15:20,len=BOOK[st.s==null?0:st.s].min,out=[];for(var m=540;m+len<=end*60;m+=60){var lbl=(m/60)+':00';out.push([lbl,rnd(dt.toDateString()+lbl)<.38])}return out}
-function renderBook(){var l=L();cS.innerHTML='';BOOK.forEach(function(s,i){var x=chip(s[l],null,st.s===i);x.addEventListener('click',function(){st.s=i;st.t=null;renderBook()});cS.appendChild(x)});
-  cD.innerHTML='';days().forEach(function(dt,i){var x=chip(dt.getDate()+'.'+(dt.getMonth()+1)+'.',DN[l][dt.getDay()],st.d===i,dt.getDay()===0);x.addEventListener('click',function(){st.d=i;st.t=null;renderBook()});cD.appendChild(x)});
-  cT.innerHTML='';if(st.d==null){var p=document.createElement('p');p.style.cssText='color:var(--dmute);font-size:15px';p.textContent=l==='ua'?'Спершу оберіть день.':'Najprv vyberte deň.';cT.appendChild(p)}else times(days()[st.d]).forEach(function(tt){var x=chip(tt[0],null,st.t===tt[0],tt[1]);x.addEventListener('click',function(){st.t=tt[0];renderBook()});cT.appendChild(x)});
+function renderBook(){var l=L();cS.innerHTML='';BOOK.forEach(function(s,i){var x=pill(s[l],null,st.s===i);x.addEventListener('click',function(){st.s=i;st.t=null;renderBook()});cS.appendChild(x)});
+  cD.innerHTML='';days().forEach(function(dt,i){var x=pill(dt.getDate()+'.'+(dt.getMonth()+1)+'.',DN[l][dt.getDay()],st.d===i,dt.getDay()===0);x.addEventListener('click',function(){st.d=i;st.t=null;renderBook()});cD.appendChild(x)});
+  cT.innerHTML='';if(st.d==null){var p=document.createElement('p');p.style.cssText='color:var(--text2);font-size:15px';p.textContent=l==='ua'?'Спершу оберіть день.':'Najprv vyberte deň.';cT.appendChild(p)}else times(days()[st.d]).forEach(function(tt){var x=pill(tt[0],null,st.t===tt[0],tt[1]);x.addEventListener('click',function(){st.t=tt[0];renderBook()});cT.appendChild(x)});
   var s=$('sum');s.textContent='';if(st.s==null&&st.d==null){s.textContent=l==='ua'?'Нічого не обрано.':'Zatiaľ nič nevybraté.'}else{var parts=[];if(st.s!=null)parts.push(BOOK[st.s][l]);if(st.d!=null){var dt=days()[st.d];parts.push(DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.')}if(st.t)parts.push(st.t);var bb=document.createElement('b');bb.textContent=parts.join(' · ');s.appendChild(bb)}}
 function selSvc(i){st.s=i;st.t=null;renderBook()}
 hooks.push(renderBook);
@@ -639,21 +941,25 @@ $('form').addEventListener('submit',function(e){e.preventDefault();var l=L(),ua=
   err('f-name',nm.length<2?(ua?'Напишіть, як до вас звертатися.':'Napíšte, ako vás máme osloviť.'):'');if(nm.length<2)ok=false;
   var tOk=/^\+?\d{9,13}$/.test(tel);err('f-tel',tOk?'':(ua?'Номер має містити 9–13 цифр.':'Číslo má mať 9 až 13 číslic.'));if(!tOk)ok=false;
   var miss=[];if(st.s==null)miss.push(ua?'послугу':'službu');if(st.d==null)miss.push(ua?'день':'deň');if(!st.t)miss.push(ua?'час':'čas');
-  if(miss.length){$('sum').textContent=(ua?'Ще оберіть: ':'Ešte vyberte: ')+miss.join(', ')+'.';ok=false;(st.s==null?cS:(st.d==null?cD:cT)).closest('.step').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  if(miss.length){$('sum').textContent=(ua?'Ще оберіть: ':'Ešte vyberte: ')+miss.join(', ')+'.';ok=false;(st.s==null?cS:(st.d==null?cD:cT)).closest('.step').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'center'})}
   if(!ok)return;var dt=days()[st.d];
   $('d-h').textContent=(ua?'Дякуємо, ':'Ďakujeme, ')+nm+'.';
   $('d-p').textContent=BOOK[st.s][l]+', '+DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'. '+(ua?'о ':'o ')+st.t+'. '+(ua?'Це приклад сайту, запис нікуди не надіслано.':'Toto je ukážkový web, rezervácia sa nikam neodoslala.');
-  $('bookbox').classList.add('booked');$('done').focus({preventScroll:true});bookEl.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})});
+  $('bookbox').classList.add('booked');$('done').focus({preventScroll:true});bookEl.scrollIntoView({block:'start',behavior:RMQ.matches?'auto':'smooth'})});
 ['i-name','i-tel'].forEach(function(id){$(id).addEventListener('input',function(){err(id==='i-name'?'f-name':'f-tel','')})});
 
-/* ---------- open now (Bratislava) ---------- */
+/* ---------- open now (Bratislava time) ---------- */
 function openNow(){var ua=L()==='ua',txt='',open=false;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
   var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute),close=wd>=1&&wd<=5?1200:wd===6?900:0;open=close>0&&m>=540&&m<close;
   txt=open?(ua?'Зараз відчинено, до '+close/60+':00':'Teraz otvorené, do '+close/60+':00'):(ua?'Зараз зачинено':'Teraz zatvorené')}catch(e){}
   document.querySelectorAll('[data-now]').forEach(function(x){x.textContent=txt});document.querySelectorAll('[data-open]').forEach(function(x){x.classList.toggle('open',open)})}
 hooks.push(openNow);
 
-setLang(L());showCat(0,false);initGL();runLoader();
+/* ---------- start ---------- */
+setLang(L());showCat(0,false);
+applyHeroMode();chrome();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){measure();loadRamp()});
+addEventListener('load',function(){measure();chrome()});
 })();
 </script>
 </body>
