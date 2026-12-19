@@ -66,10 +66,10 @@ main{position:relative;z-index:3}
 .top{position:absolute;z-index:10;top:0;left:0;right:0;height:76px;display:flex;align-items:center;justify-content:center;padding-inline:var(--side);pointer-events:none}
 .top > *{pointer-events:auto}
 .lang{position:absolute;left:var(--side);display:flex;gap:14px}
-.lang button{position:relative;padding:8px 0;font:400 13px/1 var(--cap);letter-spacing:.2em;color:var(--faint);transition:color .25s}
+.lang button{position:relative;padding:8px 0;font:400 15px/1 var(--cap);letter-spacing:.2em;color:rgba(255,248,236,.7);text-shadow:0 1px 3px rgba(20,10,30,.55),0 0 14px rgba(20,10,30,.45);transition:color .25s}
 .lang button:hover{color:var(--ink)}
-.lang button[aria-pressed=true]{color:var(--ink)}
-.lang button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:currentColor}
+.lang button[aria-pressed=true]{color:#fff}
+.lang button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1.5px;background:var(--gold);box-shadow:0 1px 4px rgba(20,10,30,.5)}
 .lang span{display:none}
 .nav{position:relative;display:flex;gap:clamp(18px,2.6vw,40px)}
 .nav a{position:relative;padding:8px 0;text-decoration:none;font:400 13px/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);transition:color .25s;white-space:nowrap}
