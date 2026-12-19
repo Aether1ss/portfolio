@@ -53,6 +53,16 @@ html[data-l="sk"] [data-lang="ua"],html[data-l="ua"] [data-lang="sk"]{display:no
 .on .pf{opacity:var(--o,1)}
 .pf.m{scale:-1 1}
 .pf img{display:block;width:100%;height:auto;animation:bob var(--t,26s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.wall{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease,translate 1.2s cubic-bezier(.22,1,.36,1);animation:wfl 32s ease-in-out infinite alternate}
+.on .wall{opacity:1}
+.wall.r{animation-delay:-16s}.wall.bk{animation-duration:40s;filter:brightness(.8) saturate(1.05);translate:calc(var(--mx) * -24px) calc(var(--sy) * -.2px)}
+.wall.fr{translate:calc(var(--mx) * -50px) calc(var(--sy) * -.6px)}
+.wall span{position:absolute;width:var(--w);top:var(--y)}
+.wall.l span{left:var(--x)}.wall.r span{right:var(--x)}
+.wall span.m img{scale:-1 1}
+.wall img{display:block;width:100%;height:auto}
+.topshade{position:absolute;left:0;right:0;top:0;height:20vh;background:linear-gradient(rgba(24,22,48,.62),rgba(24,22,48,.3) 45%,rgba(24,22,48,0));translate:0 calc(var(--sy) * 1px);pointer-events:none}
+@keyframes wfl{0%{transform:translate3d(-1vw,0,0) scale(1)}100%{transform:translate3d(.8vw,-2vh,0) scale(1.03)}}
 @keyframes bob{0%{transform:translate3d(-3%,0,0) scale(1)}100%{transform:translate3d(4%,-4%,0) scale(1.06)}}
 .drift .cl{opacity:0;transition:opacity 2.2s ease,translate 1.2s cubic-bezier(.22,1,.36,1)}
 .on .drift .cl{opacity:1}
@@ -163,11 +173,9 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   .hero{padding-top:110px}
   .hero .k{letter-spacing:.22em}
   .cl{width:58vw}
-  .pf{width:calc(var(--w) * 1.3)}
-  .pf:nth-child(3),.pf:nth-child(6){top:74vh!important}
-  .pf:nth-child(1),.pf:nth-child(4),.pf:nth-child(9),.pf:nth-child(10){display:none}
-  .pf:nth-child(2){top:14vh!important}.pf:nth-child(5){top:12vh!important}
-  .pf:nth-child(7){top:52vh!important}.pf:nth-child(8){top:56vh!important}
+  .pf{display:none}
+  .wall.l span{left:calc(var(--x) * 1.45 - 12vw);width:calc(var(--w) * 1.45)}.wall.r span{right:calc(var(--x) * 1.45 - 12vw);width:calc(var(--w) * 1.45)}
+  .hero{text-shadow:0 2px 6px rgba(30,14,36,.45),0 0 26px rgba(30,14,36,.55)}
   .works{grid-template-columns:1fr;gap:80px}
   .list li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:18px 0}
   .list .r{grid-column:1 / -1}
@@ -179,7 +187,8 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .in,.rv,.drift .cl{transition:none!important;transform:none!important;opacity:1!important;filter:none}
-  .cue i,.cl i,.pf img{animation:none}
+  .cue i,.cl i,.pf img,.wall{animation:none}
+  .wall{opacity:1}
   .arch img{transition:none}
   .intro *{transition:none!important}.intro.opening{opacity:0;transition:opacity .5s ease}
 }
@@ -224,18 +233,13 @@ setTimeout(go,3500);
     <div class="cl l"><i class="g"></i><i class="rd"></i></div>
     <div class="cl r"><i class="g"></i><i class="rd"></i></div>
     <div class="puffs">
-      <span class="pf" style="--w:22vw;--d:.25;--o:.8;left:11vw;top:24vh;--t:30s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
-      <span class="pf" style="--w:42vw;--d:.55;left:-15vw;top:9vh;--t:24s;--dl:-6s"><img src="assets/rome/puffs/p5.webp" alt=""></span>
-      <span class="pf" style="--w:58vw;--d:1;left:-21vw;top:52vh;--t:32s;--dl:-12s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
-      <span class="pf m" style="--w:20vw;--d:.3;--o:.8;right:13vw;top:36vh;--t:28s;--dl:-9s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
-      <span class="pf" style="--w:40vw;--d:.6;right:-14vw;top:1vh;--t:27s;--dl:-3s"><img src="assets/rome/puffs/p4.webp" alt=""></span>
-      <span class="pf m" style="--w:56vw;--d:1;right:-21vw;top:58vh;--t:34s;--dl:-15s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
-      <span class="pf m" style="--w:32vw;--d:.4;--o:.9;left:-9vw;top:32vh;--t:29s;--dl:-20s"><img src="assets/rome/puffs/p4.webp" alt=""></span>
-      <span class="pf" style="--w:30vw;--d:.45;--o:.9;right:-8vw;top:30vh;--t:31s;--dl:-7s"><img src="assets/rome/puffs/p5.webp" alt=""></span>
-      <span class="pf m" style="--w:16vw;--d:.2;--o:.65;left:21vw;top:5vh;--t:36s;--dl:-11s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
-      <span class="pf" style="--w:15vw;--d:.2;--o:.65;right:22vw;top:9vh;--t:33s;--dl:-18s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
-      <span class="pf" style="--w:36vw;--d:.8;left:5vw;top:82vh;--t:30s;--dl:-4s"><img src="assets/rome/puffs/p5.webp" alt=""></span>
-      <span class="pf m" style="--w:36vw;--d:.8;right:6vw;top:86vh;--t:35s;--dl:-13s"><img src="assets/rome/puffs/p4.webp" alt=""></span>
+      <div class="wall l bk"><span class="m" style="--w:46.7vw;--x:-16.8vw;--y:-20vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:49.5vw;--x:-20.3vw;--y:4vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:47.0vw;--x:-16.9vw;--y:28vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:45.1vw;--x:-15.5vw;--y:52vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:47.8vw;--x:-16.2vw;--y:76vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:44.6vw;--x:-16.4vw;--y:100vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:44.5vw;--x:-12.9vw;--y:124vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:48.2vw;--x:-21.9vw;--y:148vh"><img src="assets/rome/puffs/p5.webp" alt=""></span></div>
+      <div class="wall r bk"><span style="--w:49.9vw;--x:-17.1vw;--y:-20vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:47.9vw;--x:-17.6vw;--y:4vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:44.9vw;--x:-18.8vw;--y:28vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:47.2vw;--x:-20.8vw;--y:52vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:45.1vw;--x:-17.4vw;--y:76vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:44.2vw;--x:-14.9vw;--y:100vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:46.6vw;--x:-14.7vw;--y:124vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:47.1vw;--x:-16.6vw;--y:148vh"><img src="assets/rome/puffs/p5.webp" alt=""></span></div>
+      <div class="wall l fr"><span style="--w:40.5vw;--x:-11.9vw;--y:-15vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:41.3vw;--x:-14.4vw;--y:1vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:47.0vw;--x:-20.7vw;--y:14vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:39.6vw;--x:-16.0vw;--y:29vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:38.1vw;--x:-13.1vw;--y:42vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:40.0vw;--x:-13.7vw;--y:60vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:42.3vw;--x:-19.8vw;--y:72vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:39.1vw;--x:-8.6vw;--y:87vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:40.3vw;--x:-9.5vw;--y:105vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:40.1vw;--x:-12.1vw;--y:118vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:45.9vw;--x:-20.0vw;--y:132vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span class="m" style="--w:39.6vw;--x:-15.5vw;--y:150vh"><img src="assets/rome/puffs/p4.webp" alt=""></span></div>
+      <div class="wall r fr"><span class="m" style="--w:41.8vw;--x:-17.0vw;--y:-17vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:41.5vw;--x:-17.5vw;--y:0vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:46.0vw;--x:-22.7vw;--y:16vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:38.9vw;--x:-14.2vw;--y:28vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:40.1vw;--x:-15.9vw;--y:45vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span style="--w:40.1vw;--x:-16.6vw;--y:59vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span class="m" style="--w:46.3vw;--x:-19.4vw;--y:76vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:39.5vw;--x:-9.3vw;--y:88vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:38.9vw;--x:-8.0vw;--y:106vh"><img src="assets/rome/puffs/p4.webp" alt=""></span><span style="--w:41.2vw;--x:-16.5vw;--y:118vh"><img src="assets/rome/puffs/p5.webp" alt=""></span><span class="m" style="--w:43.1vw;--x:-17.3vw;--y:136vh"><img src="assets/rome/puffs/p2.webp" alt=""></span><span style="--w:39.6vw;--x:-13.6vw;--y:147vh"><img src="assets/rome/puffs/p4.webp" alt=""></span></div>
+      <i class="topshade"></i>
+      <span class="pf" style="--w:15vw;--d:.2;--o:.6;left:31vw;top:7vh;--t:36s;--dl:-11s"><img src="assets/rome/puffs/p0.webp" alt=""></span>
+      <span class="pf m" style="--w:13vw;--d:.2;--o:.6;right:31vw;top:11vh;--t:33s;--dl:-18s"><img src="assets/rome/puffs/p2.webp" alt=""></span>
     </div>
   </div>
 </div>
