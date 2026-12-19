@@ -6,12 +6,12 @@ Vymyslený salón, ukážkový web. / Вигаданий салон, демо-с
 | Súbor | Unsplash ID |
 |---|---|
 | img/st-bob*.webp | 1519421692594-d7a3f3e3fe5f |
-| img/st-pixie*.webp | 1598771326492-f523d7bd3e89 |
-| img/st-wolf*.webp | 1623606798652-c1c904e87e26 |
+| img/st-pixie*.webp | 1670797904283-072ad4dde22c |
+| img/st-wolf*.webp | 1682450285233-1fb10d4a4616 |
 | img/st-waves*.webp (Kaskáda) | 1554519934-e32b1629d9ee |
 | img/st-hollywood*.webp | 1638064432604-8da1fc75de09 |
 | img/st-wet*.webp | 1643970007456-9a30f8b27a4d |
-| img/st-messy*.webp | 1678567535515-e23d231697a1 |
+| img/st-messy*.webp | 1603139835576-4875e2c55b13 |
 | img/st-volume*.webp | 1709292681252-9bd979d13af6 |
 
 Odkaz: https://unsplash.com/photos/<ID> (licencia: https://unsplash.com/license).
