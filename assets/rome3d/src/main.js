@@ -180,7 +180,7 @@ main: {
   const fill = new DirectionalLight(0x8fa6d8, .22); fill.position.set(0, 2, 14); scene.add(fill);
 
   const L = column(), Rr = column();
-  scene.add(L, Rr);
+  scene.add(L, Rr); scene.traverse(o => { o.frustumCulled = false });
 
   /* ---------- fit the columns to the screen edges ---------- */
   const FOV = MathUtils.degToRad(cam.fov / 2);
@@ -219,7 +219,7 @@ main: {
 
   function frame(t) {
     requestAnimationFrame(frame);
-    if (!t0) t0 = t;
+    if (!t0 || doc.classList.contains('gating') || doc.classList.contains('entering')) t0 = t;
     const tp = parseFloat(doc.style.getPropertyValue('--p')) || 0;
     if (rise > 0) { rise = Math.max(0, 1 - (t - t0 - 150) / 1700); need = true }
     if (!need && Math.abs(tp - p) < .001 && Math.abs(tmx - mx) < .001 && Math.abs(tsc - sc) < .5) return;
