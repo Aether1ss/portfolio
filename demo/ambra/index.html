@@ -221,7 +221,7 @@ h2.big i{font-style:italic;color:var(--accent)}
 .styles button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:6px 0;font:400 clamp(28px,2.4vw,40px)/1.1 var(--display);color:rgba(242,232,218,.32);transition:color .4s var(--ease),transform .5s var(--ease)}
 .styles button:hover{color:rgba(242,232,218,.7)}
 .styles button[aria-pressed=true]{color:var(--text);font-style:italic;transform:translateX(10px)}
-.styles button small{font:400 12px/1 var(--mono);color:var(--accent);font-style:normal;letter-spacing:.04em;opacity:0;transition:opacity .35s var(--ease)}
+.styles button small{font:400 12px/1 var(--mono);color:var(--accent);font-style:normal;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .35s var(--ease)}
 .styles button[aria-pressed=true] small{opacity:1}
 .colors .sw{display:grid;grid-template-columns:repeat(3,52px);gap:14px;margin:12px 0 26px}
 .sw button{width:52px;height:52px;border-radius:50%;position:relative;transition:transform .25s var(--ease)}
@@ -623,12 +623,12 @@ var RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 var STYLES=[
  {id:'bob',g:'c',sk:'Mikádo',ua:'Каре',h:[0.7861,0.0258,0.0237,1,0.239,0.86,1.0,0,0],svc:0,p:42,dsk:'Presné mikádo',dua:'Точне каре'},
  {id:'pixie',g:'c',sk:'Pixie',ua:'Піксі',h:[0.4854,0.0281,0.0095,1,0.0,0.547,1.0,0,0],svc:0,p:38,dsk:'Krátky strih pixie',dua:'Коротка стрижка піксі'},
- {id:'shag',g:'c',sk:'Shag',ua:'Шег',h:[0.5586,0.0098,0.0204,1,0.022,0.784,1.0,0,0],svc:0,p:38,dsk:'Strih vo vrstvách',dua:'Стрижка шарами'},
- {id:'straight',g:'c',sk:'Rovný strih',ua:'Рівний зріз',h:[0.2233,0.0205,0.025,1,0.151,0.769,0.9,0,0],svc:0,p:38,dsk:'Rovný strih na dĺžku',dua:'Пряма стрижка по довжині'},
- {id:'waves',g:'s',sk:'Vlny',ua:'Хвилі',h:[0.6369,0.019,0.0213,1,0.121,0.872,1.0,0,0],svc:5,p:25,dsk:'Fúkaná do vĺn',dua:'Укладка хвилями'},
- {id:'sleek',g:'s',sk:'Uhladený drdol',ua:'Гладкий пучок',h:[0.3915,0.0183,0.027,1,0.071,0.612,1.0,0,0],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска'},
- {id:'half',g:'s',sk:'Polvrkoč',ua:'Напівпучок',h:[0.2865,0.0465,0.0575,0.603,0.043,0.999,0.66,0.018,0.024],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска'},
- {id:'crown',g:'s',sk:'Korunka',ua:'Корона',h:[0.6703,0.0448,0.0626,0.584,0.256,0.95,1.0,0,0],svc:4,p:55,dsk:'Účes s vrkočmi a kučerami',dua:'Зачіска з косами й локонами'}
+ {id:'wolf',g:'c',sk:'Wolf cut',ua:'Вульфкат',h:[0.4401,0.047,0.0196,0.876,0.119,0.999,1.0,0.012,0.004],svc:0,p:38,dsk:'Strih vo vrstvách s ofinou',dua:'Стрижка шарами з чубчиком'},
+ {id:'waves',g:'c',sk:'Kaskáda',ua:'Каскад',h:[0.6369,0.019,0.0213,1,0.121,0.872,1.0,0,0],svc:0,p:38,dsk:'Strih v kaskáde',dua:'Каскадна стрижка'},
+ {id:'hollywood',g:'s',sk:'Hollywoodske vlny',ua:'Голлівудські локони',h:[0.4955,0.0338,0.0464,0.778,0.103,0.785,1.0,0,0],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска'},
+ {id:'wet',g:'s',sk:'Mokrý efekt',ua:'Ефект мокрого волосся',h:[0.2361,0.0093,0.0077,1,0.023,0.728,1.0,0,0],svc:5,p:25,dsk:'Styling s gélom',dua:'Стайлінг гелем'},
+ {id:'messy',g:'s',sk:'Ležérne vlny',ua:'Недбала укладка',h:[0.5055,0.0237,0.0529,0.773,0.126,0.863,1.0,0,0],svc:5,p:25,dsk:'Fúkaná do voľných vĺn',dua:'Легкі недбалі хвилі'},
+ {id:'volume',g:'s',sk:'Objem pri korienkoch',ua:'Прикореневий об’єм',h:[0.3124,0.0149,0.0325,1,0.0,0.868,1.0,0,0],svc:5,p:25,dsk:'Fúkaná s objemom',dua:'Укладка з об’ємом'}
 ];
 var SHADES=[
  {c:'radial-gradient(circle at 35% 30%,#8b7765,#3b2f26)',sk:'Bez farbenia',ua:'Без фарбування',g:null,p:0,svc:null},
