@@ -119,21 +119,33 @@ main{position:relative;z-index:3}
 .archive{padding-top:clamp(120px,22vh,240px);text-align:center}
 .h2{font:italic 400 clamp(56px,9vw,132px)/.95 var(--serif);letter-spacing:-.01em}
 .sub{margin:22px auto 0;max-width:30em;color:var(--soft);font-size:16px;text-wrap:balance}
-.works{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);margin-top:clamp(64px,10vh,110px);text-align:center}
-.work{text-decoration:none;display:block}
-.arch{position:relative;margin-inline:auto;width:min(100%,380px);aspect-ratio:3/4.6;border-radius:999px 999px 4px 4px;overflow:hidden;background:#1d110b;filter:drop-shadow(0 40px 50px rgba(60,10,5,.4))}
+.car{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,56px);margin-top:clamp(56px,9vh,100px)}
+.stage{position:relative;flex:0 1 380px;aspect-ratio:3/4.6;touch-action:pan-y}
+.slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transform:translate3d(calc(var(--dir,1) * 70px),0,0) scale(.95);transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.slide.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s}
+.slide.out{transform:translate3d(calc(var(--dir,1) * -70px),0,0) scale(.95)}
+.arrow{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid rgba(243,201,139,.6);background:rgba(26,12,20,.28);display:grid;place-items:center;color:var(--gold);transition:background-color .25s,border-color .25s,transform .16s ease-out;-webkit-tap-highlight-color:transparent}
+.arrow svg{width:22px;height:22px}
+@media (hover:hover){.arrow:hover{background:rgba(60,30,30,.45);border-color:var(--gold)}}
+.arrow:active{transform:scale(.93)}
+.cap{display:grid;margin-top:36px;text-align:center}
+.ci{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.ci.is-on{opacity:1;visibility:visible;transition:opacity .5s ease .12s,visibility 0s}
+.count{margin-top:28px;text-align:center;font:400 15px/1 var(--cap);letter-spacing:.3em;color:var(--faint)}
+.count b{font-weight:400;color:var(--gold)}
+.arch{position:relative;width:100%;aspect-ratio:3/4.6;border-radius:999px 999px 4px 4px;overflow:hidden;background:#1d110b;filter:drop-shadow(0 40px 50px rgba(60,10,5,.4))}
 .arch .afr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .arch .scr{position:absolute;left:9%;right:9%;top:19%;bottom:5%;overflow:hidden;border-radius:2px}
 .arch .dome{position:absolute;left:0;right:0;top:8%;z-index:2;text-align:center;font:400 clamp(18px,1.8vw,22px)/1 var(--cap);letter-spacing:.3em;margin-left:.3em;color:var(--gold)}
 .arch img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translate3d(0,0,0);transition:transform 6s cubic-bezier(.45,0,.55,1)}
-.work:hover .arch img,.work:focus-visible .arch img{transform:translate3d(0,var(--scroll),0)}
+.slide:hover .arch img,.slide:focus-visible .arch img{transform:translate3d(0,var(--scroll),0)}
 .arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -80px 80px -40px rgba(20,8,4,.3);pointer-events:none}
 .num{display:block;margin-top:34px;font:400 18px/1 var(--cap);letter-spacing:.3em;color:var(--gold)}
-.work h3{margin-top:34px;font:400 clamp(34px,3.4vw,48px)/1 var(--cap);letter-spacing:.14em}
-.work .t{margin-top:8px;font:italic 400 22px/1.2 var(--serif);color:var(--soft)}
-.work p{margin:14px auto 0;max-width:24em;color:var(--soft);font-size:15px}
+.ci h3{margin-top:34px;font:400 clamp(34px,3.4vw,48px)/1 var(--cap);letter-spacing:.14em}
+.ci .t{margin-top:8px;font:italic 400 22px/1.2 var(--serif);color:var(--soft)}
+.ci p{margin:14px auto 0;max-width:24em;color:var(--soft);font-size:15px}
 .go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:500;padding-bottom:4px;border-bottom:1px solid rgba(255,248,236,.5);transition:gap .3s var(--ease),border-color .3s}
-.work:hover .go{gap:16px;border-color:var(--ink)}
+.go:hover{gap:16px;border-color:var(--ink)}
 .note{margin-top:clamp(48px,8vh,80px);font-size:14px;color:var(--faint)}
 
 /* prices */
@@ -161,7 +173,7 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
 
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.seen{opacity:1;transform:none}
-.works .rv:nth-child(2){transition-delay:.12s}
+.cap.rv{transition-delay:.1s}
 
 /* ---------- phone ---------- */
 @media (max-width:760px){
@@ -176,7 +188,7 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   .pf{display:none}
   .wall.l span{left:calc(var(--x) * 1.45 - 12vw);width:calc(var(--w) * 1.45)}.wall.r span{right:calc(var(--x) * 1.45 - 12vw);width:calc(var(--w) * 1.45)}
   .hero{text-shadow:0 2px 6px rgba(30,14,36,.45),0 0 26px rgba(30,14,36,.55)}
-  .works{grid-template-columns:1fr;gap:80px}
+  .car{gap:10px}.arrow{width:44px;height:44px}.arrow svg{width:18px;height:18px}
   .list li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:18px 0}
   .list .r{grid-column:1 / -1}
   .list .n{grid-column:1 / -1}
@@ -190,6 +202,7 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
   .cue i,.cl i,.pf img,.wall{animation:none}
   .wall{opacity:1}
   .arch img{transition:none}
+  .slide,.slide.is-on,.slide.out{transform:none}
   .intro *{transition:none!important}.intro.opening{opacity:0;transition:opacity .5s ease}
 }
 </style>
@@ -269,24 +282,38 @@ setTimeout(go,3500);
 
   <section class="archive wrap" id="prace">
     <h2 class="h2 rv"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span></h2>
-    <p class="sub rv"><span data-lang="sk">Ukážkové weby. Kaviareň aj salón sú vymyslené, aby ste videli, čo viem urobiť pre vašu firmu.</span><span data-lang="ua">Приклади сайтів. Кав'ярня й салон вигадані, щоб ви побачили, що я можу зробити для вашої фірми.</span></p>
-    <div class="works">
-      <a class="work rv" href="demo/zrno/">
-        <div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">I</span><div class="scr"><img data-src="zrno" alt="" width="600" height="2000" loading="lazy" decoding="async"></div></div>
+    <p class="sub rv"><span data-lang="sk">Ukážky webov a tabuliek. Kaviareň, salón aj údaje v tabuľke sú vymyslené, aby ste videli, čo viem urobiť pre vašu firmu.</span><span data-lang="ua">Приклади сайтів і таблиць. Кав'ярня, салон і дані в таблиці вигадані, щоб ви побачили, що я можу зробити для вашої фірми.</span></p>
+    <div class="car rv" role="region" aria-roledescription="carousel" aria-label="Práce / Роботи">
+      <button class="arrow prev" type="button" aria-label="Späť / Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="stage">
+      <a class="slide is-on" href="demo/zrno/" data-i="0"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">I</span><div class="scr"><img data-src="zrno" alt="" width="600" height="2000" loading="lazy" decoding="async"></div></div></a>
+      <a class="slide" href="demo/ambra/" data-i="1" tabindex="-1" aria-hidden="true"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">II</span><div class="scr"><img data-src="ambra" alt="" width="600" height="2692" loading="lazy" decoding="async"></div></div></a>
+      <a class="slide" href="excel/ukazka.html" data-i="2" tabindex="-1" aria-hidden="true"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">III</span><div class="scr"><img data-src="excel" alt="" width="600" height="2615" loading="lazy" decoding="async"></div></div></a>
+      </div>
+      <button class="arrow next" type="button" aria-label="Ďalej / Далі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="cap rv" aria-live="polite">
+      <div class="ci is-on">
         <h3>ZRNO</h3>
         <p class="t"><span data-lang="sk">kaviareň pri mori</span><span data-lang="ua">кав'ярня біля моря</span></p>
         <p><span data-lang="sk">3D šálky, výber nápoja a režim deň a večer podľa času návštevníka.</span><span data-lang="ua">3D-чашки, вибір напою та режим «день і вечір» за часом відвідувача.</span></p>
-        <span class="go"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</span>
-      </a>
-      <a class="work rv" href="demo/ambra/">
-        <div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">II</span><div class="scr"><img data-src="ambra" alt="" width="600" height="2692" loading="lazy" decoding="async"></div></div>
+        <a class="go" href="demo/zrno/"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</a>
+      </div>
+      <div class="ci" aria-hidden="true">
         <h3>AMBRA</h3>
         <p class="t"><span data-lang="sk">salón krásy</span><span data-lang="ua">салон краси</span></p>
         <p><span data-lang="sk">Skúška účesu, farby a nechtov priamo na fotke a rezervácia termínu.</span><span data-lang="ua">Примірка зачіски, кольору й нігтів просто на фото та запис на час.</span></p>
-        <span class="go"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</span>
-      </a>
+        <a class="go" href="demo/ambra/" tabindex="-1"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</a>
+      </div>
+      <div class="ci" aria-hidden="true">
+        <h3>EXCEL</h3>
+        <p class="t"><span data-lang="sk">evidencia salónu — pred a po</span><span data-lang="ua">облік салону — до і після</span></p>
+        <p><span data-lang="sk">Neprehľadný súbor prerobený na 4 hárky: prehľad tržieb, služby, klienti a rezervácie. Grafy sa prepočítajú samy.</span><span data-lang="ua">Заплутаний файл перероблено на 4 аркуші: огляд виторгу, послуги, клієнти й записи. Графіки перераховуються самі.</span></p>
+        <a class="go" href="excel/ukazka.html" tabindex="-1"><span data-lang="sk">Otvoriť ukážku</span><span data-lang="ua">Відкрити приклад</span> →</a>
+      </div>
     </div>
-    <p class="note rv"><span data-lang="sk">Obe firmy sú vymyslené. Ceny a služby v nich tiež.</span><span data-lang="ua">Обидві фірми вигадані. Ціни й послуги в них теж.</span></p>
+    <p class="count rv" aria-hidden="true"><b>I</b> / III</p>
+    <p class="note rv"><span data-lang="sk">Všetky firmy a údaje sú vymyslené. Ceny a služby v nich tiež.</span><span data-lang="ua">Усі фірми й дані вигадані. Ціни й послуги в них теж.</span></p>
   </section>
 
   <section class="prices wrap" id="ceny">
@@ -351,6 +378,26 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',movePill
 /* ---------- reveal ---------- */
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('seen')});
+
+/* ---------- works carousel ---------- */
+(function(){var car=document.querySelector('.car');if(!car)return;
+var slides=[].slice.call(car.querySelectorAll('.slide')),caps=[].slice.call(document.querySelectorAll('.cap .ci')),cnt=document.querySelector('.count b'),N=slides.length,cur=0,R=['I','II','III','IV','V'];
+function show(n,dir){n=(n+N)%N;if(n===cur)return;var old=slides[cur];
+  slides.forEach(function(s){s.style.setProperty('--dir',dir)});
+  old.classList.remove('is-on');old.classList.add('out');old.setAttribute('aria-hidden','true');old.tabIndex=-1;
+  setTimeout(function(){old.classList.remove('out')},720);
+  var nw=slides[n];nw.classList.remove('out');nw.classList.add('is-on');nw.removeAttribute('aria-hidden');nw.removeAttribute('tabindex');
+  caps.forEach(function(c,i){var on=i===n;c.classList.toggle('is-on',on);if(on)c.removeAttribute('aria-hidden');else c.setAttribute('aria-hidden','true');var a=c.querySelector('a');if(on)a.removeAttribute('tabindex');else a.tabIndex=-1});
+  cur=n;cnt.textContent=R[n]}
+car.querySelector('.prev').addEventListener('click',function(){show(cur-1,-1)});
+car.querySelector('.next').addEventListener('click',function(){show(cur+1,1)});
+car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){show(cur-1,-1);e.preventDefault()}else if(e.key==='ArrowRight'){show(cur+1,1);e.preventDefault()}});
+var st=car.querySelector('.stage'),x0=null,y0=0,moved=false;
+st.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;moved=false},{passive:true});
+st.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){moved=true;show(cur+(dx<0?1:-1),dx<0?1:-1)}});
+st.addEventListener('pointercancel',function(){x0=null});
+st.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+})();
 
 /* ---------- arch screenshots scroll on hover ---------- */
 [].forEach.call(document.querySelectorAll('.arch img'),function(im){im.addEventListener('load',function(){var a=im.parentNode;im.parentNode.parentNode.style.setProperty('--scroll',-(im.offsetHeight-a.offsetHeight)+'px')})});
