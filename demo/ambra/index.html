@@ -44,6 +44,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .env::before{content:"";position:absolute;inset:-25%;background:radial-gradient(38% 32% at 28% 32%,rgba(226,168,79,.085),transparent 70%),radial-gradient(34% 30% at 74% 68%,rgba(176,104,44,.09),transparent 70%),radial-gradient(28% 24% at 60% 20%,rgba(242,196,120,.05),transparent 70%);animation:drift 84s var(--io) -24s infinite alternate}
 @keyframes drift{to{transform:translate3d(7%,-5%,0) rotate(9deg) scale(1.06)}}
 .env::after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .7 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lamp{--ls:clamp(460px,58vmax,980px);position:absolute;left:0;top:0;width:var(--ls);height:var(--ls);margin:calc(var(--ls)/-2) 0 0 calc(var(--ls)/-2);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.27),rgba(236,178,92,.15) 30%,rgba(196,120,52,.06) 60%,rgba(176,104,44,0));opacity:0;transition:opacity 1.4s var(--ease);will-change:transform}
+.lamp.on{opacity:1}
 .mote{position:absolute;bottom:-4vh;width:3px;height:3px;border-radius:50%;background:#f3cf8a;box-shadow:0 0 10px 2px rgba(243,207,138,.35);opacity:0;animation:mote var(--d,46s) linear var(--dl,-10s) infinite}
 @keyframes mote{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translate3d(var(--dx,20px),-112vh,0)}}
 
@@ -190,6 +192,7 @@ h2.big i{font-style:italic;color:var(--accent)}
 /* 1 · why AMBRA */
 .why .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(56px,7vw,104px)}
 .why .top .lede{justify-self:end}
+#h-why i{display:block}
 .promises{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px)}
 .promises li{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;padding:34px 0 40px;border-top:1px solid var(--line);position:relative}
 .promises li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--io) .2s}
@@ -405,6 +408,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">Перейти до змісту</span></a>
 
 <div class="env" aria-hidden="true">
+  <i class="lamp"></i>
   <i class="mote" style="left:8%;--d:52s;--dl:-6s;--dx:30px"></i>
   <i class="mote" style="left:21%;--d:44s;--dl:-31s;--dx:-24px"></i>
   <i class="mote" style="left:37%;--d:60s;--dl:-18s;--dx:16px"></i>
@@ -471,16 +475,16 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="top">
         <div class="rv">
           <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
-          <p class="label"><span data-lang="sk">Pomaly a šetrne</span><span data-lang="ua">Повільно й дбайливо</span></p>
-          <h2 class="big" id="h-why" style="margin-top:16px"><span data-lang="sk">Bojíte sa ísť ku hocikomu? <i>Rozumieme.</i></span><span data-lang="ua">Боїтеся йти до будь-кого? <i>Розуміємо.</i></span></h2>
+          <p class="label"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span></p>
+          <h2 class="big" id="h-why" style="margin-top:16px"><span data-lang="sk">Účes, aký ste chceli. <i>Nie aký sa podaril.</i></span><span data-lang="ua">Зачіска, яку ви хотіли. <i>А не яка вийшла.</i></span></h2>
         </div>
-        <p class="lede rv"><span data-lang="sk">Väčšina zlých skúseností začína tým, že kaderníčka nepočúva. U nás preto všetko začína rozhovorom.</span><span data-lang="ua">Більшість поганих історій починається з того, що перукарка не слухає. Тому в нас усе починається з розмови.</span></p>
+        <p class="lede rv"><span data-lang="sk">Poznáte ten pocit, keď vás kaderníčka nepočúvala? U nás každá návšteva začína rozhovorom, nie nožnicami.</span><span data-lang="ua">Знайомо, коли перукарка не почула, чого ви хочете? У нас кожен візит починається з розмови, а не з ножиць.</span></p>
       </div>
       <ol class="promises stag">
-        <li><span class="n">01</span><h3><span data-lang="sk">Najprv sa porozprávame.</span><span data-lang="ua">Спершу поговоримо.</span></h3><p><span data-lang="sk">Pred strihom si sadneme a ukážete nám, čo chcete. Stačí fotka alebo pár slov.</span><span data-lang="ua">Перед стрижкою сядемо, і ви покажете, чого хочете. Досить фото або кількох слів.</span></p></li>
-        <li><span class="n">02</span><h3><span data-lang="sk">Päť centimetrov je päť centimetrov.</span><span data-lang="ua">П’ять сантиметрів означає п’ять.</span></h3><p><span data-lang="sk">Striháme presne toľko, koľko poviete. Keď si nie sme istí, opýtame sa.</span><span data-lang="ua">Стрижемо рівно стільки, скільки скажете. Якщо не впевнені, перепитаємо.</span></p></li>
-        <li><span class="n">03</span><h3><span data-lang="sk">Cenu poznáte vopred.</span><span data-lang="ua">Ціну знаєте заздалегідь.</span></h3><p><span data-lang="sk">Povieme ju ešte pred začiatkom, nie pri pokladni.</span><span data-lang="ua">Скажемо її ще до початку, а не біля каси.</span></p></li>
-        <li><span class="n">04</span><h3><span data-lang="sk">Šetrne k vlasom.</span><span data-lang="ua">Дбайливо до волосся.</span></h3><p><span data-lang="sk">Farbíme tak, aby vlasy ostali mäkké. Ak by im farba uškodila, povieme vám to na rovinu.</span><span data-lang="ua">Фарбуємо так, щоб волосся лишалося м’яким. Якщо фарба йому зашкодить, скажемо чесно.</span></p></li>
+        <li><span class="n">01</span><h3><span data-lang="sk">Najprv počúvame, potom strihneme.</span><span data-lang="ua">Спершу слухаємо, потім стрижемо.</span></h3><p><span data-lang="sk">Ukážete fotku alebo poviete pár slov. Spolu nájdeme účes, ktorý vám pristane a zvládnete ho aj doma.</span><span data-lang="ua">Покажіть фото або скажіть кілька слів. Разом підберемо зачіску, яка вам личить і яку легко вкласти вдома.</span></p></li>
+        <li><span class="n">02</span><h3><span data-lang="sk">Poviete päť centimetrov? Bude&nbsp;päť.</span><span data-lang="ua">Сказали п’ять сантиметрів? Буде&nbsp;п’ять.</span></h3><p><span data-lang="sk">Žiadne prekvapenia v zrkadle. Keď si nie sme istí, radšej sa opýtame.</span><span data-lang="ua">Жодних сюрпризів у дзеркалі. Якщо сумніваємося, краще перепитаємо.</span></p></li>
+        <li><span class="n">03</span><h3><span data-lang="sk">Cena vopred, nie pri pokladni.</span><span data-lang="ua">Ціна наперед, а не на касі.</span></h3><p><span data-lang="sk">Konečnú sumu poznáte skôr, než začneme. Zaplatíte presne toľko.</span><span data-lang="ua">Остаточну суму знаєте ще до початку. Заплатите рівно стільки.</span></p></li>
+        <li><span class="n">04</span><h3><span data-lang="sk">Farba, po ktorej sú vlasy mäkké.</span><span data-lang="ua">Колір, після якого волосся м’яке.</span></h3><p><span data-lang="sk">Farbíme šetrne, aby vlasy žiarili a nelámali sa. A ak by im farba ublížila, povieme vám to na rovinu.</span><span data-lang="ua">Фарбуємо дбайливо, щоб волосся сяяло, а не ламалося. А якщо фарба йому зашкодить, скажемо чесно.</span></p></li>
       </ol>
     </div>
   </section>
@@ -809,6 +813,25 @@ if(IO){
   document.querySelectorAll('.drip').forEach(function(x){x.parentNode.addEventListener('transitionend',function(){if(x.parentNode.classList.contains('in'))x.parentNode.classList.add('live')},{once:true})});
 }else document.querySelectorAll('.rv,.stag').forEach(function(x){x.classList.add('in','settled')});
 document.addEventListener('visibilitychange',function(){b.classList.toggle('paused',document.hidden)});
+
+/* ---------- light that follows the pointer over the whole page; drifts by itself on touch screens ---------- */
+(function(){var el=document.querySelector('.lamp');if(!el)return;
+ var W=innerWidth,H=innerHeight,x=W*.5,y=H*.45,tx=x,ty=y,raf=0,held=-1e9,t0=performance.now(),
+  auto=!matchMedia('(hover: hover) and (pointer: fine)').matches;
+ function set(){el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'}
+ function drifting(now){return auto&&!RMQ.matches&&now-held>2600}
+ function tick(now){raf=0;
+  if(drifting(now)){var t=(now-t0)/1000;tx=W*(.5+.36*Math.sin(t*.12));ty=H*(.5+.34*Math.sin(t*.077+1.3))}
+  x+=(tx-x)*.08;y+=(ty-y)*.08;set();
+  if(drifting(now)||Math.abs(tx-x)+Math.abs(ty-y)>.4)raf=requestAnimationFrame(tick)}
+ function go(){if(!raf)raf=requestAnimationFrame(tick)}
+ function to(cx,cy){tx=cx;ty=cy;el.classList.add('on');if(RMQ.matches){x=tx;y=ty;set()}else go()}
+ addEventListener('pointermove',function(e){if(e.pointerType==='mouse')to(e.clientX,e.clientY)},{passive:true});
+ addEventListener('touchmove',function(e){var p=e.touches[0];if(p){held=performance.now();to(p.clientX,p.clientY)}},{passive:true});
+ addEventListener('resize',function(){W=innerWidth;H=innerHeight;if(!raf)go()},{passive:true});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+ set();if(auto)el.classList.add('on');go();
+})();
 
 function pinToFinalStates(){document.querySelectorAll('.rv,.stag').forEach(function(x){x.classList.add('in','settled')});loadK=1}
 RMQ.addEventListener('change',function(e){if(e.matches)pinToFinalStates();else applyHeroMode()});
