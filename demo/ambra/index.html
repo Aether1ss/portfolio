@@ -228,6 +228,7 @@ h2.big i{font-style:italic;color:var(--accent)}
 .sw button[aria-pressed=true]::after{opacity:1;transform:none}
 .sw button:hover{transform:translateY(-2px)}
 .sw button:active{transform:scale(.94)}
+.sw button[hidden]{display:none}
 .card{border-top:1px solid var(--line);padding-top:20px}
 .card .nm{font:italic 400 30px/1.1 var(--display)}
 .card dl{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}
@@ -622,13 +623,13 @@ var RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- data (všetko vymyslené) ---------- */
 var STYLES=[
  {id:'bob',g:'c',sk:'Mikádo',ua:'Каре',h:[0.7861,0.0258,0.0237,1,0.239,0.86,1.0,0,0],svc:0,p:42,dsk:'Presné mikádo',dua:'Точне каре'},
- {id:'pixie',g:'c',sk:'Pixie',ua:'Піксі',h:[0.4854,0.0281,0.0095,1,0.0,0.547,1.0,0,0],svc:0,p:38,dsk:'Krátky strih pixie',dua:'Коротка стрижка піксі'},
- {id:'wolf',g:'c',sk:'Wolf cut',ua:'Вульфкат',h:[0.4401,0.047,0.0196,0.876,0.119,0.999,1.0,0.012,0.004],svc:0,p:38,dsk:'Strih vo vrstvách s ofinou',dua:'Стрижка шарами з чубчиком'},
+ {id:'pixie',g:'c',sk:'Pixie',ua:'Піксі',h:[0.4854,0.0281,0.0095,1,0.0,0.547,1.0,0,0],svc:0,p:38,no:[4],dsk:'Krátky strih pixie',dua:'Коротка стрижка піксі'},
+ {id:'wolf',g:'c',sk:'Wolf cut',ua:'Вульфкат',h:[0.4401,0.047,0.0196,0.876,0.119,0.999,1.0,0.012,0.004],svc:0,p:38,no:[4],dsk:'Strih vo vrstvách s ofinou',dua:'Стрижка шарами з чубчиком'},
  {id:'waves',g:'c',sk:'Kaskáda',ua:'Каскад',h:[0.6369,0.019,0.0213,1,0.121,0.872,1.0,0,0],svc:0,p:38,dsk:'Strih v kaskáde',dua:'Каскадна стрижка'},
  {id:'hollywood',g:'s',sk:'Hollywoodske vlny',ua:'Голлівудські локони',h:[0.4955,0.0338,0.0464,0.778,0.103,0.785,1.0,0,0],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска'},
- {id:'wet',g:'s',sk:'Mokrý efekt',ua:'Ефект мокрого волосся',h:[0.2361,0.0093,0.0077,1,0.023,0.728,1.0,0,0],svc:5,p:25,dsk:'Styling s gélom',dua:'Стайлінг гелем'},
+ {id:'wet',g:'s',sk:'Mokrý efekt',ua:'Ефект мокрого волосся',h:[0.2361,0.0093,0.0077,1,0.023,0.728,1.0,0,0],svc:5,p:25,no:[1,3,4],dsk:'Styling s gélom',dua:'Стайлінг гелем'},
  {id:'messy',g:'s',sk:'Ležérne vlny',ua:'Недбала укладка',h:[0.5055,0.0237,0.0529,0.773,0.126,0.863,1.0,0,0],svc:5,p:25,dsk:'Fúkaná do voľných vĺn',dua:'Легкі недбалі хвилі'},
- {id:'volume',g:'s',sk:'Objem pri korienkoch',ua:'Прикореневий об’єм',h:[0.3124,0.0149,0.0325,1,0.0,0.868,1.0,0,0],svc:5,p:25,dsk:'Fúkaná s objemom',dua:'Укладка з об’ємом'}
+ {id:'volume',g:'s',sk:'Objem pri korienkoch',ua:'Прикореневий об’єм',h:[0.3124,0.0149,0.0325,1,0.0,0.868,1.0,0,0],svc:5,p:25,no:[4],dsk:'Fúkaná s objemom',dua:'Укладка з об’ємом'}
 ];
 var SHADES=[
  {c:'radial-gradient(circle at 35% 30%,#8b7765,#3b2f26)',sk:'Bez farbenia',ua:'Без фарбування',g:null,p:0,svc:null},
@@ -820,11 +821,13 @@ function build(){stEl.innerHTML='';sw.innerHTML='';
   idx().forEach(function(i){var li=document.createElement('li'),x=document.createElement('button');x.type='button';x.dataset.i=i;x.appendChild(document.createElement('span'));x.appendChild(document.createElement('small'));x.addEventListener('click',function(){touched=true;pickItem(i)});li.appendChild(x);stEl.appendChild(li)});
   SHADES.forEach(function(s,i){var x=document.createElement('button');x.type='button';x.style.setProperty('--c',s.c);x.addEventListener('click',function(){touched=true;pickColor(i)});sw.appendChild(x)});
   card()}
+function off(i){return (STYLES[sI].no||[]).indexOf(i)>=0}
+function fixShade(){if(off(cI))cI=0}
 function total(){return STYLES[sI].p+SHADES[cI].p}
 function lookName(){return T(STYLES[sI])+(SHADES[cI].g?' · '+T(SHADES[cI]):'')}
 function card(){var ua=L()==='ua';
   [].forEach.call(stEl.querySelectorAll('button'),function(x){var i=+x.dataset.i,it=STYLES[i];x.firstChild.textContent=T(it);x.lastChild.textContent=eur(it.p);x.setAttribute('aria-pressed',String(i===sI))});
-  [].forEach.call(sw.children,function(x,i){x.setAttribute('aria-label',T(SHADES[i]));x.setAttribute('aria-pressed',String(i===cI))});
+  [].forEach.call(sw.children,function(x,i){x.hidden=off(i);x.setAttribute('aria-label',T(SHADES[i]));x.setAttribute('aria-pressed',String(i===cI))});
   stEl.setAttribute('aria-label',mode==='c'?(ua?'Стрижка':'Strih'):(ua?'Укладка':'Účes'));sw.setAttribute('aria-label',ua?'Колір':'Farba');
   $('swk').textContent=ua?'Колір':'Farba';
   $('tryhint').textContent=ua?'Колір на фото приблизний. Точний відтінок оберемо разом у салоні.':'Farba na fotke je približná. Presný odtieň vyberieme spolu v salóne.';
@@ -834,7 +837,7 @@ function card(){var ua=L()==='ua';
   $('ctot').textContent=eur(total());
   [].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.m===mode))})}
 hooks.push(card);
-[].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.addEventListener('click',function(){if(x.dataset.m===mode)return;touched=true;last[mode]=sI;mode=x.dataset.m;sI=last[mode];build();
+[].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.addEventListener('click',function(){if(x.dataset.m===mode)return;touched=true;last[mode]=sI;mode=x.dataset.m;sI=last[mode];fixShade();build();
   if(!gl){$('fimg').src='img/st-'+STYLES[sI].id+'.webp';return}transition()})});
 build();
 
@@ -843,7 +846,7 @@ var gl=null,U={},tex={},prog=1,anim=0,A=null,B=null;
    The new colour is built in Oklab from the hair's own light and shade, then put back only where the matte says hair. */
 function cur(){var s=STYLES[sI];return {tex:s.id,s:s.h,t:SHADES[cI].g}}
 function same(a,c){return a.tex===c.tex&&a.t===c.t}
-function pickItem(i){if(i===sI)return;sI=i;card();if(!gl)$('fimg').src='img/st-'+STYLES[i].id+'.webp';transition()}
+function pickItem(i){if(i===sI)return;sI=i;fixShade();card();if(!gl)$('fimg').src='img/st-'+STYLES[i].id+'.webp';transition()}
 function pickColor(i){if(i===cI)return;cI=i;card();transition()}
 function transition(){if(!gl||!A)return;var want=cur();load(want.tex,function(){if(!same(want,cur()))return;
   A=prog<.5?A:B;B=want;prog=0;var t0=performance.now(),D=RMQ.matches?1:1300;cancelAnimationFrame(anim);
