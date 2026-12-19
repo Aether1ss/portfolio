@@ -172,7 +172,7 @@ section h2{font:800 clamp(2.4rem,6vw,5.2rem)/.95 var(--disp);letter-spacing:-.05
 
 footer{padding:clamp(4rem,8vw,6rem) 0 calc(2rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#100b07}
 .fbig{font:800 clamp(2rem,5vw,4rem)/1 var(--disp);letter-spacing:-.045em;margin:0 0 2rem}
-.fine{color:var(--dim);font-size:.88rem;margin:3rem 0 0}
+.fine{color:var(--dim);font-size:.75rem;opacity:.7;margin:4rem 0 0}
 
 @media (max-width:900px){
   .links{display:none}
