@@ -569,9 +569,10 @@ function terrace() {
   const TXT = {
     sk: { day: h => `U vás je deň (${h}), u nás zapadá slnko.`, night: h => `U vás je večer (${h}), tak sme zapálili sviečky.`, on: 'Ukázať večer', off: 'Ukázať západ slnka' },
     ua: { day: h => `У вас зараз день (${h}), а в нас сідає сонце.`, night: h => `У вас вечір (${h}), тож ми запалили свічки.`, on: 'Показати вечір', off: 'Показати захід сонця' },
+    en: { day: h => `It’s daytime for you (${h}), and the sun is setting here.`, night: h => `It’s evening for you (${h}), so we’ve lit the candles.`, on: 'Show evening', off: 'Show sunset' },
   };
   const autoNight = isNightNow(); let night = autoNight;
-  const lang = () => document.body.classList.contains('ua') ? 'ua' : 'sk';
+  const lang = () => document.body.classList.contains('ua') ? 'ua' : document.body.classList.contains('en') ? 'en' : 'sk';
   function label() {
     const d = new Date(), hh = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'), T = TXT[lang()];
     when.textContent = autoNight ? T.night(hh) : T.day(hh);

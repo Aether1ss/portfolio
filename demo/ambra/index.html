@@ -29,7 +29,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip;background:var(--canvas);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{overflow-x:hidden;overflow-x:clip;color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
+body.sk [data-lang=ua],body.sk [data-lang=en],body.ua [data-lang=sk],body.ua [data-lang=en],body.en [data-lang=sk],body.en [data-lang=ua]{display:none!important}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -405,8 +405,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <script data-goatcounter="https://aetheris.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="sk">
-<script>(function(){var d=document.documentElement,b=document.body,l=null;try{l=localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){b.className='ua';d.lang='uk'}d.classList.add('js')})()</script>
-<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">Перейти до змісту</span></a>
+<script>(function(){var d=document.documentElement,b=document.body,l=null;try{l=localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(location.hash==='#en')l='en';if(l==='ua'){b.className='ua';d.lang='uk'}if(l==='en'){b.className='en';d.lang='en'}d.classList.add('js')})()</script>
+<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">Перейти до змісту</span><span data-lang="en">Skip to content</span></a>
 
 <div class="env" aria-hidden="true">
   <i class="lamp"></i>
@@ -419,18 +419,18 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <i class="mote" style="left:94%;--d:62s;--dl:-50s;--dx:12px"></i>
 </div>
 
-<div class="demo"><a href="../../#prace"><span data-lang="sk">Do portfólia</span><span data-lang="ua">До портфоліо</span> →</a></div>
+<div class="demo"><a href="../../#prace"><span data-lang="sk">Do portfólia</span><span data-lang="ua">До портфоліо</span><span data-lang="en">Back to portfolio</span> →</a></div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="AMBRA">AMBRA</a>
   <nav class="links" aria-label="Menu">
-    <a href="#preco"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span></a>
-    <a href="#skusobna"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span></a>
-    <a href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></a>
-    <a href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span></a>
+    <a href="#preco"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span><span data-lang="en">Why AMBRA</span></a>
+    <a href="#skusobna"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span><span data-lang="en">Try-on</span></a>
+    <a href="#cennik"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span><span data-lang="en">Prices</span></a>
+    <a href="#kontakt"><span data-lang="sk">Kontakt</span><span data-lang="ua">Контакт</span><span data-lang="en">Contact</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
-  <a class="btn sm" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span></a>
+  <div class="lang" role="group" aria-label="Jazyk / Мова / Language"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+  <a class="btn sm" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span><span data-lang="en">Book</span></a>
 </header>
 
 <main id="main" tabindex="-1">
@@ -442,31 +442,31 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="grain" aria-hidden="true"></div>
 
       <div class="band b1 L" data-a="0" data-b=".25">
-        <p class="chip label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span></p>
-        <h1 class="bh" data-split="w"><span data-lang="sk">Jantár vzniká pomaly.</span><span data-lang="ua">Бурштин народжується повільно.</span></h1>
+        <p class="chip label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span><span data-lang="en">AMBRA · beauty salon · Bratislava</span></p>
+        <h1 class="bh" data-split="w"><span data-lang="sk">Jantár vzniká pomaly.</span><span data-lang="ua">Бурштин народжується повільно.</span><span data-lang="en">Amber forms slowly.</span></h1>
       </div>
       <div class="band b2 R" data-a=".27" data-b=".52">
-        <p class="bh" data-split="pour"><span data-lang="sk">Krásne vlasy <i>tiež.</i></span><span data-lang="ua">Гарне волосся <i>теж.</i></span></p>
+        <p class="bh" data-split="pour"><span data-lang="sk">Krásne vlasy <i>tiež.</i></span><span data-lang="ua">Гарне волосся <i>теж.</i></span><span data-lang="en">So does beautiful <i>hair.</i></span></p>
       </div>
       <div class="band b3 L" data-a=".54" data-b=".78">
-        <p class="bh" data-split="ripple"><span data-lang="sk"><span class="ln">Najprv počúvame.</span><span class="ln"><i>Potom striháme.</i></span></span><span data-lang="ua"><span class="ln">Спершу слухаємо.</span><span class="ln"><i>Потім стрижемо.</i></span></span></p>
+        <p class="bh" data-split="ripple"><span data-lang="sk"><span class="ln">Najprv počúvame.</span><span class="ln"><i>Potom striháme.</i></span></span><span data-lang="ua"><span class="ln">Спершу слухаємо.</span><span class="ln"><i>Потім стрижемо.</i></span></span><span data-lang="en"><span class="ln">First we listen.</span><span class="ln"><i>Then we cut.</i></span></span></p>
       </div>
       <div class="band b4 C" data-a=".80" data-b="1">
-        <h2 class="bh" data-split="w"><span data-lang="sk">Hodina, ktorá je <i>len vaša.</i></span><span data-lang="ua">Година, яка <i>тільки ваша.</i></span></h2>
-        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty.</span><span data-lang="ua">Стрижка, фарбування й нігті.</span></p>
-        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#skusobna"><span data-lang="sk">Vyskúšať účes</span><span data-lang="ua">Приміряти зачіску</span></a></div>
+        <h2 class="bh" data-split="w"><span data-lang="sk">Hodina, ktorá je <i>len vaša.</i></span><span data-lang="ua">Година, яка <i>тільки ваша.</i></span><span data-lang="en">An hour that’s <i>just yours.</i></span></h2>
+        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty.</span><span data-lang="ua">Стрижка, фарбування й нігті.</span><span data-lang="en">Cuts, colour and nails.</span></p>
+        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span><span data-lang="en">Book an appointment</span> <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="#skusobna"><span data-lang="sk">Vyskúšať účes</span><span data-lang="ua">Приміряти зачіску</span><span data-lang="en">Try a hairstyle</span></a></div>
       </div>
 
       <div class="static-copy">
-        <p class="label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span></p>
-        <h1 class="bh"><span data-lang="sk">Jantár vzniká pomaly. <i>Krásne vlasy tiež.</i></span><span data-lang="ua">Бурштин народжується повільно. <i>Гарне волосся теж.</i></span></h1>
-        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty.</span><span data-lang="ua">Стрижка, фарбування й нігті.</span></p>
-        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a><span class="status"><span class="dot" data-open></span><span data-now></span></span></div>
+        <p class="label"><span data-lang="sk">AMBRA · salón krásy · Bratislava</span><span data-lang="ua">AMBRA · салон краси · Братислава</span><span data-lang="en">AMBRA · beauty salon · Bratislava</span></p>
+        <h1 class="bh"><span data-lang="sk">Jantár vzniká pomaly. <i>Krásne vlasy tiež.</i></span><span data-lang="ua">Бурштин народжується повільно. <i>Гарне волосся теж.</i></span><span data-lang="en">Amber forms slowly. <i>So does beautiful hair.</i></span></h1>
+        <p class="sub"><span data-lang="sk">Strih, farbenie a nechty.</span><span data-lang="ua">Стрижка, фарбування й нігті.</span><span data-lang="en">Cuts, colour and nails.</span></p>
+        <div class="row"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span><span data-lang="en">Book an appointment</span> <span class="ar" aria-hidden="true">→</span></a><span class="status"><span class="dot" data-open></span><span data-now></span></span></div>
       </div>
 
       <div class="cue" id="cue" aria-hidden="true">
         <svg class="ring" id="ring" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
-        <span class="hint"><span class="label"><span data-lang="sk">Posúvajte</span><span data-lang="ua">Гортайте</span></span><i></i></span>
+        <span class="hint"><span class="label"><span data-lang="sk">Posúvajte</span><span data-lang="ua">Гортайте</span><span data-lang="en">Scroll</span></span><i></i></span>
       </div>
     </div>
   </section>
@@ -476,16 +476,16 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="top">
         <div class="rv">
           <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
-          <p class="label"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span></p>
-          <h2 class="big" id="h-why" style="margin-top:16px"><span data-lang="sk">Účes, aký ste chceli. <i>Nie aký sa podaril.</i></span><span data-lang="ua">Зачіска, яку ви хотіли. <i>А не яка вийшла.</i></span></h2>
+          <p class="label"><span data-lang="sk">Prečo AMBRA</span><span data-lang="ua">Чому AMBRA</span><span data-lang="en">Why AMBRA</span></p>
+          <h2 class="big" id="h-why" style="margin-top:16px"><span data-lang="sk">Účes, aký ste chceli. <i>Nie aký sa podaril.</i></span><span data-lang="ua">Зачіска, яку ви хотіли. <i>А не яка вийшла.</i></span><span data-lang="en">The hair you asked for. <i>Not whatever happened.</i></span></h2>
         </div>
-        <p class="lede rv"><span data-lang="sk">Poznáte ten pocit, keď vás kaderníčka nepočúvala? U nás každá návšteva začína rozhovorom, nie nožnicami.</span><span data-lang="ua">Знайомо, коли перукарка не почула, чого ви хочете? У нас кожен візит починається з розмови, а не з ножиць.</span></p>
+        <p class="lede rv"><span data-lang="sk">Poznáte ten pocit, keď vás kaderníčka nepočúvala? U nás každá návšteva začína rozhovorom, nie nožnicami.</span><span data-lang="ua">Знайомо, коли перукарка не почула, чого ви хочете? У нас кожен візит починається з розмови, а не з ножиць.</span><span data-lang="en">Know that feeling when your hairdresser didn’t listen? Here every visit starts with a conversation, not with scissors.</span></p>
       </div>
       <ol class="promises stag">
-        <li><span class="n">01</span><h3><span data-lang="sk">Najprv počúvame, potom strihneme.</span><span data-lang="ua">Спершу слухаємо, потім стрижемо.</span></h3><p><span data-lang="sk">Ukážete fotku alebo poviete pár slov. Spolu nájdeme účes, ktorý vám pristane a zvládnete ho aj doma.</span><span data-lang="ua">Покажіть фото або скажіть кілька слів. Разом підберемо зачіску, яка вам личить і яку легко вкласти вдома.</span></p></li>
-        <li><span class="n">02</span><h3><span data-lang="sk">Poviete päť centimetrov? Bude&nbsp;päť.</span><span data-lang="ua">Сказали п’ять сантиметрів? Буде&nbsp;п’ять.</span></h3><p><span data-lang="sk">Žiadne prekvapenia v zrkadle. Keď si nie sme istí, radšej sa opýtame.</span><span data-lang="ua">Жодних сюрпризів у дзеркалі. Якщо сумніваємося, краще перепитаємо.</span></p></li>
-        <li><span class="n">03</span><h3><span data-lang="sk">Cena vopred, nie pri pokladni.</span><span data-lang="ua">Ціна наперед, а не на касі.</span></h3><p><span data-lang="sk">Konečnú sumu poznáte skôr, než začneme. Zaplatíte presne toľko.</span><span data-lang="ua">Остаточну суму знаєте ще до початку. Заплатите рівно стільки.</span></p></li>
-        <li><span class="n">04</span><h3><span data-lang="sk">Farba, po ktorej sú vlasy mäkké.</span><span data-lang="ua">Колір, після якого волосся м’яке.</span></h3><p><span data-lang="sk">Farbíme šetrne, aby vlasy žiarili a nelámali sa. A ak by im farba ublížila, povieme vám to na rovinu.</span><span data-lang="ua">Фарбуємо дбайливо, щоб волосся сяяло, а не ламалося. А якщо фарба йому зашкодить, скажемо чесно.</span></p></li>
+        <li><span class="n">01</span><h3><span data-lang="sk">Najprv počúvame, potom strihneme.</span><span data-lang="ua">Спершу слухаємо, потім стрижемо.</span><span data-lang="en">We listen first, then we cut.</span></h3><p><span data-lang="sk">Ukážete fotku alebo poviete pár slov. Spolu nájdeme účes, ktorý vám pristane a zvládnete ho aj doma.</span><span data-lang="ua">Покажіть фото або скажіть кілька слів. Разом підберемо зачіску, яка вам личить і яку легко вкласти вдома.</span><span data-lang="en">Show us a photo or tell us in a few words. Together we’ll find a style that suits you and that you can manage at home.</span></p></li>
+        <li><span class="n">02</span><h3><span data-lang="sk">Poviete päť centimetrov? Bude&nbsp;päť.</span><span data-lang="ua">Сказали п’ять сантиметрів? Буде&nbsp;п’ять.</span><span data-lang="en">You say five centimetres? It’s&nbsp;five.</span></h3><p><span data-lang="sk">Žiadne prekvapenia v zrkadle. Keď si nie sme istí, radšej sa opýtame.</span><span data-lang="ua">Жодних сюрпризів у дзеркалі. Якщо сумніваємося, краще перепитаємо.</span><span data-lang="en">No surprises in the mirror. When we’re not sure, we ask.</span></p></li>
+        <li><span class="n">03</span><h3><span data-lang="sk">Cena vopred, nie pri pokladni.</span><span data-lang="ua">Ціна наперед, а не на касі.</span><span data-lang="en">The price up front, not at the till.</span></h3><p><span data-lang="sk">Konečnú sumu poznáte skôr, než začneme. Zaplatíte presne toľko.</span><span data-lang="ua">Остаточну суму знаєте ще до початку. Заплатите рівно стільки.</span><span data-lang="en">You know the final amount before we start. That’s exactly what you pay.</span></p></li>
+        <li><span class="n">04</span><h3><span data-lang="sk">Farba, po ktorej sú vlasy mäkké.</span><span data-lang="ua">Колір, після якого волосся м’яке.</span><span data-lang="en">Colour that leaves your hair soft.</span></h3><p><span data-lang="sk">Farbíme šetrne, aby vlasy žiarili a nelámali sa. A ak by im farba ublížila, povieme vám to na rovinu.</span><span data-lang="ua">Фарбуємо дбайливо, щоб волосся сяяло, а не ламалося. А якщо фарба йому зашкодить, скажемо чесно.</span><span data-lang="en">We colour gently, so your hair shines and doesn’t break. And if a colour would damage it, we’ll tell you straight.</span></p></li>
       </ol>
     </div>
   </section>
@@ -495,25 +495,25 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="head">
         <div class="rv">
           <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
-          <p class="label"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span></p>
-          <h2 class="big" id="h-try" style="margin-top:16px"><span data-lang="sk">Vyskúšajte si účes <i>skôr, než si sadnete do kresla.</i></span><span data-lang="ua">Приміряйте зачіску <i>ще до того, як сядете в крісло.</i></span></h2>
+          <p class="label"><span data-lang="sk">Skúšobňa</span><span data-lang="ua">Примірка</span><span data-lang="en">Try-on</span></p>
+          <h2 class="big" id="h-try" style="margin-top:16px"><span data-lang="sk">Vyskúšajte si účes <i>skôr, než si sadnete do kresla.</i></span><span data-lang="ua">Приміряйте зачіску <i>ще до того, як сядете в крісло.</i></span><span data-lang="en">Try a hairstyle <i>before you sit in the chair.</i></span></h2>
         </div>
-        <p class="lede rv"><span data-lang="sk">Zvoľte strih alebo účes a k nemu farbu. Fotka sa zmení hneď a cena sa spočíta sama.</span><span data-lang="ua">Оберіть стрижку чи укладку й колір до неї. Фото зміниться одразу, а ціна порахується сама.</span></p>
+        <p class="lede rv"><span data-lang="sk">Zvoľte strih alebo účes a k nemu farbu. Fotka sa zmení hneď a cena sa spočíta sama.</span><span data-lang="ua">Оберіть стрижку чи укладку й колір до неї. Фото зміниться одразу, а ціна порахується сама.</span><span data-lang="en">Pick a cut or a style and a colour to go with it. The photo changes right away and the price adds itself up.</span></p>
       </div>
       <div class="studio rv">
         <div class="pick">
-          <div class="mode" role="group" aria-label="Strihy alebo účesy / Стрижки чи укладки"><button type="button" data-m="c" aria-pressed="true"><span data-lang="sk">Strihy</span><span data-lang="ua">Стрижки</span></button><button type="button" data-m="s" aria-pressed="false"><span data-lang="sk">Účesy</span><span data-lang="ua">Укладки</span></button></div>
+          <div class="mode" role="group" aria-label="Strihy alebo účesy / Стрижки чи укладки / Cuts or styles"><button type="button" data-m="c" aria-pressed="true"><span data-lang="sk">Strihy</span><span data-lang="ua">Стрижки</span><span data-lang="en">Cuts</span></button><button type="button" data-m="s" aria-pressed="false"><span data-lang="sk">Účesy</span><span data-lang="ua">Укладки</span><span data-lang="en">Styles</span></button></div>
           <ul class="styles" id="styles" role="group"></ul>
         </div>
-        <div class="frame" id="frame"><img id="fimg" src="img/st-bob.webp" width="1000" height="1500" alt="Ukážka účesu / Приклад зачіски" loading="lazy" decoding="async"><canvas id="gl" aria-hidden="true"></canvas></div>
+        <div class="frame" id="frame"><img id="fimg" src="img/st-bob.webp" width="1000" height="1500" alt="Ukážka účesu / Приклад зачіски / Hairstyle sample" loading="lazy" decoding="async"><canvas id="gl" aria-hidden="true"></canvas></div>
         <div class="colors">
           <p class="label" id="swk">Farba</p>
           <div class="sw" id="sw" role="group"></div>
           <div class="card" aria-live="polite">
             <p class="nm" id="cnm"></p>
             <dl><dt id="cl1"></dt><dd id="cv1"></dd><dt id="cl2"></dt><dd id="cv2"></dd></dl>
-            <div class="tot"><span><span data-lang="sk">Spolu od</span><span data-lang="ua">Разом від</span></span><b id="ctot"></b></div>
-            <a class="btn act" href="#rezervacia" id="take"><span data-lang="sk">Rezervovať tento look</span><span data-lang="ua">Записатися на цей образ</span> <span class="ar" aria-hidden="true">→</span></a>
+            <div class="tot"><span><span data-lang="sk">Spolu od</span><span data-lang="ua">Разом від</span><span data-lang="en">Total from</span></span><b id="ctot"></b></div>
+            <a class="btn act" href="#rezervacia" id="take"><span data-lang="sk">Rezervovať tento look</span><span data-lang="ua">Записатися на цей образ</span><span data-lang="en">Book this look</span> <span class="ar" aria-hidden="true">→</span></a>
           </div>
           <p class="tryhint" id="tryhint"></p>
         </div>
@@ -524,13 +524,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <section class="sec visit" id="navsteva" aria-labelledby="h-visit">
     <div class="wrap">
       <div class="head rv">
-        <p class="label"><span data-lang="sk">Návšteva</span><span data-lang="ua">Візит</span></p>
-        <h2 class="big" id="h-visit"><span data-lang="sk">Ako to u nás <i>prebieha</i></span><span data-lang="ua">Як усе <i>відбувається</i></span></h2>
+        <p class="label"><span data-lang="sk">Návšteva</span><span data-lang="ua">Візит</span><span data-lang="en">Your visit</span></p>
+        <h2 class="big" id="h-visit"><span data-lang="sk">Ako to u nás <i>prebieha</i></span><span data-lang="ua">Як усе <i>відбувається</i></span><span data-lang="en">How a visit <i>goes</i></span></h2>
       </div>
       <ol class="steps stag">
-        <li><figure><span class="num">01</span><img src="assets/step-1.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Káva a rozhovor</span><span data-lang="ua">Кава й розмова</span></h3><p><span data-lang="sk">Prinesieme kávu alebo čaj a spolu prejdeme, čo chcete. Nemusíte si nič pýtať.</span><span data-lang="ua">Принесемо каву чи чай і разом обговоримо, чого ви хочете. Просити не треба.</span></p></li>
-        <li><figure><span class="num">02</span><img src="assets/step-2.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Umývanie s masážou hlavy</span><span data-lang="ua">Миття з масажем голови</span></h3><p><span data-lang="sk">Pri každom strihu. Desať minút, keď nemusíte robiť nič.</span><span data-lang="ua">До кожної стрижки. Десять хвилин, коли нічого не треба робити.</span></p></li>
-        <li><figure><span class="num">03</span><img src="assets/step-3.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Čas, ktorý vám nikto neberie</span><span data-lang="ua">Час, який у вас ніхто не забирає</span></h3><p><span data-lang="sk">Medzi klientkami máme 15 minút. Nikto sa nenáhli a nikto nečaká.</span><span data-lang="ua">Між клієнтками маємо 15 хвилин. Ніхто не поспішає і ніхто не чекає.</span></p></li>
+        <li><figure><span class="num">01</span><img src="assets/step-1.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Káva a rozhovor</span><span data-lang="ua">Кава й розмова</span><span data-lang="en">Coffee and a chat</span></h3><p><span data-lang="sk">Prinesieme kávu alebo čaj a spolu prejdeme, čo chcete. Nemusíte si nič pýtať.</span><span data-lang="ua">Принесемо каву чи чай і разом обговоримо, чого ви хочете. Просити не треба.</span><span data-lang="en">We bring you coffee or tea and talk through what you want. You don’t have to ask.</span></p></li>
+        <li><figure><span class="num">02</span><img src="assets/step-2.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Umývanie s masážou hlavy</span><span data-lang="ua">Миття з масажем голови</span><span data-lang="en">Wash with a head massage</span></h3><p><span data-lang="sk">Pri každom strihu. Desať minút, keď nemusíte robiť nič.</span><span data-lang="ua">До кожної стрижки. Десять хвилин, коли нічого не треба робити.</span><span data-lang="en">With every cut. Ten minutes when you don’t have to do anything.</span></p></li>
+        <li><figure><span class="num">03</span><img src="assets/step-3.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"></figure><h3><span data-lang="sk">Čas, ktorý vám nikto neberie</span><span data-lang="ua">Час, який у вас ніхто не забирає</span><span data-lang="en">Time nobody takes from you</span></h3><p><span data-lang="sk">Medzi klientkami máme 15 minút. Nikto sa nenáhli a nikto nečaká.</span><span data-lang="ua">Між клієнтками маємо 15 хвилин. Ніхто не поспішає і ніхто не чекає.</span><span data-lang="en">We keep 15 minutes between clients. Nobody rushes and nobody waits.</span></p></li>
       </ol>
     </div>
   </section>
@@ -539,9 +539,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="wrap grid">
       <div class="side rv">
         <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
-        <p class="label"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span></p>
-        <h2 class="big" id="h-svc" style="margin-top:16px"><span data-lang="sk">Služby <i>a ceny</i></span><span data-lang="ua">Послуги <i>й ціни</i></span></h2>
-        <p class="lede"><span data-lang="sk">Cena je za prácu aj materiál. Pri dlhých vlasoch ju povieme vopred.</span><span data-lang="ua">Ціна за роботу й матеріали. Якщо волосся довге, скажемо ціну заздалегідь.</span></p>
+        <p class="label"><span data-lang="sk">Cenník</span><span data-lang="ua">Ціни</span><span data-lang="en">Prices</span></p>
+        <h2 class="big" id="h-svc" style="margin-top:16px"><span data-lang="sk">Služby <i>a ceny</i></span><span data-lang="ua">Послуги <i>й ціни</i></span><span data-lang="en">Services <i>and prices</i></span></h2>
+        <p class="lede"><span data-lang="sk">Cena je za prácu aj materiál. Pri dlhých vlasoch ju povieme vopred.</span><span data-lang="ua">Ціна за роботу й матеріали. Якщо волосся довге, скажемо ціну заздалегідь.</span><span data-lang="en">Prices include work and products. For long hair we tell you the price in advance.</span></p>
         <div class="cats" id="cats" role="tablist" aria-orientation="vertical"></div>
       </div>
       <div class="rv">
@@ -553,15 +553,15 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <section class="sec faq" id="otazky" aria-labelledby="h-faq">
     <div class="wrap">
       <div class="head rv">
-        <p class="label"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span></p>
-        <h2 class="big" id="h-faq"><span data-lang="sk">Pred prvou <i>návštevou</i></span><span data-lang="ua">Перед першим <i>візитом</i></span></h2>
+        <p class="label"><span data-lang="sk">Otázky</span><span data-lang="ua">Питання</span><span data-lang="en">Questions</span></p>
+        <h2 class="big" id="h-faq"><span data-lang="sk">Pred prvou <i>návštevou</i></span><span data-lang="ua">Перед першим <i>візитом</i></span><span data-lang="en">Before your first <i>visit</i></span></h2>
       </div>
       <ul class="qa stag">
-        <li><h3><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">Що, як результат мені не сподобається?</span></h3><p><span data-lang="sk">Povedzte nám to do 7 dní. Upravíme to zadarmo.</span><span data-lang="ua">Скажіть нам протягом 7 днів. Виправимо безкоштовно.</span></p></li>
-        <li><h3><span data-lang="sk">Farbila som si vlasy sama doma. Dá sa to zachrániť?</span><span data-lang="ua">Я фарбувалася сама вдома. Це можна врятувати?</span></h3><p><span data-lang="sk">Väčšinou áno, ale nie vždy za jednu návštevu. Najprv sa pozrieme a povieme, čo sa dá urobiť bez poškodenia.</span><span data-lang="ua">Здебільшого так, але не завжди за один візит. Спершу подивимося і скажемо, що можна зробити без шкоди.</span></p></li>
-        <li><h3><span data-lang="sk">Kto ma bude strihať?</span><span data-lang="ua">Хто мене стригтиме?</span></h3><p><span data-lang="sk">Len kaderníčky s praxou. Praktikantky u nás klientky nestrihajú.</span><span data-lang="ua">Лише перукарки з досвідом. Практикантки в нас клієнток не стрижуть.</span></p></li>
-        <li><h3><span data-lang="sk">Koľko zaplatím pri dlhých vlasoch?</span><span data-lang="ua">Скільки я заплачу за довге волосся?</span></h3><p><span data-lang="sk">Cenu povieme, keď vlasy uvidíme, ešte pred začiatkom. Nie pri pokladni.</span><span data-lang="ua">Скажемо ціну, щойно побачимо волосся, ще до початку. А не біля каси.</span></p></li>
-        <li><h3><span data-lang="sk">Musím sa počas strihu rozprávať?</span><span data-lang="ua">Мені обов’язково розмовляти під час стрижки?</span></h3><p><span data-lang="sk">Nemusíte. Ak chcete len oddychovať, povedzte a budeme ticho.</span><span data-lang="ua">Ні. Якщо хочете просто відпочити, скажіть, і ми помовчимо.</span></p></li>
+        <li><h3><span data-lang="sk">Čo ak sa mi výsledok nebude páčiť?</span><span data-lang="ua">Що, як результат мені не сподобається?</span><span data-lang="en">What if I don’t like the result?</span></h3><p><span data-lang="sk">Povedzte nám to do 7 dní. Upravíme to zadarmo.</span><span data-lang="ua">Скажіть нам протягом 7 днів. Виправимо безкоштовно.</span><span data-lang="en">Tell us within 7 days. We’ll fix it for free.</span></p></li>
+        <li><h3><span data-lang="sk">Farbila som si vlasy sama doma. Dá sa to zachrániť?</span><span data-lang="ua">Я фарбувалася сама вдома. Це можна врятувати?</span><span data-lang="en">I dyed my hair myself at home. Can it be saved?</span></h3><p><span data-lang="sk">Väčšinou áno, ale nie vždy za jednu návštevu. Najprv sa pozrieme a povieme, čo sa dá urobiť bez poškodenia.</span><span data-lang="ua">Здебільшого так, але не завжди за один візит. Спершу подивимося і скажемо, що можна зробити без шкоди.</span><span data-lang="en">Usually yes, but not always in one visit. First we take a look and tell you what can be done without damage.</span></p></li>
+        <li><h3><span data-lang="sk">Kto ma bude strihať?</span><span data-lang="ua">Хто мене стригтиме?</span><span data-lang="en">Who will cut my hair?</span></h3><p><span data-lang="sk">Len kaderníčky s praxou. Praktikantky u nás klientky nestrihajú.</span><span data-lang="ua">Лише перукарки з досвідом. Практикантки в нас клієнток не стрижуть.</span><span data-lang="en">Only experienced hairdressers. Trainees don’t cut clients’ hair here.</span></p></li>
+        <li><h3><span data-lang="sk">Koľko zaplatím pri dlhých vlasoch?</span><span data-lang="ua">Скільки я заплачу за довге волосся?</span><span data-lang="en">How much will I pay for long hair?</span></h3><p><span data-lang="sk">Cenu povieme, keď vlasy uvidíme, ešte pred začiatkom. Nie pri pokladni.</span><span data-lang="ua">Скажемо ціну, щойно побачимо волосся, ще до початку. А не біля каси.</span><span data-lang="en">We tell you the price once we see your hair, before we start. Not at the till.</span></p></li>
+        <li><h3><span data-lang="sk">Musím sa počas strihu rozprávať?</span><span data-lang="ua">Мені обов’язково розмовляти під час стрижки?</span><span data-lang="en">Do I have to talk during the cut?</span></h3><p><span data-lang="sk">Nemusíte. Ak chcete len oddychovať, povedzte a budeme ticho.</span><span data-lang="ua">Ні. Якщо хочете просто відпочити, скажіть, і ми помовчимо.</span><span data-lang="en">No. If you just want to relax, say so and we’ll stay quiet.</span></p></li>
       </ul>
     </div>
   </section>
@@ -571,22 +571,22 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="wrap">
       <div class="side rv">
         <div class="drip" aria-hidden="true"><i class="dl"></i><i class="dd"></i><svg viewBox="0 0 120 40"><g class="rg"><ellipse class="r1" cx="60" cy="20" rx="22" ry="6"/><ellipse class="r2" cx="60" cy="20" rx="42" ry="11"/><ellipse class="r3" cx="60" cy="20" rx="59" ry="16"/></g></svg></div>
-        <p class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></p>
-        <h2 class="big" id="h-book" style="margin-top:16px"><span data-lang="sk">Rezervácia</span><span data-lang="ua">Онлайн-запис</span></h2>
-        <p class="lede"><span data-lang="sk">Vyberte službu, deň a čas. Zaberie to minútu.</span><span data-lang="ua">Оберіть послугу, день і час. Це займе хвилину.</span></p>
-        <div class="picked" id="picked"><img id="pimg" src="img/st-bob-s.webp" alt="" width="500" height="750"><span><span data-lang="sk">Váš look zo skúšobne</span><span data-lang="ua">Ваш образ із примірки</span><b id="ptxt"></b></span></div>
+        <p class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span><span data-lang="en">Appointment</span></p>
+        <h2 class="big" id="h-book" style="margin-top:16px"><span data-lang="sk">Rezervácia</span><span data-lang="ua">Онлайн-запис</span><span data-lang="en">Booking</span></h2>
+        <p class="lede"><span data-lang="sk">Vyberte službu, deň a čas. Zaberie to minútu.</span><span data-lang="ua">Оберіть послугу, день і час. Це займе хвилину.</span><span data-lang="en">Pick a service, a day and a time. It takes a minute.</span></p>
+        <div class="picked" id="picked"><img id="pimg" src="img/st-bob-s.webp" alt="" width="500" height="750"><span><span data-lang="sk">Váš look zo skúšobne</span><span data-lang="ua">Ваш образ із примірки</span><span data-lang="en">Your look from the try-on</span><b id="ptxt"></b></span></div>
       </div>
       <div class="formbox rv" id="bookbox">
         <form class="form" id="form" novalidate>
-          <div class="step"><h3 class="label"><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span></h3><div class="chips" id="c-svc"></div></div>
-          <div class="step"><h3 class="label"><span data-lang="sk">Deň</span><span data-lang="ua">День</span></h3><div class="chips days" id="c-day"></div></div>
-          <div class="step"><h3 class="label"><span data-lang="sk">Čas</span><span data-lang="ua">Час</span></h3><div class="chips" id="c-time"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Služba</span><span data-lang="ua">Послуга</span><span data-lang="en">Service</span></h3><div class="chips" id="c-svc"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Deň</span><span data-lang="ua">День</span><span data-lang="en">Day</span></h3><div class="chips days" id="c-day"></div></div>
+          <div class="step"><h3 class="label"><span data-lang="sk">Čas</span><span data-lang="ua">Час</span><span data-lang="en">Time</span></h3><div class="chips" id="c-time"></div></div>
           <div class="step fields">
-            <div class="field" id="f-name"><label for="i-name"><span data-lang="sk">Meno</span><span data-lang="ua">Ім’я</span></label><input id="i-name" name="name" autocomplete="given-name" enterkeyhint="next"><div class="err" aria-live="polite"></div></div>
-            <div class="field" id="f-tel"><label for="i-tel"><span data-lang="sk">Telefón</span><span data-lang="ua">Телефон</span></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"><div class="err" aria-live="polite"></div></div>
+            <div class="field" id="f-name"><label for="i-name"><span data-lang="sk">Meno</span><span data-lang="ua">Ім’я</span><span data-lang="en">Name</span></label><input id="i-name" name="name" autocomplete="given-name" enterkeyhint="next"><div class="err" aria-live="polite"></div></div>
+            <div class="field" id="f-tel"><label for="i-tel"><span data-lang="sk">Telefón</span><span data-lang="ua">Телефон</span><span data-lang="en">Phone</span></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"><div class="err" aria-live="polite"></div></div>
           </div>
-          <div class="sum"><p id="sum"></p><button class="btn" type="submit"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></button></div>
-          <p class="fnote"><span data-lang="sk">Ukážkový formulár: údaje sa nikam neodosielajú ani neukladajú.</span><span data-lang="ua">Демо-форма: дані нікуди не надсилаються й не зберігаються.</span></p>
+          <div class="sum"><p id="sum"></p><button class="btn" type="submit"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span><span data-lang="en">Book</span> <span class="ar" aria-hidden="true">→</span></button></div>
+          <p class="fnote"><span data-lang="sk">Ukážkový formulár: údaje sa nikam neodosielajú ani neukladajú.</span><span data-lang="ua">Демо-форма: дані нікуди не надсилаються й не зберігаються.</span><span data-lang="en">Demo form: nothing is sent or saved.</span></p>
         </form>
         <div class="done" id="done" tabindex="-1"><h3 id="d-h"></h3><p id="d-p"></p></div>
       </div>
@@ -595,11 +595,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
   <section class="sec contact" id="kontakt" aria-labelledby="h-vis">
     <div class="wrap">
-      <h2 class="big rv" id="h-vis"><span data-lang="sk">Kde nás <i>nájdete</i></span><span data-lang="ua">Де нас <i>знайти</i></span></h2>
+      <h2 class="big rv" id="h-vis"><span data-lang="sk">Kde nás <i>nájdete</i></span><span data-lang="ua">Де нас <i>знайти</i></span><span data-lang="en">Where to <i>find us</i></span></h2>
       <div class="info stag">
-        <div><h3 class="label"><span data-lang="sk">Adresa</span><span data-lang="ua">Адреса</span></h3><p><span data-lang="sk">Bratislava, Staré Mesto.<br>Presnú adresu má len skutočný salón.</span><span data-lang="ua">Братислава, Старе Місто.<br>Точна адреса є лише в справжнього салону.</span></p></div>
-        <div><h3 class="label"><span data-lang="sk">Otváracie hodiny</span><span data-lang="ua">Години роботи</span></h3><dl class="hours"><dt><span data-lang="sk">Po–Pi</span><span data-lang="ua">Пн–Пт</span></dt><dd>9:00–20:00</dd><dt><span data-lang="sk">Sobota</span><span data-lang="ua">Субота</span></dt><dd>9:00–15:00</dd><dt><span data-lang="sk">Nedeľa</span><span data-lang="ua">Неділя</span></dt><dd><span data-lang="sk">zatvorené</span><span data-lang="ua">зачинено</span></dd></dl><p class="status"><span class="dot" data-open></span><span data-now></span></p></div>
-        <div><h3 class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span></h3><p><span data-lang="sk">Najrýchlejšie online, zaberie to minútu.</span><span data-lang="ua">Найшвидше онлайн, це займе хвилину.</span></p><p style="margin-top:16px"><a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span> →</a></p></div>
+        <div><h3 class="label"><span data-lang="sk">Adresa</span><span data-lang="ua">Адреса</span><span data-lang="en">Address</span></h3><p><span data-lang="sk">Bratislava, Staré Mesto.<br>Presnú adresu má len skutočný salón.</span><span data-lang="ua">Братислава, Старе Місто.<br>Точна адреса є лише в справжнього салону.</span><span data-lang="en">Bratislava, Old Town.<br>Only a real salon has an exact address.</span></p></div>
+        <div><h3 class="label"><span data-lang="sk">Otváracie hodiny</span><span data-lang="ua">Години роботи</span><span data-lang="en">Opening hours</span></h3><dl class="hours"><dt><span data-lang="sk">Po–Pi</span><span data-lang="ua">Пн–Пт</span><span data-lang="en">Mon–Fri</span></dt><dd>9:00–20:00</dd><dt><span data-lang="sk">Sobota</span><span data-lang="ua">Субота</span><span data-lang="en">Saturday</span></dt><dd>9:00–15:00</dd><dt><span data-lang="sk">Nedeľa</span><span data-lang="ua">Неділя</span><span data-lang="en">Sunday</span></dt><dd><span data-lang="sk">zatvorené</span><span data-lang="ua">зачинено</span><span data-lang="en">closed</span></dd></dl><p class="status"><span class="dot" data-open></span><span data-now></span></p></div>
+        <div><h3 class="label"><span data-lang="sk">Termín</span><span data-lang="ua">Запис</span><span data-lang="en">Appointment</span></h3><p><span data-lang="sk">Najrýchlejšie online, zaberie to minútu.</span><span data-lang="ua">Найшвидше онлайн, це займе хвилину.</span><span data-lang="en">Quickest online, it takes a minute.</span></p><p style="margin-top:16px"><a class="lnk" href="#rezervacia"><span data-lang="sk">Rezervovať</span><span data-lang="ua">Записатися</span><span data-lang="en">Book</span> →</a></p></div>
       </div>
     </div>
   </section>
@@ -608,18 +608,19 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <footer>
   <div class="wrap">
     <div class="word" aria-hidden="true">AMBRA</div>
-    <div class="foot"><a href="../../#prace"><span data-lang="sk">Späť do portfólia</span><span data-lang="ua">Назад до портфоліо</span></a><span class="fine"><span data-lang="sk">Vymyslený salón, ukážkový web. Video a obrázky vytvorila AI, fotky účesov sú z Unsplash.</span><span data-lang="ua">Вигаданий салон, приклад сайту. Відео й зображення створив ШІ, фото зачісок з Unsplash.</span></span></div>
+    <div class="foot"><a href="../../#prace"><span data-lang="sk">Späť do portfólia</span><span data-lang="ua">Назад до портфоліо</span><span data-lang="en">Back to portfolio</span></a><span class="fine"><span data-lang="sk">Vymyslený salón, ukážkový web. Video a obrázky vytvorila AI, fotky účesov sú z Unsplash.</span><span data-lang="ua">Вигаданий салон, приклад сайту. Відео й зображення створив ШІ, фото зачісок з Unsplash.</span><span data-lang="en">A made-up salon and a sample website. The video and images were made with AI; the hairstyle photos are from Unsplash.</span></span></div>
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span> <span class="ar" aria-hidden="true">→</span></a></div>
+<div class="mbar" id="mbar"><a class="btn" href="#rezervacia"><span data-lang="sk">Rezervovať termín</span><span data-lang="ua">Записатися</span><span data-lang="en">Book an appointment</span> <span class="ar" aria-hidden="true">→</span></a></div>
 
 <script>
 (function(){
 'use strict';
 var b=document.body,d=document.documentElement;
 function $(id){return document.getElementById(id)}
-function L(){return b.classList.contains('ua')?'ua':'sk'}
+function L(){return b.classList.contains('ua')?'ua':b.classList.contains('en')?'en':'sk'}
+function W(sk,ua,en){var l=L();return l==='ua'?ua:l==='en'?en:sk}
 function T(o){return o[L()]}
 function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v))}
 function smooth(p,e0,e1){var t=clamp((p-e0)/(e1-e0),0,1);return t*t*(3-2*t)}
@@ -627,57 +628,57 @@ var RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- data (všetko vymyslené) ---------- */
 var STYLES=[
- {id:'bob',g:'c',sk:'Mikádo',ua:'Каре',h:[0.7861,0.0258,0.0237,1,0.239,0.86,1.0,0,0],svc:0,p:42,dsk:'Presné mikádo',dua:'Точне каре'},
- {id:'pixie',g:'c',sk:'Pixie',ua:'Піксі',h:[0.2213,0.0268,0.0249,1,0.111,0.563,0.8,0,0],svc:0,p:38,dsk:'Krátky strih pixie',dua:'Коротка стрижка піксі'},
- {id:'wolf',g:'c',sk:'Wolf cut',ua:'Вульфкат',h:[0.3936,0.0221,0.0441,0.894,0.129,0.867,1.0,0,0],svc:0,p:38,dsk:'Strih vo vrstvách',dua:'Стрижка шарами'},
- {id:'waves',g:'c',sk:'Kaskáda',ua:'Каскад',h:[0.6369,0.019,0.0213,1,0.121,0.872,1.0,0,0],svc:0,p:38,dsk:'Strih v kaskáde',dua:'Каскадна стрижка'},
- {id:'hollywood',g:'s',sk:'Hollywoodske vlny',ua:'Голлівудські локони',h:[0.4955,0.0338,0.0464,0.778,0.103,0.785,1.0,0,0],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска'},
- {id:'wet',g:'s',sk:'Mokrý efekt',ua:'Ефект мокрого волосся',h:[0.2361,0.0093,0.0077,1,0.023,0.728,1.0,0,0],svc:5,p:25,no:[1,3,4],dsk:'Styling s gélom',dua:'Стайлінг гелем'},
- {id:'messy',g:'s',sk:'Ležérne vlny',ua:'Недбала укладка',h:[0.2408,0.0191,0.0346,1,0.0,0.999,1.0,0,0],svc:5,p:25,dsk:'Fúkaná do voľných vĺn',dua:'Легкі недбалі хвилі'},
- {id:'volume',g:'s',sk:'Objem pri korienkoch',ua:'Прикореневий об’єм',h:[0.3124,0.0149,0.0325,1,0.0,0.868,1.0,0,0],svc:5,p:25,no:[4],dsk:'Fúkaná s objemom',dua:'Укладка з об’ємом'}
+ {id:'bob',g:'c',sk:'Mikádo',ua:'Каре',h:[0.7861,0.0258,0.0237,1,0.239,0.86,1.0,0,0],svc:0,p:42,dsk:'Presné mikádo',dua:'Точне каре',en:'Bob',den:'Precision bob'},
+ {id:'pixie',g:'c',sk:'Pixie',ua:'Піксі',h:[0.2213,0.0268,0.0249,1,0.111,0.563,0.8,0,0],svc:0,p:38,dsk:'Krátky strih pixie',dua:'Коротка стрижка піксі',en:'Pixie',den:'Short pixie cut'},
+ {id:'wolf',g:'c',sk:'Wolf cut',ua:'Вульфкат',h:[0.3936,0.0221,0.0441,0.894,0.129,0.867,1.0,0,0],svc:0,p:38,dsk:'Strih vo vrstvách',dua:'Стрижка шарами',en:'Wolf cut',den:'Layered cut'},
+ {id:'waves',g:'c',sk:'Kaskáda',ua:'Каскад',h:[0.6369,0.019,0.0213,1,0.121,0.872,1.0,0,0],svc:0,p:38,dsk:'Strih v kaskáde',dua:'Каскадна стрижка',en:'Long layers',den:'Long layered cut'},
+ {id:'hollywood',g:'s',sk:'Hollywoodske vlny',ua:'Голлівудські локони',h:[0.4955,0.0338,0.0464,0.778,0.103,0.785,1.0,0,0],svc:4,p:45,dsk:'Spoločenský účes',dua:'Вечірня зачіска',en:'Hollywood waves',den:'Occasion style'},
+ {id:'wet',g:'s',sk:'Mokrý efekt',ua:'Ефект мокрого волосся',h:[0.2361,0.0093,0.0077,1,0.023,0.728,1.0,0,0],svc:5,p:25,no:[1,3,4],dsk:'Styling s gélom',dua:'Стайлінг гелем',en:'Wet look',den:'Gel styling'},
+ {id:'messy',g:'s',sk:'Ležérne vlny',ua:'Недбала укладка',h:[0.2408,0.0191,0.0346,1,0.0,0.999,1.0,0,0],svc:5,p:25,dsk:'Fúkaná do voľných vĺn',dua:'Легкі недбалі хвилі',en:'Loose waves',den:'Blow-dry into loose waves'},
+ {id:'volume',g:'s',sk:'Objem pri korienkoch',ua:'Прикореневий об’єм',h:[0.3124,0.0149,0.0325,1,0.0,0.868,1.0,0,0],svc:5,p:25,no:[4],dsk:'Fúkaná s objemom',dua:'Укладка з об’ємом',en:'Root volume',den:'Volume blow-dry'}
 ];
 var SHADES=[
- {c:'radial-gradient(circle at 35% 30%,#8b7765,#3b2f26)',sk:'Bez farbenia',ua:'Без фарбування',g:null,p:0,svc:null},
- {c:'radial-gradient(circle at 35% 30%,#c9a07a,#5e412c)',sk:'Karamel',ua:'Карамель',g:[.40,.62,.080,63,.35],p:120,svc:2,dsk:'Balayage',dua:'Балаяж'},
- {c:'radial-gradient(circle at 35% 30%,#7d5d4b,#22160f)',sk:'Čokoláda',ua:'Шоколад',g:[.30,.30,.048,47,.35],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон'},
- {c:'radial-gradient(circle at 35% 30%,#b87452,#5a2a17)',sk:'Medená',ua:'Мідний',g:[.42,.42,.094,39,.30],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон'},
- {c:'radial-gradient(circle at 35% 30%,#ddd0bb,#857762)',sk:'Béžový blond',ua:'Бежевий блонд',g:[.66,.66,.056,72,.35],p:110,svc:3,dsk:'Zosvetlenie a tónovanie',dua:'Освітлення й тонування'},
- {c:'radial-gradient(circle at 35% 30%,#4c4540,#0b0908)',sk:'Čierna',ua:'Чорний',g:[.19,.19,.012,48,.20],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон'}
+ {c:'radial-gradient(circle at 35% 30%,#8b7765,#3b2f26)',sk:'Bez farbenia',ua:'Без фарбування',en:'No colour',g:null,p:0,svc:null},
+ {c:'radial-gradient(circle at 35% 30%,#c9a07a,#5e412c)',sk:'Karamel',ua:'Карамель',en:'Caramel',g:[.40,.62,.080,63,.35],p:120,svc:2,dsk:'Balayage',dua:'Балаяж',den:'Balayage'},
+ {c:'radial-gradient(circle at 35% 30%,#7d5d4b,#22160f)',sk:'Čokoláda',ua:'Шоколад',en:'Chocolate',g:[.30,.30,.048,47,.35],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон',den:'Single-tone colour'},
+ {c:'radial-gradient(circle at 35% 30%,#b87452,#5a2a17)',sk:'Medená',ua:'Мідний',en:'Copper',g:[.42,.42,.094,39,.30],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон',den:'Single-tone colour'},
+ {c:'radial-gradient(circle at 35% 30%,#ddd0bb,#857762)',sk:'Béžový blond',ua:'Бежевий блонд',en:'Beige blonde',g:[.66,.66,.056,72,.35],p:110,svc:3,dsk:'Zosvetlenie a tónovanie',dua:'Освітлення й тонування',den:'Lightening and toning'},
+ {c:'radial-gradient(circle at 35% 30%,#4c4540,#0b0908)',sk:'Čierna',ua:'Чорний',en:'Black',g:[.19,.19,.012,48,.20],p:65,svc:1,dsk:'Farbenie v jednom tóne',dua:'Фарбування в один тон',den:'Single-tone colour'}
 ];
 var CATS=[
- {sk:'Strih a účes',ua:'Стрижка й зачіска',items:[
-  ['Dámsky strih','Жіноча стрижка','umytie, masáž hlavy, fúkaná','миття, масаж голови, укладка','60 min','60 хв','38 €'],
-  ['Mikádo','Каре','presný strih s umytím a fúkanou','точна стрижка з миттям і укладкою','60 min','60 хв','42 €'],
-  ['Strih kučeravých vlasov','Стрижка кучерявого волосся','strihá sa nasucho, kučera po kučere','стрижемо насухо, локон за локоном','75 min','75 хв','45 €'],
-  ['Fúkaná','Укладка','na rovno alebo do vĺn','пряма або хвилями','45 min','45 хв','25 €'],
-  ['Spoločenský účes','Вечірня зачіска','svadba, ples, oslava','весілля, бал, свято','60–90 min','60–90 хв','od 45 €','від 45 €']]},
- {sk:'Farbenie',ua:'Фарбування',items:[
-  ['Farbenie odrastov','Фарбування коренів','do 3 cm','до 3 см','90 min','90 хв','od 55 €','від 55 €'],
-  ['Farbenie v jednom tóne','Фарбування в один тон','celé vlasy, vrátane strihu končekov','усе волосся, разом із підрізанням кінчиків','2 h','2 год','od 65 €','від 65 €'],
-  ['Balayage','Балаяж','ručne maľované prechody','мальовані вручну переходи','3–4 h','3–4 год','od 120 €','від 120 €'],
-  ['Zosvetlenie a tónovanie','Освітлення й тонування','blond bez žltého nádychu','блонд без жовтизни','3–4 h','3–4 год','od 110 €','від 110 €'],
-  ['Tónovanie a lesk','Тонування й блиск','osvieži farbu medzi návštevami','освіжає колір між візитами','45 min','45 хв','30 €']]},
- {sk:'Nechty',ua:'Нігті',items:[
-  ['Manikúra','Манікюр','bez laku, s olejom na kožičku','без покриття, з олійкою','45 min','45 хв','20 €'],
-  ['Gél lak','Гель-лак','manikúra a farba podľa výberu','манікюр і колір на вибір','75 min','75 хв','32 €'],
-  ['Matný top alebo chróm','Матовий топ або хром','k gél laku','до гель-лаку','+10 min','+10 хв','od 3 €','від 3 €'],
-  ['Odstránenie gél laku','Зняття гель-лаку','šetrne, bez pílenia nechtu','дбайливо, без спилювання нігтя','20 min','20 хв','8 €'],
-  ['Pedikúra','Педикюр','kúpeľ, úprava, krém','ванночка, обробка, крем','60 min','60 хв','35 €']]},
- {sk:'Starostlivosť',ua:'Догляд',items:[
-  ['Regenerácia vlasov','Відновлення волосся','maska a olej podľa typu vlasov','маска й олія за типом волосся','45 min','45 хв','35 €'],
-  ['Masáž hlavy','Масаж голови','samostatne alebo k strihu','окремо або до стрижки','20 min','20 хв','15 €'],
-  ['Úprava obočia','Корекція брів','tvar a farba','форма й колір','30 min','30 хв','15 €'],
-  ['Darčeková poukážka','Подарунковий сертифікат','na ľubovoľnú sumu','на будь-яку суму','','','od 30 €','від 30 €']]}
+ {sk:'Strih a účes',ua:'Стрижка й зачіска',en:'Cuts and styling',items:[
+  ['Dámsky strih','Жіноча стрижка','umytie, masáž hlavy, fúkaná','миття, масаж голови, укладка','60 min','60 хв','38 €','Women’s haircut','wash, head massage, blow-dry','60 min'],
+  ['Mikádo','Каре','presný strih s umytím a fúkanou','точна стрижка з миттям і укладкою','60 min','60 хв','42 €','Bob','precision cut with wash and blow-dry','60 min'],
+  ['Strih kučeravých vlasov','Стрижка кучерявого волосся','strihá sa nasucho, kučera po kučere','стрижемо насухо, локон за локоном','75 min','75 хв','45 €','Curly haircut','cut dry, curl by curl','75 min'],
+  ['Fúkaná','Укладка','na rovno alebo do vĺn','пряма або хвилями','45 min','45 хв','25 €','Blow-dry','straight or into waves','45 min'],
+  ['Spoločenský účes','Вечірня зачіска','svadba, ples, oslava','весілля, бал, свято','60–90 min','60–90 хв','od 45 €','від 45 €','Occasion style','wedding, ball, celebration','60–90 min']]},
+ {sk:'Farbenie',ua:'Фарбування',en:'Colour',items:[
+  ['Farbenie odrastov','Фарбування коренів','do 3 cm','до 3 см','90 min','90 хв','od 55 €','від 55 €','Root colour','up to 3 cm','90 min'],
+  ['Farbenie v jednom tóne','Фарбування в один тон','celé vlasy, vrátane strihu končekov','усе волосся, разом із підрізанням кінчиків','2 h','2 год','od 65 €','від 65 €','Single-tone colour','all hair, including a trim of the ends','2 h'],
+  ['Balayage','Балаяж','ručne maľované prechody','мальовані вручну переходи','3–4 h','3–4 год','od 120 €','від 120 €','Balayage','hand-painted blends','3–4 h'],
+  ['Zosvetlenie a tónovanie','Освітлення й тонування','blond bez žltého nádychu','блонд без жовтизни','3–4 h','3–4 год','od 110 €','від 110 €','Lightening and toning','blonde without a yellow tint','3–4 h'],
+  ['Tónovanie a lesk','Тонування й блиск','osvieži farbu medzi návštevami','освіжає колір між візитами','45 min','45 хв','30 €','Toning and gloss','refreshes the colour between visits','45 min']]},
+ {sk:'Nechty',ua:'Нігті',en:'Nails',items:[
+  ['Manikúra','Манікюр','bez laku, s olejom na kožičku','без покриття, з олійкою','45 min','45 хв','20 €','Manicure','no polish, with cuticle oil','45 min'],
+  ['Gél lak','Гель-лак','manikúra a farba podľa výberu','манікюр і колір на вибір','75 min','75 хв','32 €','Gel polish','manicure and a colour of your choice','75 min'],
+  ['Matný top alebo chróm','Матовий топ або хром','k gél laku','до гель-лаку','+10 min','+10 хв','od 3 €','від 3 €','Matte top or chrome','added to gel polish','+10 min'],
+  ['Odstránenie gél laku','Зняття гель-лаку','šetrne, bez pílenia nechtu','дбайливо, без спилювання нігтя','20 min','20 хв','8 €','Gel polish removal','gently, without filing the nail','20 min'],
+  ['Pedikúra','Педикюр','kúpeľ, úprava, krém','ванночка, обробка, крем','60 min','60 хв','35 €','Pedicure','foot bath, treatment, cream','60 min']]},
+ {sk:'Starostlivosť',ua:'Догляд',en:'Care',items:[
+  ['Regenerácia vlasov','Відновлення волосся','maska a olej podľa typu vlasov','маска й олія за типом волосся','45 min','45 хв','35 €','Hair repair','mask and oil for your hair type','45 min'],
+  ['Masáž hlavy','Масаж голови','samostatne alebo k strihu','окремо або до стрижки','20 min','20 хв','15 €','Head massage','on its own or with a cut','20 min'],
+  ['Úprava obočia','Корекція брів','tvar a farba','форма й колір','30 min','30 хв','15 €','Brow shaping','shape and tint','30 min'],
+  ['Darčeková poukážka','Подарунковий сертифікат','na ľubovoľnú sumu','на будь-яку суму','','','od 30 €','від 30 €','Gift voucher','for any amount','']]}
 ];
 var BOOK=[
- {sk:'Strih',ua:'Стрижка',min:60},{sk:'Farbenie',ua:'Фарбування',min:120},{sk:'Balayage',ua:'Балаяж',min:210},
- {sk:'Zosvetlenie',ua:'Освітлення',min:210},{sk:'Spoločenský účes',ua:'Вечірня зачіска',min:90},{sk:'Fúkaná',ua:'Укладка',min:45},
- {sk:'Manikúra',ua:'Манікюр',min:60},{sk:'Pedikúra',ua:'Педикюр',min:60}
+ {sk:'Strih',ua:'Стрижка',en:'Haircut',min:60},{sk:'Farbenie',ua:'Фарбування',en:'Colour',min:120},{sk:'Balayage',ua:'Балаяж',en:'Balayage',min:210},
+ {sk:'Zosvetlenie',ua:'Освітлення',en:'Lightening',min:210},{sk:'Spoločenský účes',ua:'Вечірня зачіска',en:'Occasion style',min:90},{sk:'Fúkaná',ua:'Укладка',en:'Blow-dry',min:45},
+ {sk:'Manikúra',ua:'Манікюр',en:'Manicure',min:60},{sk:'Pedikúra',ua:'Педикюр',en:'Pedicure',min:60}
 ];
 
 /* ---------- language ---------- */
 var hooks=[];
-function setLang(l){b.classList.remove('sk','ua');b.classList.add(l);d.lang=l==='ua'?'uk':'sk';document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('lang',l)}catch(e){}hooks.forEach(function(f){f()})}
+function setLang(l){b.classList.remove('sk','ua','en');b.classList.add(l);d.lang=l==='ua'?'uk':l;document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('lang',l)}catch(e){}hooks.forEach(function(f){f()})}
 document.querySelectorAll('[data-set]').forEach(function(x){x.addEventListener('click',function(){setLang(x.dataset.set);measure()})});
 
 /* ---------- split hero headlines into words and letters (once) ---------- */
@@ -839,7 +840,8 @@ RMQ.addEventListener('change',function(e){if(e.matches)pinToFinalStates();else a
 
 /* ---------- try-on: haircuts and styles (WebGL) ---------- */
 var stEl=$('styles'),sw=$('sw'),frame=$('frame'),cv=$('gl'),mode='c',sI=0,cI=0,last={c:0,s:4},touched=false;
-function eur(n){return n+' €'}
+function eur(n){return L()==='en'?'€'+n:n+' €'}
+function eurTxt(t){return t.replace(/^od /,'from ').replace(/^(from )?([\d]+) €$/,'$1€$2')}
 function idx(){var a=[];STYLES.forEach(function(s,i){if(s.g===mode)a.push(i)});return a}
 function build(){stEl.innerHTML='';sw.innerHTML='';
   idx().forEach(function(i){var li=document.createElement('li'),x=document.createElement('button');x.type='button';x.dataset.i=i;x.appendChild(document.createElement('span'));x.appendChild(document.createElement('small'));x.addEventListener('click',function(){touched=true;pickItem(i)});li.appendChild(x);stEl.appendChild(li)});
@@ -849,15 +851,15 @@ function off(i){return (STYLES[sI].no||[]).indexOf(i)>=0}
 function fixShade(){if(off(cI))cI=0}
 function total(){return STYLES[sI].p+SHADES[cI].p}
 function lookName(){return T(STYLES[sI])+(SHADES[cI].g?' · '+T(SHADES[cI]):'')}
-function card(){var ua=L()==='ua';
+function card(){var ua=L()==='ua',en=L()==='en';
   [].forEach.call(stEl.querySelectorAll('button'),function(x){var i=+x.dataset.i,it=STYLES[i];x.firstChild.textContent=T(it);x.lastChild.textContent=eur(it.p);x.setAttribute('aria-pressed',String(i===sI))});
   [].forEach.call(sw.children,function(x,i){x.hidden=off(i);x.setAttribute('aria-label',T(SHADES[i]));x.setAttribute('aria-pressed',String(i===cI))});
-  stEl.setAttribute('aria-label',mode==='c'?(ua?'Стрижка':'Strih'):(ua?'Укладка':'Účes'));sw.setAttribute('aria-label',ua?'Колір':'Farba');
-  $('swk').textContent=ua?'Колір':'Farba';
-  $('tryhint').textContent=ua?'Колір на фото приблизний. Точний відтінок оберемо разом у салоні.':'Farba na fotke je približná. Presný odtieň vyberieme spolu v salóne.';
+  stEl.setAttribute('aria-label',mode==='c'?W('Strih','Стрижка','Cut'):W('Účes','Укладка','Style'));sw.setAttribute('aria-label',W('Farba','Колір','Colour'));
+  $('swk').textContent=W('Farba','Колір','Colour');
+  $('tryhint').textContent=W('Farba na fotke je približná. Presný odtieň vyberieme spolu v salóne.','Колір на фото приблизний. Точний відтінок оберемо разом у салоні.','The colour on the photo is approximate. We’ll choose the exact shade together in the salon.');
   $('cnm').textContent=lookName();
-  var s=STYLES[sI],c=SHADES[cI];$('cl1').textContent=ua?s.dua:s.dsk;$('cv1').textContent=eur(s.p);
-  $('cl2').textContent=c.g?(ua?c.dua:c.dsk):(ua?'Без фарбування':'Bez farbenia');$('cv2').textContent=c.g?eur(c.p):'·';
+  var s=STYLES[sI],c=SHADES[cI];$('cl1').textContent=W(s.dsk,s.dua,s.den);$('cv1').textContent=eur(s.p);
+  $('cl2').textContent=c.g?W(c.dsk,c.dua,c.den):W('Bez farbenia','Без фарбування','No colour');$('cv2').textContent=c.g?eur(c.p):'·';
   $('ctot').textContent=eur(total());
   [].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.m===mode))})}
 hooks.push(card);
@@ -930,7 +932,7 @@ function side(S,u,p){var t=tex[S.tex],P=p.toUpperCase();
 function draw(){if(!gl||!A)return;var ta=tex[A.tex],tb=tex[B.tex];if(!ta||ta.n<ta.need||!tb||tb.n<tb.need)return;side(A,0,'a');side(B,3,'b');gl.uniform1f(U.uP,RMQ.matches?1:(1-Math.pow(1-prog,3)));gl.uniform1f(U.uX,A.tex!==B.tex?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 $('take').addEventListener('click',function(){var s=STYLES[sI],c=SHADES[cI];selSvc(c.svc!=null?c.svc:s.svc);var snap='img/st-'+cur().tex+'-s.webp';if(gl&&prog>=1){try{draw();snap=cv.toDataURL('image/jpeg',.8)}catch(e){}}
   $('pimg').src=snap;var p=$('picked');p.dataset.on=1;p.dataset.txt=JSON.stringify({s:sI,c:cI});pickedTxt();p.classList.add('on')});
-function pickedTxt(){var p=$('picked');if(!p.dataset.on)return;var o=JSON.parse(p.dataset.txt),ua=L()==='ua',from=ua?'від ':'od ',t;
+function pickedTxt(){var p=$('picked');if(!p.dataset.on)return;var o=JSON.parse(p.dataset.txt),ua=L()==='ua',from=W('od ','від ','from '),t;
   var s=STYLES[o.s],c=SHADES[o.c];t=T(s)+(c.g?' · '+T(c):'')+' · '+from+eur(s.p+c.p);
   $('ptxt').textContent=t}
 hooks.push(pickedTxt);
@@ -940,8 +942,8 @@ if(IO){var gio=new IntersectionObserver(function(e){if(e[0].isIntersecting){gio.
 var cats=$('cats'),list=$('list'),cat=0;
 CATS.forEach(function(c,i){var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.id='tab-'+i;t.setAttribute('aria-controls','list');t.addEventListener('click',function(){showCat(i,true)});cats.appendChild(t)});
 cats.addEventListener('keydown',function(e){var k=e.key;if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].indexOf(k)<0)return;e.preventDefault();var n=(cat+((k==='ArrowDown'||k==='ArrowRight')?1:CATS.length-1))%CATS.length;showCat(n,true);cats.children[n].focus()});
-function rows(){var ua=L()==='ua';list.innerHTML='';CATS[cat].items.forEach(function(r,i){var li=document.createElement('li');
-  [['n',ua?r[1]:r[0]],['t',ua?r[5]:r[4]],['p',ua&&r[7]?r[7]:r[6]],['d',ua?r[3]:r[2]]].forEach(function(q){var s=document.createElement('span');s.className=q[0];s.textContent=q[1];li.appendChild(s)});
+function rows(){var l=L(),ua=l==='ua',en=l==='en';list.innerHTML='';CATS[cat].items.forEach(function(r,i){var li=document.createElement('li');
+  var o=r.length-3;[['n',en?r[o]:ua?r[1]:r[0]],['t',en?r[o+2]:ua?r[5]:r[4]],['p',en?eurTxt(r[6]):ua&&r[7]?r[7]:r[6]],['d',en?r[o+1]:ua?r[3]:r[2]]].forEach(function(q){var s=document.createElement('span');s.className=q[0];s.textContent=q[1];li.appendChild(s)});
   li.style.animationDelay=(i*45)+'ms';list.appendChild(li)})}
 function showCat(i,anim){cat=i;[].forEach.call(cats.children,function(t,j){t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});list.setAttribute('aria-labelledby','tab-'+i);
   list.classList.remove('swap');if(anim&&!RMQ.matches){void list.offsetWidth;list.classList.add('swap')}rows()}
@@ -949,34 +951,34 @@ hooks.push(function(){[].forEach.call(cats.children,function(t,i){t.textContent=
 
 /* ---------- booking ---------- */
 var cS=$('c-svc'),cD=$('c-day'),cT=$('c-time'),st={s:null,d:null,t:null};
-var DN={sk:['Ne','Po','Ut','St','Št','Pi','So'],ua:['Нд','Пн','Вт','Ср','Чт','Пт','Сб']};
+var DN={sk:['Ne','Po','Ut','St','Št','Pi','So'],ua:['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 function pill(txt,sub,on,dis){var x=document.createElement('button');x.type='button';x.className='pill';x.setAttribute('aria-pressed',String(!!on));if(dis)x.disabled=true;x.textContent=txt;if(sub){var s=document.createElement('small');s.textContent=sub;x.insertBefore(s,x.firstChild)}return x}
 function days(){var a=[],t=new Date();t.setHours(12,0,0,0);for(var i=0;a.length<8;i++){var x=new Date(t);x.setDate(t.getDate()+i);a.push(x)}return a}
 function rnd(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
 function times(dt){var end=dt.getDay()===6?15:20,len=BOOK[st.s==null?0:st.s].min,out=[];for(var m=540;m+len<=end*60;m+=60){var lbl=(m/60)+':00';out.push([lbl,rnd(dt.toDateString()+lbl)<.38])}return out}
 function renderBook(){var l=L();cS.innerHTML='';BOOK.forEach(function(s,i){var x=pill(s[l],null,st.s===i);x.addEventListener('click',function(){st.s=i;st.t=null;renderBook()});cS.appendChild(x)});
   cD.innerHTML='';days().forEach(function(dt,i){var x=pill(dt.getDate()+'.'+(dt.getMonth()+1)+'.',DN[l][dt.getDay()],st.d===i,dt.getDay()===0);x.addEventListener('click',function(){st.d=i;st.t=null;renderBook()});cD.appendChild(x)});
-  cT.innerHTML='';if(st.d==null){var p=document.createElement('p');p.style.cssText='color:var(--text2);font-size:15px';p.textContent=l==='ua'?'Спершу оберіть день.':'Najprv vyberte deň.';cT.appendChild(p)}else times(days()[st.d]).forEach(function(tt){var x=pill(tt[0],null,st.t===tt[0],tt[1]);x.addEventListener('click',function(){st.t=tt[0];renderBook()});cT.appendChild(x)});
-  var s=$('sum');s.textContent='';if(st.s==null&&st.d==null){s.textContent=l==='ua'?'Нічого не обрано.':'Zatiaľ nič nevybraté.'}else{var parts=[];if(st.s!=null)parts.push(BOOK[st.s][l]);if(st.d!=null){var dt=days()[st.d];parts.push(DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.')}if(st.t)parts.push(st.t);var bb=document.createElement('b');bb.textContent=parts.join(' · ');s.appendChild(bb)}}
+  cT.innerHTML='';if(st.d==null){var p=document.createElement('p');p.style.cssText='color:var(--text2);font-size:15px';p.textContent=W('Najprv vyberte deň.','Спершу оберіть день.','Pick a day first.');cT.appendChild(p)}else times(days()[st.d]).forEach(function(tt){var x=pill(tt[0],null,st.t===tt[0],tt[1]);x.addEventListener('click',function(){st.t=tt[0];renderBook()});cT.appendChild(x)});
+  var s=$('sum');s.textContent='';if(st.s==null&&st.d==null){s.textContent=W('Zatiaľ nič nevybraté.','Нічого не обрано.','Nothing selected yet.')}else{var parts=[];if(st.s!=null)parts.push(BOOK[st.s][l]);if(st.d!=null){var dt=days()[st.d];parts.push(DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.')}if(st.t)parts.push(st.t);var bb=document.createElement('b');bb.textContent=parts.join(' · ');s.appendChild(bb)}}
 function selSvc(i){st.s=i;st.t=null;renderBook()}
 hooks.push(renderBook);
 function err(id,msg){var f=$(id);f.classList.toggle('bad',!!msg);f.querySelector('.err').textContent=msg||''}
 $('form').addEventListener('submit',function(e){e.preventDefault();var l=L(),ua=l==='ua',ok=true;
   var nm=$('i-name').value.trim(),tel=$('i-tel').value.replace(/[\s\-()]/g,'');
-  err('f-name',nm.length<2?(ua?'Напишіть, як до вас звертатися.':'Napíšte, ako vás máme osloviť.'):'');if(nm.length<2)ok=false;
-  var tOk=/^\+?\d{9,13}$/.test(tel);err('f-tel',tOk?'':(ua?'Номер має містити 9–13 цифр.':'Číslo má mať 9 až 13 číslic.'));if(!tOk)ok=false;
-  var miss=[];if(st.s==null)miss.push(ua?'послугу':'službu');if(st.d==null)miss.push(ua?'день':'deň');if(!st.t)miss.push(ua?'час':'čas');
-  if(miss.length){$('sum').textContent=(ua?'Ще оберіть: ':'Ešte vyberte: ')+miss.join(', ')+'.';ok=false;(st.s==null?cS:(st.d==null?cD:cT)).closest('.step').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'center'})}
+  err('f-name',nm.length<2?W('Napíšte, ako vás máme osloviť.','Напишіть, як до вас звертатися.','Tell us what to call you.'):'');if(nm.length<2)ok=false;
+  var tOk=/^\+?\d{9,13}$/.test(tel);err('f-tel',tOk?'':W('Číslo má mať 9 až 13 číslic.','Номер має містити 9–13 цифр.','The number should have 9 to 13 digits.'));if(!tOk)ok=false;
+  var miss=[];if(st.s==null)miss.push(W('službu','послугу','a service'));if(st.d==null)miss.push(W('deň','день','a day'));if(!st.t)miss.push(W('čas','час','a time'));
+  if(miss.length){$('sum').textContent=W('Ešte vyberte: ','Ще оберіть: ','Please also pick ')+miss.join(', ')+'.';ok=false;(st.s==null?cS:(st.d==null?cD:cT)).closest('.step').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'center'})}
   if(!ok)return;var dt=days()[st.d];
-  $('d-h').textContent=(ua?'Дякуємо, ':'Ďakujeme, ')+nm+'.';
-  $('d-p').textContent=BOOK[st.s][l]+', '+DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'. '+(ua?'о ':'o ')+st.t+'. '+(ua?'Це приклад сайту, запис нікуди не надіслано.':'Toto je ukážkový web, rezervácia sa nikam neodoslala.');
+  $('d-h').textContent=W('Ďakujeme, ','Дякуємо, ','Thank you, ')+nm+'.';
+  $('d-p').textContent=BOOK[st.s][l]+', '+DN[l][dt.getDay()]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'. '+W('o ','о ','at ')+st.t+'. '+W('Toto je ukážkový web, rezervácia sa nikam neodoslala.','Це приклад сайту, запис нікуди не надіслано.','This is a sample website; the booking wasn’t sent anywhere.');
   $('bookbox').classList.add('booked');$('done').focus({preventScroll:true});bookEl.scrollIntoView({block:'start',behavior:RMQ.matches?'auto':'smooth'})});
 ['i-name','i-tel'].forEach(function(id){$(id).addEventListener('input',function(){err(id==='i-name'?'f-name':'f-tel','')})});
 
 /* ---------- open now (Bratislava time) ---------- */
 function openNow(){var ua=L()==='ua',txt='',open=false;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
   var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m=(+o.hour%24)*60+(+o.minute),close=wd>=1&&wd<=5?1200:wd===6?900:0;open=close>0&&m>=540&&m<close;
-  txt=open?(ua?'Зараз відчинено, до '+close/60+':00':'Teraz otvorené, do '+close/60+':00'):(ua?'Зараз зачинено':'Teraz zatvorené')}catch(e){}
+  txt=open?W('Teraz otvorené, do ','Зараз відчинено, до ','Open now, until ')+close/60+':00':W('Teraz zatvorené','Зараз зачинено','Closed now')}catch(e){}
   document.querySelectorAll('[data-now]').forEach(function(x){x.textContent=txt});document.querySelectorAll('[data-open]').forEach(function(x){x.classList.toggle('open',open)})}
 hooks.push(openNow);
 

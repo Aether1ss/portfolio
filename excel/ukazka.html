@@ -93,8 +93,8 @@
   .go .col i{height:var(--h)}.go .bt i{width:var(--w)}
   .go .col:nth-child(2) i{transition-delay:.1s}.go .col:nth-child(3) i{transition-delay:.2s}
   [data-lang]{display:none}
-  body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
-  body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
+  body.sk [data-lang=sk],body.ua [data-lang=ua],body.en [data-lang=en]{display:revert}
+  body.sk [data-lang=ua],body.sk [data-lang=en],body.ua [data-lang=sk],body.ua [data-lang=en],body.en [data-lang=sk],body.en [data-lang=ua]{display:none!important}
   .mode{display:none}.mode.on{display:block}
   button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
   @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.br{grid-template-columns:96px minmax(30px,1fr) auto;font-size:.76rem}}
@@ -106,19 +106,21 @@
 <body class="sk">
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../index.html">← <span data-lang="sk">Späť na portfólio</span><span data-lang="ua">Назад до портфоліо</span></a>
-    <div class="lang"><button id="bsk" class="on" onclick="setLang('sk')">SK</button><button id="bua" onclick="setLang('ua')">UA</button></div>
+    <a class="back" href="../index.html">← <span data-lang="sk">Späť na portfólio</span><span data-lang="ua">Назад до портфоліо</span><span data-lang="en">Back to portfolio</span></a>
+    <div class="lang"><button id="bsk" class="on" onclick="setLang('sk')">SK</button><button id="bua" onclick="setLang('ua')">UA</button><button id="ben" onclick="setLang('en')">EN</button></div>
   </div>
 
   <h1 data-lang="sk">Excel: evidencia salónu — pred a po</h1>
   <h1 data-lang="ua">Excel: облік салону — до і після</h1>
+  <h1 data-lang="en">Excel: salon records — before and after</h1>
   <p class="sub" data-lang="sk">Takto vyzerá ten istý súbor pred úpravou a po nej. Prepnite a porovnajte. Údaje sú fiktívne.</p>
   <p class="sub" data-lang="ua">Так виглядає той самий файл до і після переробки. Перемкніть і порівняйте. Дані вигадані.</p>
+  <p class="sub" data-lang="en">This is the same file before and after the rebuild. Switch and compare. The data is made up.</p>
 
   <div class="switch" id="sw">
     <span class="pill"></span>
-    <button id="bpred" class="on" onclick="mode('pred')"><span data-lang="sk">PRED</span><span data-lang="ua">ДО</span></button>
-    <button id="bpo" onclick="mode('po')"><span data-lang="sk">PO</span><span data-lang="ua">ПІСЛЯ</span></button>
+    <button id="bpred" class="on" onclick="mode('pred')"><span data-lang="sk">PRED</span><span data-lang="ua">ДО</span><span data-lang="en">BEFORE</span></button>
+    <button id="bpo" onclick="mode('po')"><span data-lang="sk">PO</span><span data-lang="ua">ПІСЛЯ</span><span data-lang="en">AFTER</span></button>
   </div>
 
   <!-- ================= PRED ================= -->
@@ -131,10 +133,11 @@
         <div class="tabs"><button class="on">Hárok1</button></div>
       </div>
       <aside class="side bad">
-        <h3 data-lang="sk">Čo je zle</h3><h3 data-lang="ua">Що не так</h3>
+        <h3 data-lang="sk">Čo je zle</h3><h3 data-lang="ua">Що не так</h3><h3 data-lang="en">What’s wrong</h3>
         <ul data-lang="sk"><li>dátumy v 4 rôznych formátoch</li><li>ceny ako text („8,-“, „25 eur“) — Excel ich nesčíta</li><li>ten istý klient zapísaný rôzne</li><li>služby raz veľkým, raz malým písmenom</li><li>prázdne a zdvojené riadky</li><li>„SPOLU? ???“ — žiadny súčet tržieb</li></ul>
         <ul data-lang="ua"><li>дати у 4 різних форматах</li><li>ціни текстом («320,-», «1000 грн») — Excel їх не підсумує</li><li>той самий клієнт записаний по-різному</li><li>послуги то з великої, то з малої літери</li><li>порожні й задвоєні рядки</li><li>«РАЗОМ? ???» — немає підсумку виручки</li></ul>
-        <p class="hint" data-lang="sk">77 riadkov</p><p class="hint" data-lang="ua">77 рядків</p>
+        <ul data-lang="en"><li>dates in 4 different formats</li><li>prices typed as text (“8,-”, “25 eur”), so Excel can’t add them up</li><li>the same client written in different ways</li><li>services sometimes capitalised, sometimes not</li><li>empty and duplicate rows</li><li>“TOTAL? ???”, no revenue total</li></ul>
+        <p class="hint" data-lang="sk">77 riadkov</p><p class="hint" data-lang="ua">77 рядків</p><p class="hint" data-lang="en">77 rows</p>
       </aside>
     </div>
   </div>
@@ -168,10 +171,11 @@
         </div>
       </div>
       <aside class="side good">
-        <h3 data-lang="sk">Čo je lepšie</h3><h3 data-lang="ua">Що стало краще</h3>
+        <h3 data-lang="sk">Čo je lepšie</h3><h3 data-lang="ua">Що стало краще</h3><h3 data-lang="en">What’s better</h3>
         <ul data-lang="sk"><li>4 hárky: prehľad, služby, klienti, rezervácie</li><li>jednotný formát dátumu</li><li>služba, majsterka a stav sa vyberajú zo zoznamu</li><li>cena a meno klienta sa doplnia samy</li><li>karta klienta: počet návštev a útrata</li><li>tržby + grafy sa prepočítajú samy</li></ul>
         <ul data-lang="ua"><li>4 аркуші: огляд, послуги, клієнти, записи</li><li>єдиний формат дат</li><li>послуга, майстриня і статус — вибір зі списку</li><li>ціна та ім’я клієнта підставляються самі</li><li>картка клієнта: кількість візитів і витрати</li><li>виручка й графіки перераховуються самі</li></ul>
-        <p class="hint" data-lang="sk">234 rezervácií · kliknite na hárky dole</p><p class="hint" data-lang="ua">234 записів · клацніть на аркуші внизу</p>
+        <ul data-lang="en"><li>4 sheets: overview, services, clients, bookings</li><li>one date format</li><li>service, stylist and status are picked from a list</li><li>price and client name fill in by themselves</li><li>client card: number of visits and total spend</li><li>revenue and charts recalculate by themselves</li></ul>
+        <p class="hint" data-lang="sk">234 rezervácií · kliknite na hárky dole</p><p class="hint" data-lang="ua">234 записів · клацніть на аркуші внизу</p><p class="hint" data-lang="en">234 bookings · click the sheet tabs below</p>
       </aside>
     </div>
   </div>
@@ -200,6 +204,26 @@ var UA={
  'Tržby podľa služieb':'Виручка за послугами',
  'Prehľad':'Огляд','Služby':'Послуги','Klienti':'Клієнти','Rezervácie':'Записи','Hárok1':'Аркуш1'
 };
+var EN={
+ 'datum':'date','kto':'who','co':'what','cena':'price','pozn.':'note','SPOLU?':'TOTAL?',
+ 'Dámsky strih':'Women’s haircut','Pánsky strih':'Men’s haircut','Farbenie':'Colouring','Melír':'Highlights',
+ 'Fúkaná':'Blow-dry','Manikúra':'Manicure','Gélové nechty':'Gel nails','Úprava obočia':'Brow shaping',
+ 'dámsky strih':'women’s haircut','pánsky strih':'men’s haircut','farbenie':'colouring','melír':'highlights',
+ 'fúkaná':'blow-dry','manikúra':'manicure','gélové nechty':'gel nails','úprava obočia':'brow shaping',
+ 'Dámsky':'Women’s','Pánsky':'Men’s','Gélové':'Gel','Úprava':'Brows',
+ 'zrusila':'cancelled','volat!!':'call!!','zaplatila kartou':'paid by card','dlzi 10e':'owes 10e',
+ 'Služba':'Service','Cena (€)':'Price (€)','Trvanie (min)':'Duration (min)',
+ 'Meno a priezvisko':'Full name','Telefón':'Phone','Počet návštev':'Visits',
+ 'Útrata spolu (€)':'Total spend (€)','Posledná návšteva':'Last visit',
+ 'Dátum':'Date','Čas':'Time','ID klienta':'Client ID','Majsterka':'Stylist','Stav':'Status',
+ 'Meno klienta':'Client name','Mesiac':'Month',
+ 'Hotovo':'Done','Zrušené':'Cancelled','Neprišiel':'No-show',
+ 'Salón AMBRA — prehľad tržieb':'AMBRA Salon — revenue overview','Tržba spolu':'Total revenue',
+ 'Priemer na návštevu':'Average per visit','Zrušené / neprišli':'Cancelled / no-shows',
+ 'Tržby podľa mesiacov':'Revenue by month','Tržby podľa majsteriek':'Revenue by stylist',
+ 'Tržby podľa služieb':'Revenue by service',
+ 'Prehľad':'Overview','Služby':'Services','Klienti':'Clients','Rezervácie':'Bookings','Hárok1':'Sheet1'
+};
 /* UA: ціни в гривнях (приклад, курс умовний: 1 € = 40 грн) */
 var K=40;
 function fmt(x){var p=x.toFixed(2).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+p[1]}
@@ -216,7 +240,7 @@ var FNL={};for(var k in FN)FNL[k.toLowerCase()]=FN[k].toLowerCase();
 function nameUA(t){var p=t.split(' '),o=[];for(var i=0;i<p.length;i++){var w=FN[p[i]]||FNL[p[i]];if(!w)return;o.push(w)}return o.join(' ')}
 var OPS=['67','50','93','97','63','66','68','73'];
 function phoneUA(t){var m=/^09(\d)(\d) (\d{3}) (\d{3})$/.exec(t);if(!m)return;var r=m[3]+m[4]+m[2];return '0'+OPS[(+m[1]+ +m[2])%8]+' '+r.slice(0,3)+' '+r.slice(3,5)+' '+r.slice(5)}
-var TITLE={sk:document.title,ua:'Excel: облік салону — до і після (приклад)'};
+var TITLE={sk:document.title,ua:'Excel: облік салону — до і після (приклад)',en:'Excel: salon records — before and after (sample)'};
 function trText(l){
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while(n=w.nextNode()){
@@ -224,18 +248,20 @@ function trText(l){
     if(n._sk===undefined){var v=n.nodeValue,t=v.trim(),u=UA[t];
       if(!u)u=money(t,n);
       if(!u)u=nameUA(t)||phoneUA(t);
-      if(!u)continue;n._sk=v;n._ua=v.replace(t,u)}
-    n.nodeValue=l==='ua'?n._ua:n._sk}
+      var e=EN[t];
+      if(!u&&!e)continue;n._sk=v;n._ua=u?v.replace(t,u):v;n._en=e?v.replace(t,e):v}
+    n.nodeValue=l==='ua'?n._ua:l==='en'?n._en:n._sk}
 }
-function fx(f){if(document.body.className!=='ua')return f;
+function fx(f){if(document.body.className==='en')return f.replace(/Rezervácie!/g,'Bookings!').replace(/Služby!/g,'Services!').replace(/"Hotovo"/g,'"Done"');
+  if(document.body.className!=='ua')return f;
   if(/^\d+$/.test(f))return String(f*K);
   return f.replace(/Rezervácie!/g,'Записи!').replace(/Služby!/g,'Послуги!').replace(/"Hotovo"/g,'"Виконано"')}
-function setLang(l){document.body.className=l;bsk.className=l==='sk'?'on':'';bua.className=l==='ua'?'on':'';
-  document.documentElement.lang=l==='ua'?'uk':'sk';document.title=TITLE[l];trText(l);
+function setLang(l){document.body.className=l;bsk.className=l==='sk'?'on':'';bua.className=l==='ua'?'on':'';ben.className=l==='en'?'on':'';
+  document.documentElement.lang=l==='ua'?'uk':l;document.title=TITLE[l];trText(l);
   var a=document.querySelector('#tabs button.on');if(a)fxv.textContent=fx(a.dataset.f);
   try{localStorage.setItem('lang',l)}catch(e){}}
 var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-if(saved==='ua'||/ua/.test(location.hash))setLang('ua');
+if(/ua/.test(location.hash))setLang('ua');else if(/en/.test(location.hash))setLang('en');else if(saved==='ua'||saved==='en')setLang(saved);
 
 function mode(m){
   pred.classList.toggle('on',m==='pred');po.classList.toggle('on',m==='po');
@@ -243,7 +269,7 @@ function mode(m){
   sw.className='switch '+m;
   if(m==='po'){var d=document.querySelector('#s-preh .dash');d.classList.remove('go');void d.offsetWidth;setTimeout(function(){d.classList.add('go')},60)}
   cascade(document.getElementById(m));
-  history.replaceState(null,'','#'+m+(document.body.className==='ua'?'-ua':''));
+  history.replaceState(null,'','#'+m+(document.body.className!=='sk'?'-'+document.body.className:''));
 }
 function cascade(root){var rows=root.querySelectorAll('table.xl tr:not(:first-child)');
   for(var i=0;i<rows.length;i++){rows[i].classList.remove('rowin');if(i<30){void rows[i].offsetWidth;rows[i].style.setProperty('--i',i);rows[i].classList.add('rowin')}}}

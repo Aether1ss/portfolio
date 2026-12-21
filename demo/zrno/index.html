@@ -14,8 +14,8 @@
 <script data-goatcounter="https://aetheris.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="sk">
-<script>(function(){var l=null;try{l=localStorage.getItem('zrno-lang')||localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}try{if(window.__noLoader||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}})()</script>
-<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">До змісту</span></a>
+<script>(function(){var l=null;try{l=localStorage.getItem('zrno-lang')||localStorage.getItem('lang')}catch(e){}if(location.hash==='#ua')l='ua';if(location.hash==='#en')l='en';if(l==='ua'){document.body.className='ua';document.documentElement.lang='uk'}if(l==='en'){document.body.className='en';document.documentElement.lang='en'}try{if(window.__noLoader||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}})()</script>
+<a class="skip" href="#main"><span data-lang="sk">Preskočiť na obsah</span><span data-lang="ua">До змісту</span><span data-lang="en">Skip to content</span></a>
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="lc">
@@ -29,19 +29,19 @@
     </svg>
     <div class="lword">ZRNO</div>
   </div>
-  <div class="lrow"><span><span data-lang="sk">varíme kávu</span><span data-lang="ua">варимо каву</span><i>_</i></span><b><span id="pct">0</span>%</b></div>
+  <div class="lrow"><span><span data-lang="sk">varíme kávu</span><span data-lang="ua">варимо каву</span><span data-lang="en">brewing coffee</span><i>_</i></span><b><span id="pct">0</span>%</b></div>
 </div>
 
-<div class="demo"><a href="../../#prace"><span data-lang="sk">Do portfólia</span><span data-lang="ua">До портфоліо</span> →</a></div>
+<div class="demo"><a href="../../#prace"><span data-lang="sk">Do portfólia</span><span data-lang="ua">До портфоліо</span><span data-lang="en">Back to portfolio</span> →</a></div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top">ZRNO</a>
   <nav class="links" aria-label="Menu">
-    <a href="#napoje"><span data-lang="sk">Nápoje</span><span data-lang="ua">Напої</span></a>
-    <a href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span></a>
-    <a href="#kde"><span data-lang="sk">Kde sme</span><span data-lang="ua">Де ми</span></a>
+    <a href="#napoje"><span data-lang="sk">Nápoje</span><span data-lang="ua">Напої</span><span data-lang="en">Drinks</span></a>
+    <a href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span><span data-lang="en">Menu</span></a>
+    <a href="#kde"><span data-lang="sk">Kde sme</span><span data-lang="ua">Де ми</span><span data-lang="en">Find us</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Jazyk / Мова"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button></div>
+  <div class="lang" role="group" aria-label="Jazyk / Мова / Language"><button type="button" data-set="sk" aria-pressed="true">SK</button><button type="button" data-set="ua" aria-pressed="false">UA</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
 </header>
 
 <main id="main">
@@ -53,12 +53,12 @@
     <img class="still" id="terrace-img" src="img/terrace.jpg" alt="" width="782" height="1280">
   </div>
   <div class="tl">
-    <h1><span class="ln"><span data-lang="sk">Káva pri mori</span><span data-lang="ua">Кава біля моря</span></span><span class="ln"><span data-lang="sk">do neskorého večera</span><span data-lang="ua">до пізнього вечора</span></span></h1>
-    <p class="tsub"><span data-lang="sk">Terasa nad morom, lampióny a sviečky na stoloch. Denne 8:00–23:00.</span><span data-lang="ua">Тераса над морем, ліхтарі та свічки на столах. Щодня 8:00–23:00.</span></p>
-    <div class="tcta"><a class="btn main" href="#napoje"><span data-lang="sk">Vybrať si nápoj</span><span data-lang="ua">Обрати напій</span></a><a class="tlink" href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span> →</a></div>
+    <h1><span class="ln"><span data-lang="sk">Káva pri mori</span><span data-lang="ua">Кава біля моря</span><span data-lang="en">Coffee by the sea</span></span><span class="ln"><span data-lang="sk">do neskorého večera</span><span data-lang="ua">до пізнього вечора</span><span data-lang="en">until late evening</span></span></h1>
+    <p class="tsub"><span data-lang="sk">Terasa nad morom, lampióny a sviečky na stoloch. Denne 8:00–23:00.</span><span data-lang="ua">Тераса над морем, ліхтарі та свічки на столах. Щодня 8:00–23:00.</span><span data-lang="en">A terrace above the sea, lanterns and candles on the tables. Daily 8:00–23:00.</span></p>
+    <div class="tcta"><a class="btn main" href="#napoje"><span data-lang="sk">Vybrať si nápoj</span><span data-lang="ua">Обрати напій</span><span data-lang="en">Choose a drink</span></a><a class="tlink" href="#menu"><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span><span data-lang="en">Menu</span> →</a></div>
   </div>
   <div class="tr">
-    <button class="sw" type="button" id="lights" aria-pressed="false"><span class="sr" id="lights-text"></span><span class="a" aria-hidden="true"><span data-lang="sk">Deň</span><span data-lang="ua">День</span></span><span class="k" aria-hidden="true"><i></i></span><span class="b" aria-hidden="true"><span data-lang="sk">Večer</span><span data-lang="ua">Вечір</span></span></button>
+    <button class="sw" type="button" id="lights" aria-pressed="false"><span class="sr" id="lights-text"></span><span class="a" aria-hidden="true"><span data-lang="sk">Deň</span><span data-lang="ua">День</span><span data-lang="en">Day</span></span><span class="k" aria-hidden="true"><i></i></span><span class="b" aria-hidden="true"><span data-lang="sk">Večer</span><span data-lang="ua">Вечір</span><span data-lang="en">Evening</span></span></button>
     <p class="when" id="when"><span id="when-text"></span></p>
   </div>
 </section>
@@ -68,9 +68,9 @@
   <div class="pin">
     <div class="giant" aria-hidden="true"><span>ZR</span><span>NO</span></div>
     <canvas id="hero-gl" aria-hidden="true"></canvas>
-    <div class="cupcopy c1"><p><span data-lang="sk">Každé cappuccino</span><span data-lang="ua">Кожне капучино</span></p></div>
-    <div class="cupcopy c2"><p><span data-lang="sk">so srdiečkom<br>z mliečnej peny</span><span data-lang="ua">із сердечком<br>з молочної піни</span></p></div>
-    <h2 class="sr"><span data-lang="sk">Naše cappuccino</span><span data-lang="ua">Наше капучино</span></h2>
+    <div class="cupcopy c1"><p><span data-lang="sk">Každé cappuccino</span><span data-lang="ua">Кожне капучино</span><span data-lang="en">Every cappuccino</span></p></div>
+    <div class="cupcopy c2"><p><span data-lang="sk">so srdiečkom<br>z mliečnej peny</span><span data-lang="ua">із сердечком<br>з молочної піни</span><span data-lang="en">comes with a heart<br>in the milk foam</span></p></div>
+    <h2 class="sr"><span data-lang="sk">Naše cappuccino</span><span data-lang="ua">Наше капучино</span><span data-lang="en">Our cappuccino</span></h2>
   </div>
 </section>
 
@@ -80,30 +80,30 @@
     <div class="pk-bg"></div>
     <div class="stage"><canvas id="pick-gl" aria-hidden="true"></canvas></div>
     <div class="pk-ui">
-      <h2><span data-lang="sk">Vyberte si nápoj</span><span data-lang="ua">Оберіть напій</span></h2>
+      <h2><span data-lang="sk">Vyberte si nápoj</span><span data-lang="ua">Оберіть напій</span><span data-lang="en">Choose your drink</span></h2>
       <div class="cards" aria-live="polite">
-        <article class="card"><h3>Espresso</h3><p data-lang="sk">Krátke a husté, s orieškovou cremou. Na rýchly štart dňa.</p><p data-lang="ua">Коротке й густе, з горіховою кремою. Для швидкого старту дня.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>30 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>1,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:5"></dd></div></dl></article>
-        <article class="card"><h3>Cappuccino</h3><p data-lang="sk">Espresso, teplé mlieko a hustá pena so srdiečkom.</p><p data-lang="ua">Еспресо, гаряче молоко й густа піна із сердечком.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>180 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>2,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:3"></dd></div></dl></article>
-        <article class="card"><h3>Flat white</h3><p data-lang="sk">Dvojité espresso a hodvábne mlieko. Viac kávy, menej peny.</p><p data-lang="ua">Подвійне еспресо й шовковисте молоко. Більше кави, менше піни.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>160 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,20 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:4"></dd></div></dl></article>
-        <article class="card"><h3>Latte</h3><p data-lang="sk">Jemné a mliečne, vo vysokom pohári s rozetou na pene.</p><p data-lang="ua">Ніжне й молочне, у високій склянці з розеткою на піні.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>300 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,40 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
-        <article class="card"><h3><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span></h3><p data-lang="sk">Espresso cez ľad a studené mlieko. Na teplé popoludnia na terase.</p><p data-lang="ua">Еспресо з льодом і холодним молоком. Для теплих днів на терасі.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>350 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,60 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
-        <article class="card"><h3><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span></h3><p data-lang="sk">Hustá čokoláda s marshmallow. Bez kávy, pre pomalé večery.</p><p data-lang="ua">Густий шоколад із маршмелоу. Без кави, для неспішних вечорів.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span></dt><dd>250 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span></dt><dd>3,30 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span></dt><dd class="str" style="--s:0"></dd></div></dl></article>
+        <article class="card"><h3>Espresso</h3><p data-lang="sk">Krátke a husté, s orieškovou cremou. Na rýchly štart dňa.</p><p data-lang="ua">Коротке й густе, з горіховою кремою. Для швидкого старту дня.</p><p data-lang="en">Short and rich, with a nutty crema. For a quick start to the day.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>30 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>1,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:5"></dd></div></dl></article>
+        <article class="card"><h3>Cappuccino</h3><p data-lang="sk">Espresso, teplé mlieko a hustá pena so srdiečkom.</p><p data-lang="ua">Еспресо, гаряче молоко й густа піна із сердечком.</p><p data-lang="en">Espresso, steamed milk and thick foam with a heart.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>180 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>2,90 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:3"></dd></div></dl></article>
+        <article class="card"><h3>Flat white</h3><p data-lang="sk">Dvojité espresso a hodvábne mlieko. Viac kávy, menej peny.</p><p data-lang="ua">Подвійне еспресо й шовковисте молоко. Більше кави, менше піни.</p><p data-lang="en">A double espresso with silky milk. More coffee, less foam.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>160 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>3,20 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:4"></dd></div></dl></article>
+        <article class="card"><h3>Latte</h3><p data-lang="sk">Jemné a mliečne, vo vysokom pohári s rozetou na pene.</p><p data-lang="ua">Ніжне й молочне, у високій склянці з розеткою на піні.</p><p data-lang="en">Smooth and milky, in a tall glass with a rosetta on top.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>300 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>3,40 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
+        <article class="card"><h3><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span><span data-lang="en">Iced latte</span></h3><p data-lang="sk">Espresso cez ľad a studené mlieko. Na teplé popoludnia na terase.</p><p data-lang="ua">Еспресо з льодом і холодним молоком. Для теплих днів на терасі.</p><p data-lang="en">Espresso over ice with cold milk. For warm afternoons on the terrace.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>350 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>3,60 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:2"></dd></div></dl></article>
+        <article class="card"><h3><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span><span data-lang="en">Hot chocolate</span></h3><p data-lang="sk">Hustá čokoláda s marshmallow. Bez kávy, pre pomalé večery.</p><p data-lang="ua">Густий шоколад із маршмелоу. Без кави, для неспішних вечорів.</p><p data-lang="en">Thick chocolate with marshmallows. No coffee, for slow evenings.</p><dl><div><dt><span data-lang="sk">Objem</span><span data-lang="ua">Об’єм</span><span data-lang="en">Size</span></dt><dd>250 ml</dd></div><div><dt><span data-lang="sk">Cena</span><span data-lang="ua">Ціна</span><span data-lang="en">Price</span></dt><dd>3,30 €</dd></div><div><dt><span data-lang="sk">Sila</span><span data-lang="ua">Міцність</span><span data-lang="en">Strength</span></dt><dd class="str" style="--s:0"></dd></div></dl></article>
       </div>
-      <a class="btn main order" href="#menu"><span data-lang="sk">Celé menu</span><span data-lang="ua">Усе меню</span></a>
+      <a class="btn main order" href="#menu"><span data-lang="sk">Celé menu</span><span data-lang="ua">Усе меню</span><span data-lang="en">Full menu</span></a>
     </div>
-    <ul class="list" aria-label="Nápoje / Напої">
+    <ul class="list" aria-label="Nápoje / Напої / Drinks">
       <li><button type="button" data-drink="espresso" data-tint="#4a2a17">Espresso</button></li>
       <li><button type="button" data-drink="cappuccino" data-tint="#6a3a20">Cappuccino</button></li>
       <li><button type="button" data-drink="flatwhite" data-tint="#3d2a1f">Flat white</button></li>
       <li><button type="button" data-drink="latte" data-tint="#7a5536">Latte</button></li>
-      <li><button type="button" data-drink="iced" data-tint="#80552f"><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span></button></li>
-      <li><button type="button" data-drink="cocoa" data-tint="#43190e"><span data-lang="sk">Čokoláda</span><span data-lang="ua">Шоколад</span></button></li>
+      <li><button type="button" data-drink="iced" data-tint="#80552f"><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span><span data-lang="en">Iced latte</span></button></li>
+      <li><button type="button" data-drink="cocoa" data-tint="#43190e"><span data-lang="sk">Čokoláda</span><span data-lang="ua">Шоколад</span><span data-lang="en">Chocolate</span></button></li>
     </ul>
     <div class="pk-nav">
-      <button class="arrow prev" type="button" aria-label="Predchádzajúci / Попередній"><svg viewBox="0 0 24 24" class="ico"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="arrow prev" type="button" aria-label="Predchádzajúci / Попередній / Previous"><svg viewBox="0 0 24 24" class="ico"><path d="M15 6l-6 6 6 6"/></svg></button>
       <div class="bar"><i></i></div>
       <span class="count"><b>01</b> / 06</span>
-      <button class="arrow next" type="button" aria-label="Ďalší / Наступний"><svg viewBox="0 0 24 24" class="ico"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="arrow next" type="button" aria-label="Ďalší / Наступний / Next"><svg viewBox="0 0 24 24" class="ico"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -111,14 +111,14 @@
 <!-- 4. Menu -->
 <section class="menu" id="menu">
   <div class="wrap">
-    <h2><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span></h2>
+    <h2><span data-lang="sk">Menu</span><span data-lang="ua">Меню</span><span data-lang="en">Menu</span></h2>
     <div class="cols">
-      <div><h3><span data-lang="sk">Káva</span><span data-lang="ua">Кава</span></h3><ul>
-        <li><span>Espresso</span><i></i><b>1,90 €</b></li><li><span>Doppio</span><i></i><b>2,60 €</b></li><li><span>Cappuccino</span><i></i><b>2,90 €</b></li><li><span>Flat white</span><i></i><b>3,20 €</b></li><li><span>Latte</span><i></i><b>3,40 €</b></li><li><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span><i></i><b>3,60 €</b></li></ul></div>
-      <div><h3><span data-lang="sk">Nielen káva</span><span data-lang="ua">Не тільки кава</span></h3><ul>
-        <li><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span><i></i><b>3,30 €</b></li><li><span data-lang="sk">Čaj z lístkov</span><span data-lang="ua">Листовий чай</span><i></i><b>2,50 €</b></li><li><span data-lang="sk">Domáca limonáda</span><span data-lang="ua">Домашній лимонад</span><i></i><b>3,20 €</b></li><li><span data-lang="sk">Fresh pomaranč</span><span data-lang="ua">Апельсиновий фреш</span><i></i><b>3,90 €</b></li></ul></div>
-      <div><h3><span data-lang="sk">Ku káve</span><span data-lang="ua">До кави</span></h3><ul>
-        <li><span data-lang="sk">Croissant s maslom</span><span data-lang="ua">Круасан з маслом</span><i></i><b>2,20 €</b></li><li><span data-lang="sk">Mrkvový koláč</span><span data-lang="ua">Морквяний пиріг</span><i></i><b>3,50 €</b></li><li><span data-lang="sk">Cheesecake</span><span data-lang="ua">Чизкейк</span><i></i><b>3,80 €</b></li><li><span data-lang="sk">Toast so syrom</span><span data-lang="ua">Тост із сиром</span><i></i><b>4,20 €</b></li></ul></div>
+      <div><h3><span data-lang="sk">Káva</span><span data-lang="ua">Кава</span><span data-lang="en">Coffee</span></h3><ul>
+        <li><span>Espresso</span><i></i><b>1,90 €</b></li><li><span>Doppio</span><i></i><b>2,60 €</b></li><li><span>Cappuccino</span><i></i><b>2,90 €</b></li><li><span>Flat white</span><i></i><b>3,20 €</b></li><li><span>Latte</span><i></i><b>3,40 €</b></li><li><span data-lang="sk">Ľadové latte</span><span data-lang="ua">Айс-лате</span><span data-lang="en">Iced latte</span><i></i><b>3,60 €</b></li></ul></div>
+      <div><h3><span data-lang="sk">Nielen káva</span><span data-lang="ua">Не тільки кава</span><span data-lang="en">Not just coffee</span></h3><ul>
+        <li><span data-lang="sk">Horúca čokoláda</span><span data-lang="ua">Гарячий шоколад</span><span data-lang="en">Hot chocolate</span><i></i><b>3,30 €</b></li><li><span data-lang="sk">Čaj z lístkov</span><span data-lang="ua">Листовий чай</span><span data-lang="en">Loose-leaf tea</span><i></i><b>2,50 €</b></li><li><span data-lang="sk">Domáca limonáda</span><span data-lang="ua">Домашній лимонад</span><span data-lang="en">Homemade lemonade</span><i></i><b>3,20 €</b></li><li><span data-lang="sk">Fresh pomaranč</span><span data-lang="ua">Апельсиновий фреш</span><span data-lang="en">Fresh orange juice</span><i></i><b>3,90 €</b></li></ul></div>
+      <div><h3><span data-lang="sk">Ku káve</span><span data-lang="ua">До кави</span><span data-lang="en">With your coffee</span></h3><ul>
+        <li><span data-lang="sk">Croissant s maslom</span><span data-lang="ua">Круасан з маслом</span><span data-lang="en">Butter croissant</span><i></i><b>2,20 €</b></li><li><span data-lang="sk">Mrkvový koláč</span><span data-lang="ua">Морквяний пиріг</span><span data-lang="en">Carrot cake</span><i></i><b>3,50 €</b></li><li><span data-lang="sk">Cheesecake</span><span data-lang="ua">Чизкейк</span><span data-lang="en">Cheesecake</span><i></i><b>3,80 €</b></li><li><span data-lang="sk">Toast so syrom</span><span data-lang="ua">Тост із сиром</span><span data-lang="en">Cheese toastie</span><i></i><b>4,20 €</b></li></ul></div>
     </div>
   </div>
 </section>
@@ -126,11 +126,11 @@
 <!-- 5. Visit -->
 <section class="visit" id="kde">
   <div class="wrap">
-    <h2><span data-lang="sk">Príďte na terasu</span><span data-lang="ua">Приходьте на терасу</span></h2>
+    <h2><span data-lang="sk">Príďte na terasu</span><span data-lang="ua">Приходьте на терасу</span><span data-lang="en">Come to the terrace</span></h2>
     <div class="vgrid">
-      <div><small><span data-lang="sk">Kde</span><span data-lang="ua">Де</span></small><p><span data-lang="sk">Terasa priamo nad morom.<br>Dole schody na pláž.</span><span data-lang="ua">Тераса просто над морем.<br>Униз сходи на пляж.</span></p></div>
-      <div><small><span data-lang="sk">Kedy</span><span data-lang="ua">Коли</span></small><p><span data-lang="sk">Denne 8:00–23:00.<br>Najkrajšie je pri západe slnka.</span><span data-lang="ua">Щодня 8:00–23:00.<br>Найгарніше тут під час заходу сонця.</span></p></div>
-      <div><small><span data-lang="sk">Večer</span><span data-lang="ua">Увечері</span></small><p><span data-lang="sk">Po západe slnka zapálime lampióny a sviečky. Na webe tiež.</span><span data-lang="ua">Після заходу сонця запалюємо ліхтарі й свічки. На сайті теж.</span></p></div>
+      <div><small><span data-lang="sk">Kde</span><span data-lang="ua">Де</span><span data-lang="en">Where</span></small><p><span data-lang="sk">Terasa priamo nad morom.<br>Dole schody na pláž.</span><span data-lang="ua">Тераса просто над морем.<br>Униз сходи на пляж.</span><span data-lang="en">A terrace right above the sea.<br>Steps down to the beach.</span></p></div>
+      <div><small><span data-lang="sk">Kedy</span><span data-lang="ua">Коли</span><span data-lang="en">When</span></small><p><span data-lang="sk">Denne 8:00–23:00.<br>Najkrajšie je pri západe slnka.</span><span data-lang="ua">Щодня 8:00–23:00.<br>Найгарніше тут під час заходу сонця.</span><span data-lang="en">Daily 8:00–23:00.<br>It’s most beautiful at sunset.</span></p></div>
+      <div><small><span data-lang="sk">Večer</span><span data-lang="ua">Увечері</span><span data-lang="en">Evening</span></small><p><span data-lang="sk">Po západe slnka zapálime lampióny a sviečky. Na webe tiež.</span><span data-lang="ua">Після заходу сонця запалюємо ліхтарі й свічки. На сайті теж.</span><span data-lang="en">After sunset we light the lanterns and candles. On the website too.</span></p></div>
     </div>
   </div>
 </section>
@@ -138,17 +138,17 @@
 
 <footer>
   <div class="wrap">
-    <p class="fbig"><span data-lang="sk">Chcete taký web<br>pre svoju kaviareň?</span><span data-lang="ua">Хочете такий сайт<br>для своєї кав’ярні?</span></p>
-    <a class="btn main" href="../../#kontakt"><span data-lang="sk">Napísať Maxovi</span><span data-lang="ua">Написати Максу</span></a>
-    <p class="fine"><span data-lang="sk">ZRNO je fiktívna kaviareň, ceny a údaje sú ukážkové.</span><span data-lang="ua">ZRNO — вигадана кав’ярня, ціни й дані умовні.</span></p>
+    <p class="fbig"><span data-lang="sk">Chcete taký web<br>pre svoju kaviareň?</span><span data-lang="ua">Хочете такий сайт<br>для своєї кав’ярні?</span><span data-lang="en">Want a website like this<br>for your café?</span></p>
+    <a class="btn main" href="../../#kontakt"><span data-lang="sk">Napísať Maxovi</span><span data-lang="ua">Написати Максу</span><span data-lang="en">Write to Max</span></a>
+    <p class="fine"><span data-lang="sk">ZRNO je fiktívna kaviareň, ceny a údaje sú ukážkové.</span><span data-lang="ua">ZRNO — вигадана кав’ярня, ціни й дані умовні.</span><span data-lang="en">ZRNO is a fictional café; prices and details are for demonstration only.</span></p>
   </div>
 </footer>
 
 <script>
 /* language switch, shared with the portfolio */
 (function(){var b=document.body,d=document.documentElement;
-function set(l){b.className=l;d.lang=l==='ua'?'uk':'sk';document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('zrno-lang',l)}catch(e){}document.dispatchEvent(new CustomEvent('zrno:lang'))}
-document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){set(x.dataset.set)}});set(b.classList.contains('ua')?'ua':'sk');})();
+function set(l){b.className=l;d.lang=l==='ua'?'uk':l;document.querySelectorAll('[data-set]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.set===l))});try{localStorage.setItem('zrno-lang',l)}catch(e){}document.dispatchEvent(new CustomEvent('zrno:lang'))}
+document.querySelectorAll('[data-set]').forEach(function(x){x.onclick=function(){set(x.dataset.set)}});set(b.classList.contains('ua')?'ua':b.classList.contains('en')?'en':'sk');})();
 </script>
 <script type="module" src="app.min.js"></script>
 </body>

@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:#26365c;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;text-shadow:0 1px 18px rgba(30,20,40,.25)}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-html[data-l="sk"] [data-lang="ua"],html[data-l="ua"] [data-lang="sk"]{display:none!important}
+html[data-l="sk"] [data-lang="ua"],html[data-l="sk"] [data-lang="en"],html[data-l="ua"] [data-lang="sk"],html[data-l="ua"] [data-lang="en"],html[data-l="en"] [data-lang="sk"],html[data-l="en"] [data-lang="ua"]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
 
 /* ---------- one continuous sky (fixed) ---------- */
@@ -209,13 +209,13 @@ footer b{font:400 14px/1 var(--cap);letter-spacing:.24em;color:var(--soft)}
 </head>
 <body>
 <script>
-(function(){var l='sk';try{l=localStorage.getItem('lang')||l}catch(e){}if(location.hash==='#ua')l='ua';if(l!=='ua')l='sk';document.documentElement.dataset.l=l;document.documentElement.lang=l==='ua'?'uk':'sk'})();
+(function(){var l='sk';try{l=localStorage.getItem('lang')||l}catch(e){}if(location.hash==='#ua')l='ua';if(location.hash==='#en')l='en';if(l!=='ua'&&l!=='en')l='sk';document.documentElement.dataset.l=l;document.documentElement.lang=l==='ua'?'uk':l})();
 </script>
 
 <div class="intro" id="gate" aria-hidden="true"><div class="iz"><div class="cv" id="icv"></div><div class="hw" id="ihw"></div><svg><path class="ln" id="iln"/><text class="nm" id="inm" text-anchor="middle">AETHERIS</text></svg></div></div>
 <script>
 (function(){var d=document.documentElement,g=document.getElementById('gate'),h=location.hash;
-if(window.__noGate||(h&&h!=='#ua'&&h!=='#top')){g.parentNode.removeChild(g);window.__gateOpen=1;return}
+if(window.__noGate||(h&&h!=='#ua'&&h!=='#en'&&h!=='#top')){g.parentNode.removeChild(g);window.__gateOpen=1;return}
 d.classList.add('gating');
 var W=innerWidth,H=innerHeight,w=Math.round(Math.min(W*.3,150)),r=w/2,hh=Math.round(w*1.55),x0=(W-w)/2,y0=(H-hh)/2-14,y1=y0+hh;
 var p='M'+x0+' '+y1+'V'+(y0+r)+'A'+r+' '+r+' 0 0 1 '+(x0+w)+' '+(y0+r)+'V'+y1+'Z';
@@ -259,66 +259,66 @@ setTimeout(go,3500);
 
 
 <header class="top">
-  <div class="lang" role="group" aria-label="Jazyk / Мова">
-    <button type="button" data-set="sk" aria-pressed="true">SK</button><span>·</span><button type="button" data-set="ua" aria-pressed="false">UA</button>
+  <div class="lang" role="group" aria-label="Jazyk / Мова / Language">
+    <button type="button" data-set="sk" aria-pressed="true">SK</button><span>·</span><button type="button" data-set="ua" aria-pressed="false">UA</button><span>·</span><button type="button" data-set="en" aria-pressed="false">EN</button>
   </div>
   <nav class="nav" aria-label="Menu">
     <span class="pill" aria-hidden="true"></span>
-    <a href="#prace"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span></a>
-    <a href="#ceny"><span data-lang="sk">Ceny</span><span data-lang="ua">Ціни</span></a>
-    <a href="#kontakt"><span data-lang="sk">Kam písať</span><span data-lang="ua">Куди писати</span></a>
+    <a href="#prace"><span data-lang="sk">Práce</span><span data-lang="ua">Роботи</span><span data-lang="en">Work</span></a>
+    <a href="#ceny"><span data-lang="sk">Ceny</span><span data-lang="ua">Ціни</span><span data-lang="en">Prices</span></a>
+    <a href="#kontakt"><span data-lang="sk">Kam písať</span><span data-lang="ua">Куди писати</span><span data-lang="en">Contact</span></a>
   </nav>
 </header>
 
 <main>
   <section class="hero wrap" id="top">
     <div>
-      <p class="k in d1"><span data-lang="sk">Weby · tabuľky · chatboty</span><span data-lang="ua">Сайти · таблиці · чат-боти</span></p>
+      <p class="k in d1"><span data-lang="sk">Weby · tabuľky · chatboty</span><span data-lang="ua">Сайти · таблиці · чат-боти</span><span data-lang="en">Websites · spreadsheets · chatbots</span></p>
       <h1 class="in d2">AETHERIS</h1>
-      <p class="s in d3"><span data-lang="sk">Robím weby a tabuľky pre malé firmy, aby vám šetrili čas.</span><span data-lang="ua">Роблю сайти й таблиці для малого бізнесу, щоб вони економили вам час.</span></p>
-      <a class="cue in d5" href="#prace"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span><i></i></a>
+      <p class="s in d3"><span data-lang="sk">Robím weby a tabuľky pre malé firmy, aby vám šetrili čas.</span><span data-lang="ua">Роблю сайти й таблиці для малого бізнесу, щоб вони економили вам час.</span><span data-lang="en">I build websites and spreadsheets for small businesses, so they save you time.</span></p>
+      <a class="cue in d5" href="#prace"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span><span data-lang="en">Selected work</span><i></i></a>
     </div>
   </section>
 
   <section class="archive wrap" id="prace">
-    <h2 class="h2 rv"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span></h2>
-    <p class="sub rv"><span data-lang="sk">Ukážky webov a tabuliek. Kaviareň, salón aj údaje v tabuľke sú vymyslené, aby ste videli, čo viem urobiť pre vašu firmu.</span><span data-lang="ua">Приклади сайтів і таблиць. Кав’ярня, салон і дані в таблиці вигадані, щоб ви побачили, що я можу зробити для вашої фірми.</span></p>
-    <div class="car rv" role="region" aria-roledescription="carousel" aria-label="Práce / Роботи">
-      <button class="arrow prev" type="button" aria-label="Späť / Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 class="h2 rv"><span data-lang="sk">Archív prác</span><span data-lang="ua">Архів робіт</span><span data-lang="en">Selected work</span></h2>
+    <p class="sub rv"><span data-lang="sk">Ukážky webov a tabuliek. Kaviareň, salón aj údaje v tabuľke sú vymyslené, aby ste videli, čo viem urobiť pre vašu firmu.</span><span data-lang="ua">Приклади сайтів і таблиць. Кав’ярня, салон і дані в таблиці вигадані, щоб ви побачили, що я можу зробити для вашої фірми.</span><span data-lang="en">Sample websites and spreadsheets. The café, the salon and the spreadsheet data are made up, so you can see what I can build for your business.</span></p>
+    <div class="car rv" role="region" aria-roledescription="carousel" aria-label="Práce / Роботи / Work">
+      <button class="arrow prev" type="button" aria-label="Späť / Назад / Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="stage">
       <a class="slide is-on" href="demo/zrno/" data-i="0"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">I</span><div class="scr"><img data-src="zrno" alt="" width="600" height="2000" loading="lazy" decoding="async"></div></div></a>
       <a class="slide" href="demo/ambra/" data-i="1" tabindex="-1" aria-hidden="true"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">II</span><div class="scr"><img data-src="ambra" alt="" width="600" height="5466" loading="lazy" decoding="async"></div></div></a>
       <a class="slide" href="excel/ukazka.html" data-i="2" tabindex="-1" aria-hidden="true"><div class="arch"><svg class="afr" viewBox="0 0 300 460" aria-hidden="true"><use href="#afr"/></svg><span class="dome">III</span><div class="scr"><img data-src="excel" alt="" width="600" height="2615" loading="lazy" decoding="async"></div></div></a>
       </div>
-      <button class="arrow next" type="button" aria-label="Ďalej / Далі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="arrow next" type="button" aria-label="Ďalej / Далі / Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="cap rv" aria-live="polite">
       <div class="ci is-on">
         <h3>ZRNO</h3>
-        <p class="t"><span data-lang="sk">kaviareň pri mori</span><span data-lang="ua">кав’ярня біля моря</span></p>
-        <p><span data-lang="sk">3D šálky, výber nápoja a režim deň a večer podľa času návštevníka.</span><span data-lang="ua">3D-чашки, вибір напою та режим «день і вечір» за часом відвідувача.</span></p>
-        <a class="go" href="demo/zrno/"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</a>
+        <p class="t"><span data-lang="sk">kaviareň pri mori</span><span data-lang="ua">кав’ярня біля моря</span><span data-lang="en">seaside café</span></p>
+        <p><span data-lang="sk">3D šálky, výber nápoja a režim deň a večer podľa času návštevníka.</span><span data-lang="ua">3D-чашки, вибір напою та режим «день і вечір» за часом відвідувача.</span><span data-lang="en">3D cups, a drink picker and a day and evening mode that follows the visitor’s local time.</span></p>
+        <a class="go" href="demo/zrno/"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span><span data-lang="en">Open website</span> →</a>
       </div>
       <div class="ci" aria-hidden="true">
         <h3>AMBRA</h3>
-        <p class="t"><span data-lang="sk">salón krásy</span><span data-lang="ua">салон краси</span></p>
-        <p><span data-lang="sk">Skúška strihu, účesu a farby priamo na fotke a rezervácia termínu.</span><span data-lang="ua">Примірка стрижки, укладки й кольору просто на фото та запис на час.</span></p>
-        <a class="go" href="demo/ambra/" tabindex="-1"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span> →</a>
+        <p class="t"><span data-lang="sk">salón krásy</span><span data-lang="ua">салон краси</span><span data-lang="en">beauty salon</span></p>
+        <p><span data-lang="sk">Skúška strihu, účesu a farby priamo na fotke a rezervácia termínu.</span><span data-lang="ua">Примірка стрижки, укладки й кольору просто на фото та запис на час.</span><span data-lang="en">Try on a haircut, style and colour right on a photo, then book an appointment.</span></p>
+        <a class="go" href="demo/ambra/" tabindex="-1"><span data-lang="sk">Otvoriť web</span><span data-lang="ua">Відкрити сайт</span><span data-lang="en">Open website</span> →</a>
       </div>
       <div class="ci" aria-hidden="true">
         <h3>EXCEL</h3>
-        <p class="t"><span data-lang="sk">evidencia salónu — pred a po</span><span data-lang="ua">облік салону — до і після</span></p>
-        <p><span data-lang="sk">Neprehľadný súbor prerobený na 4 hárky: prehľad tržieb, služby, klienti a rezervácie. Grafy sa prepočítajú samy.</span><span data-lang="ua">Заплутаний файл перероблено на 4 аркуші: огляд виторгу, послуги, клієнти й записи. Графіки перераховуються самі.</span></p>
-        <a class="go" href="excel/ukazka.html" tabindex="-1"><span data-lang="sk">Otvoriť ukážku</span><span data-lang="ua">Відкрити приклад</span> →</a>
+        <p class="t"><span data-lang="sk">evidencia salónu — pred a po</span><span data-lang="ua">облік салону — до і після</span><span data-lang="en">salon records — before and after</span></p>
+        <p><span data-lang="sk">Neprehľadný súbor prerobený na 4 hárky: prehľad tržieb, služby, klienti a rezervácie. Grafy sa prepočítajú samy.</span><span data-lang="ua">Заплутаний файл перероблено на 4 аркуші: огляд виторгу, послуги, клієнти й записи. Графіки перераховуються самі.</span><span data-lang="en">A messy file rebuilt into 4 sheets: revenue overview, services, clients and bookings. The charts update on their own.</span></p>
+        <a class="go" href="excel/ukazka.html" tabindex="-1"><span data-lang="sk">Otvoriť ukážku</span><span data-lang="ua">Відкрити приклад</span><span data-lang="en">Open sample</span> →</a>
       </div>
     </div>
     <p class="count rv" aria-hidden="true"><b>I</b> / III</p>
-    <p class="note rv"><span data-lang="sk">Všetky firmy a údaje sú vymyslené. Ceny a služby v nich tiež.</span><span data-lang="ua">Усі фірми й дані вигадані. Ціни й послуги в них теж.</span></p>
+    <p class="note rv"><span data-lang="sk">Všetky firmy a údaje sú vymyslené. Ceny a služby v nich tiež.</span><span data-lang="ua">Усі фірми й дані вигадані. Ціни й послуги в них теж.</span><span data-lang="en">All businesses and data are made up. So are their prices and services.</span></p>
   </section>
 
   <section class="prices wrap" id="ceny">
-    <h2 class="h2 rv"><span data-lang="sk">Ceny</span><span data-lang="ua">Ціни</span></h2>
-    <p class="sub rv"><span data-lang="sk">Prvých 5 klientov platí polovicu. Prvý mesiac podpory zdarma.</span><span data-lang="ua">Перші 5 клієнтів платять половину. Перший місяць підтримки безкоштовно.</span></p>
+    <h2 class="h2 rv"><span data-lang="sk">Ceny</span><span data-lang="ua">Ціни</span><span data-lang="en">Prices</span></h2>
+    <p class="sub rv"><span data-lang="sk">Prvých 5 klientov platí polovicu. Prvý mesiac podpory zdarma.</span><span data-lang="ua">Перші 5 клієнтів платять половину. Перший місяць підтримки безкоштовно.</span><span data-lang="en">My first 5 clients pay half. The first month of support is free.</span></p>
     <ul class="list" data-lang="sk">
       <li class="rv"><span class="r">I</span><span class="n">Webová vizitka (1 stránka, mobil, formulár)</span><s>od 350 €</s><span class="v">od 175 €</span></li>
       <li class="rv"><span class="r">II</span><span class="n">Chatbot na rezervácie a otázky</span><s>od 300 €</s><span class="v">od 150 €</span></li>
@@ -333,11 +333,18 @@ setTimeout(go,3500);
       <li class="rv"><span class="r">IV</span><span class="n">Упорядкування вашої таблиці</span><s>від 1 000 грн</s><span class="v">від 500 грн</span></li>
       <li class="rv"><span class="r">V</span><span class="n">Щомісячна підтримка (правки, хостинг сайту)</span><s>400 грн / міс.</s><span class="v">1-й міс. 0 грн</span></li>
     </ul>
+    <ul class="list" data-lang="en">
+      <li class="rv"><span class="r">I</span><span class="n">One-page website (mobile, contact form)</span><s>from €350</s><span class="v">from €175</span></li>
+      <li class="rv"><span class="r">II</span><span class="n">Chatbot for bookings and questions</span><s>from €300</s><span class="v">from €150</span></li>
+      <li class="rv"><span class="r">III</span><span class="n">Custom Excel / Google Sheets spreadsheet</span><s>from €120</s><span class="v">from €60</span></li>
+      <li class="rv"><span class="r">IV</span><span class="n">Clean-up of your existing spreadsheet</span><s>from €60</s><span class="v">from €30</span></li>
+      <li class="rv"><span class="r">V</span><span class="n">Monthly support (edits, website hosting)</span><s>€15 / month</s><span class="v">1st month €0</span></li>
+    </ul>
   </section>
 
   <section class="contact wrap" id="kontakt">
-    <h2 class="h2 rv"><span data-lang="sk">Kam písať</span><span data-lang="ua">Куди писати</span></h2>
-    <p class="sub rv"><span data-lang="sk">Napíšte, čo potrebujete. Ukážku pre vašu firmu urobím zadarmo.</span><span data-lang="ua">Напишіть, що потрібно. Приклад для вашої фірми зроблю безкоштовно.</span></p>
+    <h2 class="h2 rv"><span data-lang="sk">Kam písať</span><span data-lang="ua">Куди писати</span><span data-lang="en">Contact</span></h2>
+    <p class="sub rv"><span data-lang="sk">Napíšte, čo potrebujete. Ukážku pre vašu firmu urobím zadarmo.</span><span data-lang="ua">Напишіть, що потрібно. Приклад для вашої фірми зроблю безкоштовно.</span><span data-lang="en">Tell me what you need. I’ll make a free sample for your business.</span></p>
     <a class="tg rv" href="https://t.me/WhyIsta" target="_blank" rel="noopener"><small>Telegram</small>@WhyIsta</a>
     <a class="mail rv" href="mailto:stormspirit3415@gmail.com"><small>E-mail</small>stormspirit3415@gmail.com</a>
     <footer>
@@ -351,7 +358,8 @@ setTimeout(go,3500);
 var doc=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- language ---------- */
-function setLang(l){doc.dataset.l=l;doc.lang=l==='ua'?'uk':'sk';try{localStorage.setItem('lang',l)}catch(e){}
+var MD=document.querySelector('meta[name=description]'),T0=[document.title,MD.content],TEN=['Aetheris — Max: websites, spreadsheets and chatbots for small businesses','Websites, spreadsheets and chatbots for small businesses. My first 5 clients get 50% off.'];
+function setLang(l){doc.dataset.l=l;doc.lang=l==='ua'?'uk':l;var t=l==='en'?TEN:T0;document.title=t[0];MD.content=t[1];try{localStorage.setItem('lang',l)}catch(e){}
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
   [].forEach.call(document.querySelectorAll('.arch img'),function(im){var s='assets/works/'+im.dataset.src+'-long-'+l+'.webp';if(im.getAttribute('src')!==s)im.src=s});
   movePill();}

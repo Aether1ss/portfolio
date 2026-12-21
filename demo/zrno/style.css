@@ -15,8 +15,8 @@ button{font:inherit;color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--car);outline-offset:3px;border-radius:8px}
 [data-lang]{display:none}
-body.sk [data-lang=sk],body.ua [data-lang=ua]{display:revert}
-body.sk [data-lang=ua],body.ua [data-lang=sk]{display:none!important}
+body.sk [data-lang=sk],body.ua [data-lang=ua],body.en [data-lang=en]{display:revert}
+body.sk [data-lang=ua],body.sk [data-lang=en],body.ua [data-lang=sk],body.ua [data-lang=en],body.en [data-lang=sk],body.en [data-lang=ua]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--bg);padding:.7rem 1rem;border-radius:10px}
