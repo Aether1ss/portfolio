@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Салон краси на Теремках · Honey Beauty Bar, Київ</title>
+<meta name="claude:search" content="Чернетка сайту салону краси Honey Beauty Bar у Києві: на вході екран заливає мед, далі послуги, сети 2 в 1 і 3 в 1, курси для майстрів і запис. Медово-жовтий, чорний і білий, стільники, рідкий мед на WebGL. Beauty salon landing page with honey animation.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Манікюр, педикюр, подологія, фарбування, косметологія та масаж на Теремках. Теремківська 3а, 5 хвилин від метро. Курси для майстрів. Запис онлайн.">
+<!-- Чернетка: перед запуском прибрати noindex, додати canonical, sitemap.xml і Search Console -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eda21c">
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Honey Beauty Bar, салон краси на Теремках">
+<meta property="og:description" content="Манікюр і педикюр одночасно, волосся, косметологія, масаж. Курси для майстрів.">
+<meta property="og:image" content="img/hero-m.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 57 17.500v29L32 61 7 46.500v-29z' fill='%23eda21c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/yeseva-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Honey Beauty Bar","telephone":"+380662784944",
+"address":{"@type":"PostalAddress","streetAddress":"вул. Теремківська, 3а","addressLocality":"Київ","addressCountry":"UA"},
+"sameAs":["https://www.instagram.com/honeybeautybarkyiv/","https://www.facebook.com/Honeybeautybarkiev/"]}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#services">До послуг</a>
+
+<header class="top">
+  <a class="mark" href="#home" aria-label="Honey Beauty Bar, на початок">
+    <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 37 12v20L20 42 3 32V12z"/></svg>
+    <span>Honey <small>beauty bar</small></span>
+  </a>
+  <nav id="nav" aria-label="Розділи">
+    <a href="#services">Послуги</a><a href="#sets">Сети</a><a href="#courses">Курси</a><a href="#visit">Контакти</a>
+  </nav>
+  <a class="btn small" href="#book">Записатися</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <picture class="hero-photo"><source media="(max-width:760px)" srcset="img/hero-m.webp"><img id="heroImg" src="img/hero.webp" width="2400" height="1600" alt="Майстер наносить пензлем маску на обличчя клієнтки" fetchpriority="high"></picture>
+  <div class="hero-text">
+    <h1>Салон краси на Теремках, де медом намазано</h1>
+    <p>Манікюр, педикюр, волосся, косметологія й масаж. Теремківська 3а, пʼять хвилин від метро.</p>
+    <div class="acts"><a class="btn honey" href="#book">Записатися</a><a class="link" href="#courses">Курси для майстрів</a></div>
+  </div>
+  <canvas id="honey" aria-hidden="true"></canvas>
+  <div class="intro" aria-hidden="true"><svg viewBox="0 0 200 220"><path pathLength="1" d="M100 6 190 58v104l-90 52-90-52V58z"/></svg><b>Honey</b><span>beauty bar</span></div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2>Послуги салону</h2>
+    <div class="serv">
+      <ul id="servList"></ul>
+      <div class="comb" id="comb" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sets" id="sets">
+  <div class="wrap setgrid">
+    <div>
+      <h2>Сети 2&nbsp;в&nbsp;1 і&nbsp;3&nbsp;в&nbsp;1</h2>
+      <p class="lead">Кілька майстрів працюють над вами одночасно, у чотири або шість рук. Ви приходите один раз замість двох чи трьох.</p>
+      <div class="seg" role="group" aria-label="Скільки послуг одночасно">
+        <button type="button" data-set="1" aria-pressed="false">По черзі</button>
+        <button type="button" data-set="2" aria-pressed="true">2 в 1</button>
+        <button type="button" data-set="3" aria-pressed="false">3 в 1</button>
+      </div>
+    </div>
+    <div class="lanes" id="lanes" data-n="2">
+      <div class="lane a"><span>Манікюр</span></div>
+      <div class="lane b"><span>Педикюр</span></div>
+      <div class="lane c"><span>Брови</span></div>
+      <p id="lanesText" aria-live="polite"></p>
+      <a class="btn dark" id="setBook" href="#book">Записатися на сет</a>
+    </div>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <div class="wrap">
+    <h2>Чисто, зі світлом і біля метро</h2>
+    <ul class="hive">
+      <li class="ph"><img src="img/hands.webp" alt="Майстриня в масці й рукавичках робить манікюр" loading="lazy" width="900" height="1000"></li>
+      <li class="gold"><b>4,6</b><span>оцінка в Google, 101 відгук</span></li>
+      <li class="ink"><b>Автоклав</b><span>стерилізуємо інструменти</span></li>
+      <li class="ph"><img src="img/long.webp" alt="Довге волосся після укладання" loading="lazy" width="900" height="1000"></li>
+      <li class="ink"><b>Генератор</b><span>працюємо, коли немає світла</span></li>
+      <li class="ph"><img src="img/massage.webp" alt="Масаж гарячим камінням" loading="lazy" width="900" height="1000"></li>
+      <li class="gold"><b>5 хвилин</b><span>пішки від метро Теремки</span></li>
+    </ul>
+    <a class="link onlight" href="https://www.google.com/maps/search/?api=1&query=Honey+beauty+bar+Теремківська+3а+Київ" target="_blank" rel="noopener">Читати відгуки в Google</a>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <h2>Курси для майстрів</h2>
+    <div class="chead"><h3>Манікюр і педикюр з нуля</h3><p class="lead">Навчаєтесь індивідуально, у салоні, де поруч працюють інші майстри.</p></div>
+    <div class="plans" id="nailCourses"></div>
+    <div class="gives"><h3>Що входить у навчання</h3><ul id="gives"></ul></div>
+    <div class="chead two"><h3>Ламінування вій і брів</h3><p class="lead">Два дні навчання, у кожного своя програма й вартість. На перерві кава, чай і смаколики.</p></div>
+    <div class="lamis" id="lamiCourses"><img src="img/brows.webp" alt="Майстриня працює з бровами моделі" loading="lazy" width="900" height="1000"></div>
+    <div id="otherCourses"></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap bgrid">
+    <form id="form" novalidate>
+      <h2>Запис у салон</h2>
+      <div class="seg" role="group" aria-label="Куди записатися">
+        <button type="button" data-mode="service" aria-pressed="true">На послугу</button>
+        <button type="button" data-mode="course" aria-pressed="false">На курс</button>
+      </div>
+      <fieldset><legend id="pickLegend">Що робимо</legend><div class="chips" id="picks"></div></fieldset>
+      <fieldset id="dayField"><legend>Коли зручно</legend><div class="days" id="days"></div>
+        <div class="chips" id="times"></div></fieldset>
+      <label class="name" for="who">Ваше імʼя<input id="who" name="who" autocomplete="given-name" maxlength="40"></label>
+    </form>
+    <div class="msg">
+      <p class="msg-h">Повідомлення для салону</p>
+      <p class="bubble" id="bubble" aria-live="polite"></p>
+      <a class="btn dark" id="send" href="https://ig.me/m/honeybeautybarkyiv" target="_blank" rel="noopener">Скопіювати й відкрити Instagram</a>
+      <p class="hint" id="hint" role="status">Текст скопіюється. Вставте його в чат, і адміністратор підтвердить час.</p>
+      <a class="link onlight" href="tel:+380662784944">Або подзвонити: +380 66 278 4944</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="visit">
+  <div class="wrap">
+    <h2><a href="https://www.google.com/maps/search/?api=1&query=Honey+beauty+bar+Теремківська+3а+Київ" target="_blank" rel="noopener">Теремківська 3а, Київ</a></h2>
+    <div class="fgrid">
+      <p data-assumed>Щодня з 9:00 до 20:00</p>
+      <p><a href="tel:+380662784944">+380 66 278 4944</a></p>
+      <p><a href="https://www.instagram.com/honeybeautybarkyiv/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Honeybeautybarkiev/" target="_blank" rel="noopener">Facebook</a><a href="https://www.threads.net/@honeybeautybarkyiv" target="_blank" rel="noopener">Threads</a></p>
+    </div>
+    <p class="tiny">Чернетка сайту для погодження із салоном. Фото тимчасові, з Unsplash.</p>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn honey" href="#book">Записатися</a><a class="btn line" href="tel:+380662784944">Подзвонити</a></div>
+
+<script src="data.js"></script>
+<script src="honey.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
